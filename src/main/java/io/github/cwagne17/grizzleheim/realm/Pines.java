@@ -24,11 +24,12 @@ final class Pines {
         north = chunk.getPos().getMinBlockZ();
     }
 
-    void grow() {
+    void grow(java.util.List<Landmarks.Site> sites) {
         for (int i = Math.floorDiv(west-7,GRID); i <= Math.floorDiv(west+22,GRID); i++) {
             for (int j = Math.floorDiv(north-7,GRID); j <= Math.floorDiv(north+22,GRID); j++) {
                 int x = i*GRID + 2 + (int)(5*hills.random(i,j));
                 int z = j*GRID + 2 + (int)(5*hills.random(j,i+71));
+                if (sites.stream().anyMatch(site -> site.clears(x,z))) continue;
                 var ground = hills.sample(x,z);
                 if (ground.cap()!=Blocks.GRASS_BLOCK || Math.hypot(x,z)<10) continue;
                 double density = .77 + .54*hills.noise(x+70,z,36);

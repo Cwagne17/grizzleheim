@@ -54,4 +54,4 @@ require-eula:
 
 .PHONY: realm-client
 realm-client: require-eula
-	$(GRADLE) runClient -Prealm=$(or $(REALM_MODE),explore)
+	$(GRADLE) runClient -Prealm=$(or $(REALM_MODE),explore) -PpreviewSeed=$(or $(SEED),42)

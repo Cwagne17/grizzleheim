@@ -24,6 +24,9 @@ configurations {
     }
 }
 
+// Test real chunk generation on every invocation without touching any previous save.
+def testRun = layout.buildDirectory.dir("gametest/" + UUID.randomUUID()).get().asFile
+
 minecraft {
     mappings channel: 'official', version: minecraft_version
     copyIdeResources = true
@@ -39,6 +42,7 @@ minecraft {
             workingDirectory project.file('run/client')
             property 'grizzleheim.qa', providers.gradleProperty('grizzleheimQa').orElse('false').get()
             property "grizzleheim.realm", providers.gradleProperty("realm").orElse("off").get()
+            property "grizzleheim.previewSeed", providers.gradleProperty("previewSeed").orElse("42").get()
             mods {
                 grizzleheim {
                     source sourceSets.main
@@ -46,7 +50,7 @@ minecraft {
             }
         }
         gameTestServer {
-            workingDirectory project.file('run/gametest')
+            workingDirectory testRun
             property 'forge.enabledGameTestNamespaces', mod_id
             mods {
                 grizzleheim {
@@ -116,8 +120,9 @@ tasks.register('prepareGameTestEula') {
         if (acceptance.orNull != 'true') {
             throw new GradleException('GameTests require explicit Minecraft EULA acceptance. See README.md.')
         }
-        def eula = project.file('run/gametest/eula.txt')
+        def eula = new File(testRun, 'eula.txt')
         eula.parentFile.mkdirs()
+        new File(testRun, "server.properties").setText("level-seed=42\n", "UTF-8")
         eula.setText('eula=true\n', 'UTF-8')
     }
 }
@@ -126,7 +131,7 @@ tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     dependsOn 'prepareGameTestEula', tasks.named('gameTestClasses')
 
     // Some startup errors return before Forge's GameTest exit-code handling.
-    def log = project.file('run/gametest/logs/latest.log')
+    def log = new File(testRun, 'logs/latest.log')
     long previousRun = 0
     doFirst {
         previousRun = log.lastModified()

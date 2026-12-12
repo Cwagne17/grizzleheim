@@ -35,10 +35,12 @@ public final class HighlandGenerator extends ChunkGenerator {
     }
 
     private final Highlands hills;
+    final Landmarks landmarks;
 
     private HighlandGenerator(BiomeSource biomes, long seed) {
         super(biomes);
         hills = new Highlands(seed);
+        landmarks = new Landmarks(hills);
     }
 
     @Override protected Codec<? extends ChunkGenerator> codec() { return CODEC; }
@@ -60,7 +62,7 @@ public final class HighlandGenerator extends ChunkGenerator {
                 if (column.cap()==Blocks.GRASS_BLOCK) trees.understory(x,column.top()+1,z);
             }
         }
-        trees.grow();
+
         return CompletableFuture.completedFuture(chunk);
     }
 
@@ -81,7 +83,21 @@ public final class HighlandGenerator extends ChunkGenerator {
 
     @Override public void applyCarvers(WorldGenRegion region, long seed, RandomState state, BiomeManager biomes,
                                         StructureManager structures, ChunkAccess chunk, GenerationStep.Carving step) {}
-    @Override public void buildSurface(WorldGenRegion region, StructureManager structures, RandomState state, ChunkAccess chunk) {}
+    @Override public void buildSurface(WorldGenRegion region, StructureManager structures, RandomState state, ChunkAccess chunk) {
+        var sites = landmarks.near(region.getSeed(), chunk.getPos().getMinBlockX(), chunk.getPos().getMinBlockZ());
+        new Pines(chunk,hills).grow(sites);
+    }
+
+    @Override
+    public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
+        super.applyBiomeDecoration(level,chunk,structures);
+        var pos = chunk.getPos();
+        for (var site : landmarks.near(level.getSeed(),pos.getMinBlockX(),pos.getMinBlockZ())) {
+            if (Math.abs(pos.getMiddleBlockX()-site.x()) <= site.w()+16
+                    && Math.abs(pos.getMiddleBlockZ()-site.z()) <= site.d()+16)
+                new NordicWorks(level,pos,site,hills).build();
+        }
+    }
     @Override public void spawnOriginalMobs(WorldGenRegion region) {}
     @Override public void addDebugScreenInfo(List<String> lines, RandomState state, BlockPos pos) {
         lines.add("Highlands " + hills.sample(pos.getX(),pos.getZ()));
