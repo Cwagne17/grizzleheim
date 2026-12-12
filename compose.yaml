@@ -1,0 +1,42 @@
+name: grizzleheim-dev
+
+services:
+  minecraft:
+    image: itzg/minecraft-server:java17@sha256:8dc3442c10747089472ee6840d1c217c0ab74ec17a7fc03bba0ee0dadc25f2eb
+    environment:
+      EULA: "${GRIZZLEHEIM_ACCEPT_EULA:-false}"
+      TYPE: FORGE
+      VERSION: "1.20.1"
+      FORGE_VERSION: "47.4.28"
+      MEMORY: 2G
+      ENABLE_RCON: "true"
+      RCON_PASSWORD_FILE: /run/secrets/rcon_password
+      SYNC_SKIP_NEWER_IN_DESTINATION: "false"
+      LEVEL_TYPE: minecraft:flat
+      GENERATOR_SETTINGS: >-
+        {"biome":"minecraft:plains","layers":[
+        {"block":"minecraft:bedrock","height":1},
+        {"block":"minecraft:dirt","height":2},
+        {"block":"minecraft:grass_block","height":1}],"structure_overrides":[]}
+      VIEW_DISTANCE: "6"
+      SIMULATION_DISTANCE: "4"
+    ports:
+      - "127.0.0.1:${GRIZZLEHEIM_GAME_PORT:-25565}:25565"
+    secrets:
+      - rcon_password
+    volumes:
+      - server-data:/data
+      - type: bind
+        source: ./build/integration/mods
+        target: /mods
+        read_only: true
+        bind:
+          create_host_path: false
+    stop_grace_period: 1m
+
+secrets:
+  rcon_password:
+    file: ./.local/rcon-password
+
+volumes:
+  server-data:

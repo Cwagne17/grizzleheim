@@ -1,0 +1,17 @@
+/.gradle/
+/build/
+/run/
+/.local/
+/.idea/
+/.vscode/
+/.classpath
+/.project
+/.settings/
+/bin/
+/out/
+*.iml
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
