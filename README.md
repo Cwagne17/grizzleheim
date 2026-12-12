@@ -1,6 +1,6 @@
 # Grizzleheim
 
-Grizzleheim is a standalone, Nordic-inspired Minecraft adventure mod. Phase 1 establishes the Forge development and QA workflow.
+Grizzleheim is a standalone, Nordic-inspired Minecraft adventure mod. The [Bear Guard and creative QA world](docs/character-pipeline.md) demonstrate the playable character pipeline.
 
 ## Setup
 
@@ -12,12 +12,13 @@ Grizzleheim is a standalone, Nordic-inspired Minecraft adventure mod. Phase 1 es
 | Command | What it does |
 | --- | --- |
 | `make build` | Builds the reobfuscated distribution JAR in `build/libs/`. |
+| `make qa-client` | Opens the local creative test world. Use `/grizzleheim qa combat` to fight the Bear Guard. |
 | `make test` | Runs the Forge GameTest server and exits with the test result. |
 | `make validate` | Validates Compose, builds the mod, and compiles the GameTests. |
 | `make server` | Builds and stages both mod JARs, creates a local RCON secret on first use, and starts or recreates the server. Waits for its health check. |
 | `make stop` | Stops the server and preserves its world volume. |
 | `make logs` | Follows the dedicated server logs. |
-| `make smoke` | Calls `grizzleheim status` over RCON inside the running server and checks its response. |
+| `make smoke` | Checks status and a real Bear Guard spawn via internal RCON. |
 | `make qa` | Runs validation, GameTests, server startup, and RCON smoke in order. Leaves the server running. |
 | `make client` | Launches the Forge development client with GeckoLib. |
 

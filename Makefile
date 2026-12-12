@@ -4,7 +4,7 @@ SERVER_WAIT_SECONDS ?= 600
 # An explicit environment setting takes precedence over the local Compose file.
 export GRIZZLEHEIM_ACCEPT_EULA ?= $(shell if test -f .env && grep -Fxq 'GRIZZLEHEIM_ACCEPT_EULA=true' .env; then echo true; else echo false; fi)
 
-.PHONY: build test validate server stop logs smoke qa client require-eula
+.PHONY: build test validate assets server stop logs smoke qa client qa-client require-eula
 
 build:
 	$(GRADLE) build
@@ -14,7 +14,11 @@ test: require-eula
 
 validate:
 	docker compose config --quiet
+	$(MAKE) assets
 	$(GRADLE) build gameTestClasses
+
+assets:
+	python3 scripts/validate-character.py
 
 server: require-eula
 	$(GRADLE) build stageIntegrationMods
@@ -38,6 +42,9 @@ qa: require-eula
 
 client: require-eula
 	$(GRADLE) runClient
+
+qa-client: require-eula
+	$(GRADLE) runClient -PgrizzleheimQa=true
 
 require-eula:
 	@if [ "$$GRIZZLEHEIM_ACCEPT_EULA" != true ]; then \

@@ -12,6 +12,12 @@
 *.iml
 *.log
 .DS_Store
+/art/references/**
+!/art/references/README.md
 .env
 .env.*
 !.env.example
+
+# Superseded animation review captures
+/art/blockbench/bear_guard/attack_slam_impact.png
+/art/blockbench/bear_guard/attack_sweep_impact.png

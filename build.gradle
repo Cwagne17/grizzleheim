@@ -37,6 +37,7 @@ minecraft {
         }
         client {
             workingDirectory project.file('run/client')
+            property 'grizzleheim.qa', providers.gradleProperty('grizzleheimQa').orElse('false').get()
             mods {
                 grizzleheim {
                     source sourceSets.main
