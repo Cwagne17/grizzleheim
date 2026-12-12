@@ -31,3 +31,7 @@ For a standalone client installation, use Minecraft 1.20.1 with Forge 47.4.28 an
 The workflow validates and builds on push and pull request. After the repository owner accepts the Minecraft EULA for CI, they can set the repository Actions variable `GRIZZLEHEIM_ACCEPT_EULA` to `true` in **Settings → Secrets and variables → Actions → Variables**. The workflow then runs the compiled GameTests and fails on test failures. Until that opt-in is configured, the workflow reports the skipped runtime tests. Local acceptance and credentials stay in ignored files.
 
 See the [development architecture](docs/development.md), [Blockbench workflow](docs/blockbench.md), and [project conventions](AGENTS.md).
+
+## Experimental realm
+
+Launch `make realm-client` for the separate [highlands exploration save and viewpoint commands](docs/highlands.md).

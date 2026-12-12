@@ -38,6 +38,7 @@ minecraft {
         client {
             workingDirectory project.file('run/client')
             property 'grizzleheim.qa', providers.gradleProperty('grizzleheimQa').orElse('false').get()
+            property "grizzleheim.realm", providers.gradleProperty("realm").orElse("off").get()
             mods {
                 grizzleheim {
                     source sourceSets.main

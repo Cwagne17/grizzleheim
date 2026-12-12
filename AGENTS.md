@@ -11,3 +11,4 @@
 - Inspect the local art references for visual direction. Keep proprietary reference images ignored and create original distributed assets.
 - Run `make assets` after editing character assets. Open saved models in a fresh Blockbench project for round-trip checks. Review viewport screenshots and animation playback, then obtain visual approval before creating variants.
 - Keep combat thresholds, impact ticks, cooldowns, and damage in `BearAttack`. Use `make qa` for server and Docker verification and `make qa-client` for in-game visual and combat review. Keep the generated QA save under `run/`.
+- Keep terrain sampling deterministic across chunk boundaries. Use a fresh preview save suffix for terrain changes. Verify arrival with GameTests and inspect ground and aerial views with `make realm-client REALM_MODE=capture`. See docs/highlands.md.

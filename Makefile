@@ -51,3 +51,7 @@ require-eula:
 		echo 'Read and accept the Minecraft EULA before launching Minecraft. See README.md.' >&2; \
 		exit 1; \
 	fi
+
+.PHONY: realm-client
+realm-client: require-eula
+	$(GRADLE) runClient -Prealm=$(or $(REALM_MODE),explore)

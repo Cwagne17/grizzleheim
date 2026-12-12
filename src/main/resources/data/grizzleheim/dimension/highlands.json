@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "grizzleheim:highlands",
+    "landscape_seed": 719,
+    "biome_source": {"type": "minecraft:fixed", "biome": "grizzleheim:pine_heights"}
+  }
+}

@@ -12,6 +12,7 @@ public final class Grizzleheim {
     public static final String MOD_ID = "grizzleheim";
 
     public Grizzleheim() {
+        io.github.cwagne17.grizzleheim.realm.HighlandGenerator.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModEntities.register(FMLJavaModLoadingContext.get().getModEventBus());
         MinecraftForge.EVENT_BUS.addListener(StatusCommand::register);
         MinecraftForge.EVENT_BUS.addListener(QaWorld::register);
