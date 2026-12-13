@@ -23,6 +23,26 @@ import static io.github.cwagne17.grizzleheim.entity.Kind.Style.*;
 
 public final class Folk extends PathfinderMob implements GeoEntity {
     public final Kind kind;
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> ROLE =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(Folk.class,
+                    net.minecraft.network.syncher.EntityDataSerializers.INT);
+    @Override protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(ROLE,0);
+    }
+    public int role() { return entityData.get(ROLE); }
+    public void role(int value) { entityData.set(ROLE,value); refreshDimensions(); }
+    public Kind.Faction allegiance() {
+        return role()==-2 ? Kind.Faction.TOWN : role()!=0 ? Kind.Faction.RAIDER : kind.faction;
+    }
+    @Override public EntityDimensions getDimensions(Pose pose) {
+        return super.getDimensions(pose).scale(role()>0?1.18f:1);
+    }
+    @Override public void onSyncedDataUpdated(net.minecraft.network.syncher.EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if(ROLE.equals(key)) refreshDimensions();
+    }
+
     private final AnimatableInstanceCache cache=GeckoLibUtil.createInstanceCache(this);
     private LivingEntity victim;
     private int start,next;
@@ -35,9 +55,10 @@ public final class Folk extends PathfinderMob implements GeoEntity {
         goalSelector.addGoal(0,new FloatGoal(this));
         if(kind.style!=PEACE) {
             targetSelector.addGoal(1,new HurtByTargetGoal(this));
-            if(kind.faction.hostile()) targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,Player.class,true));
-            if(kind.faction.friendly()) targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(
-                    this,LivingEntity.class,10,true,false,e->e instanceof Enemy || e instanceof Folk f && f.kind.faction.hostile()));
+            targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,Player.class,8,true,false,
+                    e->allegiance().hostile()));
+            targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(
+                    this,LivingEntity.class,10,true,false,e->allegiance().friendly() && (e instanceof Enemy || e instanceof Folk f && f.allegiance().hostile())));
             goalSelector.addGoal(1,new Fight());
         } else goalSelector.addGoal(1,new PanicGoal(this,1.3));
         goalSelector.addGoal(3,new MoveTowardsRestrictionGoal(this,1));
@@ -63,6 +84,7 @@ public final class Folk extends PathfinderMob implements GeoEntity {
 
     @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putInt("SagaRole",role());
         if(hasRestriction()) {
             tag.putLong("HomePost",getRestrictCenter().asLong());
             tag.putInt("PostRadius",(int)getRestrictRadius());
@@ -70,19 +92,23 @@ public final class Folk extends PathfinderMob implements GeoEntity {
     }
     @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        role(tag.getInt("SagaRole"));
         if(tag.contains("HomePost")) restrictTo(net.minecraft.core.BlockPos.of(tag.getLong("HomePost")),tag.getInt("PostRadius"));
     }
 
     @Override public boolean isAlliedTo(Entity e) {
-        return super.isAlliedTo(e) || kind!=null && (e instanceof Folk f && kind.faction.allied(f.kind.faction)
-                || kind.faction.friendly() && (e instanceof BearGuard || e instanceof Player));
+        return super.isAlliedTo(e) || kind!=null && (e instanceof Folk f && allegiance().allied(f.allegiance())
+                || allegiance().friendly() && (e instanceof BearGuard || e instanceof Player));
     }
     @Override public boolean onClimbable() {
         return kind!=null && kind.style==BITE && horizontalCollision || super.onClimbable();
     }
     @Override protected InteractionResult mobInteract(Player player,InteractionHand hand) {
-        if(!kind.faction.friendly()) return super.mobInteract(player,hand);
-        if(player instanceof ServerPlayer p) Stories.talk(p,this);
+        if(!allegiance().friendly()) return super.mobInteract(player,hand);
+        if(player instanceof ServerPlayer p && hand==InteractionHand.MAIN_HAND) {
+            playSound(SoundEvents.VILLAGER_AMBIENT,.45f,.72f);
+            Council.open(p,this);
+        }
         return InteractionResult.sidedSuccess(level().isClientSide);
     }
     private static RawAnimation loop(String action) { return RawAnimation.begin().thenLoop("animation.folk."+action); }

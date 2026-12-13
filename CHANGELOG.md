@@ -4,6 +4,9 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The historic
 
 ## Unreleased
 
+### Added
+- Resident dialogue with server-checked choices, inventory payments and portraits. Replenishing road posts track cooldowns across saves. Folk support synchronized faction overrides and hand-slot attachments.
+
 ### Changed
 - Reworked raven plumage, robes and profiles, rebuilt treants around branching trunks and adjusted wolf and grendel scale and melee reach. Visual approval pending.
 - Consolidated development on main and documented the review and release workflow.

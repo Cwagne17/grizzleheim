@@ -42,6 +42,7 @@ public final class ModEntities {
     private ModEntities() {}
 
     public static void register(IEventBus bus) {
+        Council.register(bus);
         ENTITIES.register(bus);
         ITEMS.register(bus);
         bus.addListener(ModEntities::attributes);

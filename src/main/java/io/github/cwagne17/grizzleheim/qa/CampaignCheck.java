@@ -34,6 +34,8 @@ final class CampaignCheck {
                     var npc=targets.get(0);
                     p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,npc.getEyePosition());
                     npc.interact(p,InteractionHand.MAIN_HAND);
+                    if(p.containerMenu instanceof Council menu)
+                        menu.clickMenuButton(p,p.getMainHandItem().is(Items.SPRUCE_LOG)?2:0);
                 }
             }
             case "before","after" -> inspect(p,step.equals("after"));

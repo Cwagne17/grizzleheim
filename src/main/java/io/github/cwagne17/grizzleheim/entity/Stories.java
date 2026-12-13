@@ -20,7 +20,7 @@ public final class Stories {
         Advancement a=event(player,id);
         return a!=null && player.getAdvancements().getOrStartProgress(a).isDone();
     }
-    private static void grant(ServerPlayer player,String id) {
+    public static void grant(ServerPlayer player,String id) {
         Advancement a=event(player,id);
         if(a!=null && !done(player,id)) player.getAdvancements().award(a,"witness");
     }
@@ -44,7 +44,7 @@ public final class Stories {
     public static void talk(ServerPlayer p,Folk npc) {
         String key="welcome";
         if(here(p) && npc.getTags().contains("northguard")) {
-            var held=p.getMainHandItem();
+
             switch(npc.kind) {
                 case BEAR_CHIEFTAIN -> {
                     if(done(p,"raid")) {
@@ -56,15 +56,7 @@ public final class Stories {
                     }
                 }
                 case BEAR_MERCHANT -> {
-                    if(held.is(Items.EMERALD)) {
-                        held.shrink(1);
-                        p.getInventory().placeItemBackInInventory(new ItemStack(Items.BREAD,3));
-                        key="trade";
-                    } else if(held.is(Items.SPRUCE_LOG) && held.getCount()>=4 && done(p,"arrival") && !done(p,"timber")) {
-                        held.shrink(4);
-                        grant(p,"timber");
-                        key="timber";
-                    } else if(done(p,"square")) {
+                    if(done(p,"square")) {
                         grant(p,"market");
                         key=done(p,"raid")?"report":"warning";
                     } else key="shop";

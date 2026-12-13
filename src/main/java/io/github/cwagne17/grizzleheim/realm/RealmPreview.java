@@ -19,7 +19,7 @@ public final class RealmPreview {
     public static final String MODE = System.getProperty("grizzleheim.realm", "off");
     public static final long SEED = Long.parseLong(System.getProperty("grizzleheim.previewSeed","42"));
     public static boolean studio() { return MODE.equals("showcase") || MODE.equals("review"); }
-    public static final String SAVE = (MODE.equals("review")?"review_rpg_01_":studio()?"showcase_rpg_01_":"northguard_rpg_01_") + SEED;
+    public static final String SAVE = (MODE.equals("review")?"review_rpg_05_":studio()?"showcase_rpg_05_":"northguard_rpg_05_") + SEED;
     public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION,
             new ResourceLocation(Grizzleheim.MOD_ID, "highlands"));
 

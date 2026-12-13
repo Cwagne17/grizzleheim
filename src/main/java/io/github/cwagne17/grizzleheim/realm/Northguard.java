@@ -23,12 +23,7 @@ final class Northguard {
             new Resident(BEAR_CIVILIAN,"Birke • Baker",-39,31),
             new Resident(BEAR_CIVILIAN,"Arne • Ferryman",-14,56),
             new Resident(BEAR_CIVILIAN,"Halla • Smith",-32,-18),
-            new Resident(POLAR_WARRIOR,"Isrun • Northern envoy",46,-20),
-            new Resident(BOAR_BARBARIAN,"East road raider",196,1),
-            new Resident(BOAR_BARBARIAN,"East road raider",210,5),
-            new Resident(BOAR_BARBARIAN,"East road raider",223,8),
-            new Resident(BOAR_BARBARIAN,"East road raider",233,9));
-
+            new Resident(POLAR_WARRIOR,"Isrun • Northern envoy",46,-20));
     static void populate(net.minecraft.server.level.WorldGenRegion region) {
         var chunk=region.getCenter();
         for(var r:RESIDENTS) {
