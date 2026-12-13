@@ -21,3 +21,11 @@
 # Superseded animation review captures
 /art/blockbench/bear_guard/attack_slam_impact.png
 /art/blockbench/bear_guard/attack_sweep_impact.png
+
+/.venv-references/
+/local-audio/
+/art/references/**/*.png
+/art/references/**/*.jpeg
+/art/references/**/*.jpg
+/art/references/**/*.webp
+/art/references/**/*.svg

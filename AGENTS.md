@@ -16,3 +16,9 @@
 
 - Keep new species in the Kind catalog and family generator. Preserve BearAttack for the original guard. Check editor and runtime rotations and review rigs in fresh Blockbench tabs. See docs/species.md.
 - Keep FTB dependencies optional and checksum-pinned. Use stable quest IDs and server-awarded criteria. Keep automated campaign checks in separate review saves.
+
+## Mainline workflow
+
+Work on main tracking origin/main. Fetch and check ancestry first. Preserve unrelated edits and never force-push. Reserve temporary branches for isolated high-risk experiments. Check staged paths and diffs, run relevant Make checks, update CHANGELOG.md under Unreleased and push coherent Conventional Commits throughout development. Monitor Actions for the pushed SHA and investigate failures. Use annotated milestone tags after validation. Only record personal approval when the owner grants it. Verify merged ancestry on origin/main before pruning obsolete branches.
+
+Maintain docs/architecture.md, docs/roadmap.md and docs/known-limitations.md. Keep reference images, review outputs and private audio packs local. Distinguish staged checks, survival playthroughs and simultaneous multiplayer evidence.

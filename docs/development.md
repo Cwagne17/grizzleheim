@@ -26,3 +26,5 @@ The container keeps world state, properties, and logs in its named `server-data`
 - If Docker Compose validates but the server cannot start, check `docker info` for daemon access. In a sandboxed coding session, Docker socket access may require escalation.
 - If the initial server readiness check times out while Forge is downloading or installing, check `make logs` and retry with a longer `SERVER_WAIT_SECONDS`.
 - If Forge skips startup because of the EULA, verify the opt-in in `.env` or the exported environment. For CI, check the repository Actions variable.
+
+Develop on main. See [workflow](../AGENTS.md) for checkpoint rules. Keep local audio packs in ignored run profiles.

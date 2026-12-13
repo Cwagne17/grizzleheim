@@ -1,0 +1,31 @@
+# Changelog
+
+Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The historical entries describe development milestones, not published versions.
+
+## Unreleased
+
+### Changed
+- Consolidated development on main and documented the review and release workflow.
+
+## Phase 4 · e1f3dba
+
+### Added
+- Seven species families, a character showcase, settlement residents and a separate Forge pack for The East Watch. The campaign uses hidden advancements and FTB Quests.
+
+## Phase 3 · 718a2ba
+
+### Added
+- Floating Highlands, Nordic wilderness landmarks, Northguard, settlement guards and round-trip travel to Waystone.
+
+## Phase 2 · df159e9
+
+### Added
+- Editable Bear Guard, GeckoLib animations, timed melee behavior and a creative QA arena.
+
+## Phase 1 · 1daaab4
+
+### Added
+- Forge development scaffold, Make checks, Docker integration and GitHub Actions.
+
+### Fixed
+- Corrected the Gradle distribution checksum.

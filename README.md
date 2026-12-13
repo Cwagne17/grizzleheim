@@ -39,3 +39,5 @@ Launch `make realm-client` for the separate [highlands exploration save and view
 ## RPG development
 
 Use `make rpg-client` for the optional [character showcase and Northguard campaign](docs/species.md). The standalone profile remains independent of FTB Quests.
+
+See [architecture](docs/architecture.md), [roadmap](docs/roadmap.md), [validation boundaries](docs/known-limitations.md) and [changelog](CHANGELOG.md).

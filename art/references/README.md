@@ -106,3 +106,4 @@ Wizard101 reference images belong to their respective rights holders and are ret
 Do not redistribute proprietary screenshots, models, textures, sounds or other extracted game assets as part of the Grizzleheim mod.
 
 All distributed mod assets should be original or appropriately licensed.
+Keep manually gathered character, environment and boss images local. Record provenance separately. Never export reference imagery or soundtrack files with the mod.
