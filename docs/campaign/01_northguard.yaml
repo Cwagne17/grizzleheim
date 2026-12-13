@@ -1,0 +1,151 @@
+chapter: northguard
+name: Northguard
+quest_giver: Yrsa
+lair: Great Hall
+boss: null
+quests:
+- id: northguard.01
+  name: Call of the North
+  icon:
+    item: minecraft:ender_eye
+    description: ender eye
+  description: Prove your Ender Dragon victory and activate the Waystone.
+  prerequisites: []
+  next:
+  - northguard.02
+  objectives:
+  - type: entry
+    goal: Prove your Ender Dragon victory and activate the Waystone.
+    event_key: northguard.01.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 100
+    currency: 10
+  dialogue:
+    speaker: Yrsa
+    offer: The northern roads are failing, and our people need someone who has faced the dangers beyond
+      this world.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: northguard.02
+  name: Bears in the Woods
+  icon:
+    item: minecraft:spruce_sapling
+    description: spruce sapling
+  description: Reach Northguard and discover the Great Hall.
+  prerequisites:
+  - northguard.01
+  next:
+  - northguard.03
+  objectives:
+  - type: discover
+    goal: Reach Northguard and discover the Great Hall.
+    event_key: northguard.02.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 100
+    currency: 10
+- id: northguard.03
+  name: The King and I
+  icon:
+    item: minecraft:golden_helmet
+    description: golden helmet
+  description: Meet the chieftain and learn of the missing caravans.
+  prerequisites:
+  - northguard.02
+  next:
+  - northguard.04
+  objectives:
+  - type: talk
+    goal: Meet the chieftain and learn of the missing caravans.
+    event_key: northguard.03.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 100
+    currency: 10
+  dialogue:
+    speaker: Yrsa
+    offer: I have a task for you. Meet the chieftain and learn of the missing caravans.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: northguard.04
+  name: Lending a Paw
+  icon:
+    item: minecraft:bread
+    description: bread
+  description: Deliver supplies to the waterfront quartermaster.
+  prerequisites:
+  - northguard.03
+  next:
+  - northguard.05
+  objectives:
+  - type: deliver
+    goal: Deliver supplies to the waterfront quartermaster.
+    event_key: northguard.04.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 100
+    currency: 10
+- id: northguard.05
+  name: Hammer and Tongs
+  icon:
+    item: minecraft:anvil
+    description: anvil
+  description: Meet the blacksmith and learn about hardened regional metals.
+  prerequisites:
+  - northguard.04
+  next:
+  - northguard.06
+  objectives:
+  - type: talk
+    goal: Meet the blacksmith and learn about hardened regional metals.
+    event_key: northguard.05.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 100
+    currency: 10
+  dialogue:
+    speaker: Yrsa
+    offer: I have a task for you. Meet the blacksmith and learn about hardened regional metals.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: northguard.06
+  name: News of the North
+  icon:
+    item: minecraft:map
+    description: map
+  description: Accept the investigation and unlock Savarstaad.
+  prerequisites:
+  - northguard.05
+  next:
+  - savarstaad.01
+  objectives:
+  - type: talk
+    goal: Accept the investigation and unlock Savarstaad.
+    event_key: northguard.06.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 100
+    currency: 10
+    unlock_region: savarstaad
+  dialogue:
+    speaker: Yrsa
+    offer: I have a task for you. Accept the investigation and unlock Savarstaad.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.

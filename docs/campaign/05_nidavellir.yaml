@@ -1,0 +1,183 @@
+chapter: nidavellir
+name: Nidavellir
+quest_giver: Rune Keeper
+lair: Forgotten Sanctuary
+boss: Ancient Treant Guardian
+quests:
+- id: nidavellir.01
+  name: Chip Off the Old Block
+  icon:
+    item: minecraft:chiseled_stone_bricks
+    description: chiseled stone bricks
+  description: Investigate the monumental underground entrance.
+  prerequisites:
+  - mirkholm.09
+  next:
+  - nidavellir.02
+  objectives:
+  - type: discover
+    goal: Investigate the monumental underground entrance.
+    event_key: nidavellir.01.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 300
+    currency: 30
+  dialogue:
+    speaker: Rune Keeper
+    offer: The roots remember what the stone has forgotten. Find the source of the guardian’s unrest.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: nidavellir.02
+  name: The Tower of Lore
+  icon:
+    item: minecraft:book
+    description: book
+  description: Consult the Rune Keeper about the ancient sanctuary.
+  prerequisites:
+  - nidavellir.01
+  next:
+  - nidavellir.03
+  objectives:
+  - type: talk
+    goal: Consult the Rune Keeper about the ancient sanctuary.
+    event_key: nidavellir.02.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 300
+    currency: 30
+  dialogue:
+    speaker: Rune Keeper
+    offer: I have a task for you. Consult the Rune Keeper about the ancient sanctuary.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: nidavellir.03
+  name: The Eye of Truth
+  icon:
+    item: minecraft:amethyst_shard
+    description: amethyst shard
+  description: Recover a runic lens from a hidden chamber.
+  prerequisites:
+  - nidavellir.02
+  next:
+  - nidavellir.04
+  objectives:
+  - type: recover
+    goal: Recover a runic lens from a hidden chamber.
+    event_key: nidavellir.03.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 300
+    currency: 30
+- id: nidavellir.04
+  name: The Gates of Draugarth
+  icon:
+    item: minecraft:copper_ingot
+    description: copper ingot
+  description: Activate the copper shrine and open the sanctuary route.
+  prerequisites:
+  - nidavellir.03
+  next:
+  - nidavellir.05
+  objectives:
+  - type: puzzle
+    goal: Activate the copper shrine and open the sanctuary route.
+    event_key: nidavellir.04.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 300
+    currency: 30
+- id: nidavellir.05
+  name: Thrice-Blessed Blade
+  icon:
+    item: minecraft:diamond_sword
+    description: diamond sword
+  description: Augment Moonsteel equipment using runic fragments and heartwood.
+  prerequisites:
+  - nidavellir.04
+  next:
+  - nidavellir.06
+  objectives:
+  - type: craft
+    goal: Augment Moonsteel equipment using runic fragments and heartwood.
+    event_key: nidavellir.05.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 300
+    currency: 30
+- id: nidavellir.06
+  name: All Is Revealed
+  icon:
+    item: minecraft:oak_sapling
+    description: oak sapling
+  description: Reach the sacred tree and discover why its guardian is hostile.
+  prerequisites:
+  - nidavellir.05
+  next:
+  - nidavellir.07
+  objectives:
+  - type: discover
+    goal: Reach the sacred tree and discover why its guardian is hostile.
+    event_key: nidavellir.06.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 300
+    currency: 30
+- id: nidavellir.07
+  name: Spiritual Father
+  icon:
+    item: minecraft:moss_block
+    description: moss block
+  description: Defeat the corrupted Ancient Treant Guardian and restore the sanctuary.
+  prerequisites:
+  - nidavellir.06
+  next:
+  - nidavellir.08
+  objectives:
+  - type: boss
+    goal: Defeat the corrupted Ancient Treant Guardian and restore the sanctuary.
+    event_key: nidavellir.07.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+    target: Ancient Treant Guardian
+  reward:
+    xp: 300
+    currency: 30
+    first_clear_seal: nidavellir
+    boss_core: 1
+    boss_tokens: 3
+    repeatable_loot: true
+- id: nidavellir.08
+  name: Roots of Peace
+  icon:
+    item: minecraft:flowering_azalea
+    description: flowering azalea
+  description: Bring the restored rune to Yrsa.
+  prerequisites:
+  - nidavellir.07
+  next:
+  - ravenscar.01
+  objectives:
+  - type: turn_in
+    goal: Bring the restored rune to Yrsa.
+    event_key: nidavellir.08.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 300
+    currency: 30
+    unlock_region: ravenscar
+  dialogue:
+    speaker: Yrsa
+    offer: I have a task for you. Bring the restored rune to Yrsa.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Your victory is recorded. The next road is open to you.

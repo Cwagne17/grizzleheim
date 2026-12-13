@@ -1,0 +1,192 @@
+chapter: mirkholm
+name: Mirkholm Keep
+quest_giver: Wolf Warden
+lair: Fanghold Citadel
+boss: Rogue Wolf Commander
+quests:
+- id: mirkholm.01
+  name: A Wolf Among Bears
+  icon:
+    item: minecraft:bone
+    description: bone
+  description: Meet the wolf envoy at Northguard.
+  prerequisites:
+  - vigrid.08
+  next:
+  - mirkholm.02
+  objectives:
+  - type: talk
+    goal: Meet the wolf envoy at Northguard.
+    event_key: mirkholm.01.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 250
+    currency: 25
+  dialogue:
+    speaker: Wolf Warden
+    offer: Our scouts have vanished. A commander has turned our own banners against us.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: mirkholm.02
+  name: Where Wolves?
+  icon:
+    item: minecraft:compass
+    description: compass
+  description: Locate the friendly wolf settlement.
+  prerequisites:
+  - mirkholm.01
+  next:
+  - mirkholm.03
+  objectives:
+  - type: discover
+    goal: Locate the friendly wolf settlement.
+    event_key: mirkholm.02.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 250
+    currency: 25
+- id: mirkholm.03
+  name: Wolf Scouts
+  icon:
+    item: minecraft:bow
+    description: bow
+  description: Find the missing scouts and recover their patrol report.
+  prerequisites:
+  - mirkholm.02
+  next:
+  - mirkholm.04
+  objectives:
+  - type: recover
+    goal: Find the missing scouts and recover their patrol report.
+    event_key: mirkholm.03.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 250
+    currency: 25
+- id: mirkholm.04
+  name: Wolves at the Gate
+  icon:
+    item: minecraft:shield
+    description: shield
+  description: Defend the settlement against a hostile wolf patrol.
+  prerequisites:
+  - mirkholm.03
+  next:
+  - mirkholm.05
+  objectives:
+  - type: defend
+    goal: Defend the settlement against a hostile wolf patrol.
+    event_key: mirkholm.04.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 250
+    currency: 25
+- id: mirkholm.05
+  name: Blood Brother
+  icon:
+    item: minecraft:iron_ingot
+    description: iron ingot
+  description: Learn Moonsteel processing and craft a piece of Moonsteel equipment.
+  prerequisites:
+  - mirkholm.04
+  next:
+  - mirkholm.06
+  objectives:
+  - type: craft
+    goal: Learn Moonsteel processing and craft a piece of Moonsteel equipment.
+    event_key: mirkholm.05.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 250
+    currency: 25
+- id: mirkholm.06
+  name: Leaders of the Pack
+  icon:
+    item: minecraft:crossbow
+    description: crossbow
+  description: Defeat two rogue wolf captains.
+  prerequisites:
+  - mirkholm.05
+  next:
+  - mirkholm.07
+  objectives:
+  - type: combat
+    goal: Defeat two rogue wolf captains.
+    event_key: mirkholm.06.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 250
+    currency: 25
+- id: mirkholm.07
+  name: My Brother’s Enemy
+  icon:
+    item: minecraft:iron_sword
+    description: iron sword
+  description: Locate Fanghold Citadel using the recovered military plans.
+  prerequisites:
+  - mirkholm.06
+  next:
+  - mirkholm.08
+  objectives:
+  - type: discover
+    goal: Locate Fanghold Citadel using the recovered military plans.
+    event_key: mirkholm.07.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 250
+    currency: 25
+- id: mirkholm.08
+  name: The Broken Banner
+  icon:
+    item: minecraft:red_banner
+    description: red banner
+  description: Defeat the Rogue Wolf Commander.
+  prerequisites:
+  - mirkholm.07
+  next:
+  - mirkholm.09
+  objectives:
+  - type: boss
+    goal: Defeat the Rogue Wolf Commander.
+    event_key: mirkholm.08.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+    target: Rogue Wolf Commander
+  reward:
+    xp: 250
+    currency: 25
+    first_clear_seal: mirkholm
+    boss_core: 1
+    boss_tokens: 3
+    repeatable_loot: true
+- id: mirkholm.09
+  name: A Pack United
+  icon:
+    item: minecraft:emerald
+    description: emerald
+  description: Report the peace agreement to Yrsa.
+  prerequisites:
+  - mirkholm.08
+  next:
+  - nidavellir.01
+  objectives:
+  - type: turn_in
+    goal: Report the peace agreement to Yrsa.
+    event_key: mirkholm.09.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 250
+    currency: 25
+    unlock_region: nidavellir
+  dialogue:
+    speaker: Yrsa
+    offer: I have a task for you. Report the peace agreement to Yrsa.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Your victory is recorded. The next road is open to you.

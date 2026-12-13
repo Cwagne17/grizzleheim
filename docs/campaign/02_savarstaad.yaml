@@ -1,0 +1,174 @@
+chapter: savarstaad
+name: Savarstaad Pass
+quest_giver: Forest Scout
+lair: Bloodtusk Encampment
+boss: Boar Warlord
+quests:
+- id: savarstaad.01
+  name: Dusty Roads
+  icon:
+    item: minecraft:compass
+    description: compass
+  description: Follow the forest road to the abandoned caravan.
+  prerequisites:
+  - northguard.06
+  next:
+  - savarstaad.02
+  objectives:
+  - type: discover
+    goal: Follow the forest road to the abandoned caravan.
+    event_key: savarstaad.01.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 150
+    currency: 15
+  dialogue:
+    speaker: Forest Scout
+    offer: The caravan never reached our gates. Follow the broken trail before the raiders erase it.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: savarstaad.02
+  name: The Long Way
+  icon:
+    item: minecraft:paper
+    description: paper
+  description: Recover a caravan ledger from the wreckage.
+  prerequisites:
+  - savarstaad.01
+  next:
+  - savarstaad.03
+  objectives:
+  - type: recover
+    goal: Recover a caravan ledger from the wreckage.
+    event_key: savarstaad.02.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 150
+    currency: 15
+- id: savarstaad.03
+  name: One in the Snout
+  icon:
+    item: minecraft:iron_axe
+    description: iron axe
+  description: Defeat a raiding party of four hostile boars.
+  prerequisites:
+  - savarstaad.02
+  next:
+  - savarstaad.04
+  objectives:
+  - type: combat
+    goal: Defeat a raiding party of four hostile boars.
+    event_key: savarstaad.03.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 150
+    currency: 15
+- id: savarstaad.04
+  name: Hunter-Gatherer
+  icon:
+    item: minecraft:raw_iron
+    description: raw iron
+  description: Mine Runic Ore, process it and craft a Runic Steel weapon or armor piece.
+  prerequisites:
+  - savarstaad.03
+  next:
+  - savarstaad.05
+  objectives:
+  - type: craft
+    goal: Mine Runic Ore, process it and craft a Runic Steel weapon or armor piece.
+    event_key: savarstaad.04.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 150
+    currency: 15
+- id: savarstaad.05
+  name: Taking Names
+  icon:
+    item: minecraft:spyglass
+    description: spyglass
+  description: Defeat the named raider captain and recover his orders.
+  prerequisites:
+  - savarstaad.04
+  next:
+  - savarstaad.06
+  objectives:
+  - type: combat
+    goal: Defeat the named raider captain and recover his orders.
+    event_key: savarstaad.05.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 150
+    currency: 15
+- id: savarstaad.06
+  name: Break the Blockade
+  icon:
+    item: minecraft:shield
+    description: shield
+  description: Use the orders and trail markers to locate Bloodtusk Encampment.
+  prerequisites:
+  - savarstaad.05
+  next:
+  - savarstaad.07
+  objectives:
+  - type: discover
+    goal: Use the orders and trail markers to locate Bloodtusk Encampment.
+    event_key: savarstaad.06.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 150
+    currency: 15
+- id: savarstaad.07
+  name: The Bigger They Are
+  icon:
+    item: minecraft:golden_axe
+    description: golden axe
+  description: Defeat the Boar Warlord.
+  prerequisites:
+  - savarstaad.06
+  next:
+  - savarstaad.08
+  objectives:
+  - type: boss
+    goal: Defeat the Boar Warlord.
+    event_key: savarstaad.07.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+    target: Boar Warlord
+  reward:
+    xp: 150
+    currency: 15
+    first_clear_seal: savarstaad
+    boss_core: 1
+    boss_tokens: 3
+    repeatable_loot: true
+- id: savarstaad.08
+  name: A Road Reopened
+  icon:
+    item: minecraft:emerald
+    description: emerald
+  description: Report the victory to Yrsa in Northguard.
+  prerequisites:
+  - savarstaad.07
+  next:
+  - vigrid.01
+  objectives:
+  - type: turn_in
+    goal: Report the victory to Yrsa in Northguard.
+    event_key: savarstaad.08.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 150
+    currency: 15
+    unlock_region: vigrid
+  dialogue:
+    speaker: Yrsa
+    offer: I have a task for you. Report the victory to Yrsa in Northguard.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Your victory is recorded. The next road is open to you.

@@ -48,9 +48,15 @@ public final class Rewards {
     }
 
     void victory(ServerPlayer p) {
-        boolean first=!chapter.done(p,"victory");
+        var data=p.getPersistentData();
+        String persisted=net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG;
+        if(!data.contains(persisted)) data.put(persisted,new net.minecraft.nbt.CompoundTag());
+        var flags=data.getCompound(persisted);
+        String paid="grizzleheim.seal."+chapter.id();
+        boolean first=!chapter.done(p,"victory") && !flags.getBoolean(paid);
         chapter.grant(p,"victory");
         if(!chapter.done(p,"victory")) return;
+        flags.putBoolean(paid,true);
         var inventory=p.getInventory();
         if(first) inventory.placeItemBackInInventory(new ItemStack(seal.get()));
         inventory.placeItemBackInInventory(new ItemStack(mark.get(),2));

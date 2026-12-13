@@ -1,7 +1,7 @@
 package io.github.cwagne17.grizzleheim.realm;
 
 import io.github.cwagne17.grizzleheim.entity.*;
-import net.minecraft.core.BlockPos;
+import static net.minecraft.commands.Commands.literal;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.*;
 import net.minecraft.world.InteractionResult;
@@ -18,6 +18,28 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid="grizzleheim")
 public final class Campaign {
     private static final Chapter[] WORLD=Chapter.values();
+    @SubscribeEvent public static void commands(net.minecraftforge.event.RegisterCommandsEvent event) {
+        var root=literal("saga").requires(src->src.hasPermission(2));
+        root.then(literal("status").executes(ctx->{
+            var player=ctx.getSource().getPlayerOrException();
+            for(var c:WORLD) player.sendSystemMessage(Component.literal(c.title()+" • "+direction(c)+" • "+
+                    (c.done(player,"report")?"reported":c.done(player,"victory")?"return to Yrsa":
+                            c.done(player,"lair")?"arena open":c.unlocked(player)?"open":"locked")));
+            return 1;
+        }));
+        root.then(literal("reset").then(literal("confirm").executes(ctx->{
+            var p=ctx.getSource().getPlayerOrException();
+            for(var c:WORLD) for(String step:java.util.List.of("arrive","clue","guide","guard","lair","victory","report","cache","wild")) {
+                var id=new net.minecraft.resources.ResourceLocation("grizzleheim","northguard/"+c.id()+"/"+step);
+                var eventNode=p.server.getAdvancements().getAdvancement(id);
+                if(eventNode!=null) p.getAdvancements().revoke(eventNode,"witness");
+            }
+            p.sendSystemMessage(Component.literal("Personal regional progress reset. East Watch, first seals and team journal retained."));
+            return 1;
+        })));
+        event.getDispatcher().register(root);
+    }
+
     public static Chapter area(ServerPlayer player) {
         return player.level().dimension()==RealmPreview.KEY ? Chapter.at(player.getBlockX(),player.getBlockZ()):null;
     }

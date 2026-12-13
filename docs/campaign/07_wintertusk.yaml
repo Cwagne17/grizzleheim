@@ -1,0 +1,191 @@
+chapter: wintertusk
+name: Wintertusk
+quest_giver: Frost Warden
+lair: Frozen Throne
+boss: Legendary Frost Champion
+quests:
+- id: wintertusk.01
+  name: A Bigger Boat
+  icon:
+    item: minecraft:oak_boat
+    description: oak boat
+  description: Arrange passage to Wintertusk with the Northguard navigator.
+  prerequisites:
+  - ravenscar.08
+  next:
+  - wintertusk.02
+  objectives:
+  - type: talk
+    goal: Arrange passage to Wintertusk with the Northguard navigator.
+    event_key: wintertusk.01.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 400
+    currency: 40
+  dialogue:
+    speaker: Frost Warden
+    offer: The cold is spreading beyond the old seals. The champion waits beyond the frozen gates.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: wintertusk.02
+  name: Cold News
+  icon:
+    item: minecraft:snowball
+    description: snowball
+  description: Find the polar bear settlement.
+  prerequisites:
+  - wintertusk.01
+  next:
+  - wintertusk.03
+  objectives:
+  - type: discover
+    goal: Find the polar bear settlement.
+    event_key: wintertusk.02.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 400
+    currency: 40
+- id: wintertusk.03
+  name: That Old Ice Magic
+  icon:
+    item: minecraft:packed_ice
+    description: packed ice
+  description: Recover frost crystals from the ice caves.
+  prerequisites:
+  - wintertusk.02
+  next:
+  - wintertusk.04
+  objectives:
+  - type: recover
+    goal: Recover frost crystals from the ice caves.
+    event_key: wintertusk.03.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 400
+    currency: 40
+- id: wintertusk.04
+  name: The Sword Is Forged
+  icon:
+    item: minecraft:netherite_sword
+    description: netherite sword
+  description: Mine Frostforged Ore and craft Frostforged equipment.
+  prerequisites:
+  - wintertusk.03
+  next:
+  - wintertusk.05
+  objectives:
+  - type: craft
+    goal: Mine Frostforged Ore and craft Frostforged equipment.
+    event_key: wintertusk.04.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 400
+    currency: 40
+- id: wintertusk.05
+  name: The Howl of Winter
+  icon:
+    item: minecraft:shield
+    description: shield
+  description: Protect the settlement against an elite frost patrol.
+  prerequisites:
+  - wintertusk.04
+  next:
+  - wintertusk.06
+  objectives:
+  - type: defend
+    goal: Protect the settlement against an elite frost patrol.
+    event_key: wintertusk.05.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 400
+    currency: 40
+- id: wintertusk.06
+  name: Time on Their Side
+  icon:
+    item: minecraft:clock
+    description: clock
+  description: Activate ancient frost seals to reveal the temple approach.
+  prerequisites:
+  - wintertusk.05
+  next:
+  - wintertusk.07
+  objectives:
+  - type: puzzle
+    goal: Activate ancient frost seals to reveal the temple approach.
+    event_key: wintertusk.06.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 400
+    currency: 40
+- id: wintertusk.07
+  name: The Bear Truth
+  icon:
+    item: minecraft:book
+    description: book
+  description: Enter the Frozen Throne and uncover the champion’s history.
+  prerequisites:
+  - wintertusk.06
+  next:
+  - wintertusk.08
+  objectives:
+  - type: discover
+    goal: Enter the Frozen Throne and uncover the champion’s history.
+    event_key: wintertusk.07.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 400
+    currency: 40
+- id: wintertusk.08
+  name: Grimmir and Bear It
+  icon:
+    item: minecraft:blue_ice
+    description: blue ice
+  description: Defeat the Legendary Frost Champion.
+  prerequisites:
+  - wintertusk.07
+  next:
+  - wintertusk.09
+  objectives:
+  - type: boss
+    goal: Defeat the Legendary Frost Champion.
+    event_key: wintertusk.08.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+    target: Legendary Frost Champion
+  reward:
+    xp: 400
+    currency: 40
+    first_clear_seal: wintertusk
+    boss_core: 1
+    boss_tokens: 3
+    repeatable_loot: true
+- id: wintertusk.09
+  name: Chronicles of Grizzleheim
+  icon:
+    item: minecraft:nether_star
+    description: nether star
+  description: Return to Northguard for the final recognition and trophy display.
+  prerequisites:
+  - wintertusk.08
+  next: []
+  objectives:
+  - type: turn_in
+    goal: Return to Northguard for the final recognition and trophy display.
+    event_key: wintertusk.09.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 400
+    currency: 40
+    unlock_region: null
+  dialogue:
+    speaker: Yrsa
+    offer: I have a task for you. Return to Northguard for the final recognition and trophy display.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Your victory is recorded. The next road is open to you.

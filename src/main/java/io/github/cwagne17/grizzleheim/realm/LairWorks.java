@@ -132,6 +132,7 @@ final class LairWorks {
         }
         if(v>=-66 && v<=-19 && c!=NIDAVELLIR) bridge();
         if(v>-24 || Math.abs(u)>65) return;
+        // Inlaid light keeps a readable boundary around the fighting space.
         switch(c) {
             case SAVARSTAAD_PASS -> stockade();
             case MIRKHOLM_KEEP -> citadel();
@@ -139,6 +140,10 @@ final class LairWorks {
             case NIDAVELLIR -> sanctuary();
             case RAVENSCAR -> spire();
             case WINTERTUSK -> palace();
+        }
+        for(int side:new int[]{-1,1}) for(int z=-137;z<=-113;z+=6) {
+            put(side*5,0,z,light);
+            put(side*5,0,z-1,accent);
         }
     }
 
@@ -218,6 +223,8 @@ final class LairWorks {
         box(-22,1,-152,22,19,-107,AIR);
         box(-4,1,-108,4,9,-104,AIR);
         arch(0,-105,6,12);
+        for(int z=-99;z<-76;z+=6) for(int side:new int[]{-1,1})
+            put(5*side,4,z,light);
         colonnade(15,19);
         throne(-147);
     }
@@ -256,6 +263,7 @@ final class LairWorks {
                 post(x+i,-87,1,4,AMETHYST_BLOCK);
             }
             box(x-1,0,-86,x+1,0,-84,OXIDIZED_COPPER);
+            for(int a:new int[]{-1,1}) post(x+3*a,-86,1,4,light);
             put(x,1,-85,s<0?COPPER_BLOCK:EMERALD_BLOCK);
             for(int z=-80;z>=-100;z--) put(4*s,0,z,SEA_LANTERN);
         }
@@ -274,6 +282,10 @@ final class LairWorks {
             box(i,y+3,-151,i,24,-134,MOSS_BLOCK);
             if(i%4==0) post(i,-135,9+Math.abs(i)/2,y+4,GLOWSTONE);
             if(i%6==0) box(i,1,-143,i,3,-135,DARK_OAK_LOG);
+        }
+        for(int i=-15;i<=15;i+=5) {
+            post(i,-139,5+Math.abs(i)/2,12+Math.abs(i)/2,SPRUCE_LOG);
+            put(i,4+Math.abs(i)/2,-139,SHROOMLIGHT);
         }
         colonnade(21,26);
     }

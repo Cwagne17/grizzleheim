@@ -18,8 +18,8 @@ import net.minecraftforge.fml.common.Mod;
 public final class RealmPreview {
     public static final String MODE = System.getProperty("grizzleheim.realm", "off");
     public static final long SEED = Long.parseLong(System.getProperty("grizzleheim.previewSeed","42"));
-    public static boolean studio() { return MODE.equals("showcase") || MODE.equals("review"); }
-    public static final String SAVE = (MODE.equals("review")?"review_saga_06_":studio()?"showcase_saga_06_":"northguard_saga_06_") + SEED;
+    public static boolean studio() { return MODE.equals("showcase") || MODE.equals("review") || MODE.equals("audit"); }
+    public static final String SAVE = (MODE.equals("trail")?"input_saga_06_":(MODE.equals("review") || MODE.equals("audit"))?"review_saga_06_":studio()?"showcase_saga_06_":"northguard_saga_06_") + SEED;
     public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION,
             new ResourceLocation(Grizzleheim.MOD_ID, "highlands"));
 

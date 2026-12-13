@@ -1,0 +1,192 @@
+chapter: vigrid
+name: Vigrid Roughland
+quest_giver: Mountain Warden
+lair: Stonefang Stronghold
+boss: Grendel Chieftain
+quests:
+- id: vigrid.01
+  name: Throwing Stones
+  icon:
+    item: minecraft:cobblestone
+    description: cobblestone
+  description: Investigate the damaged mountain road.
+  prerequisites:
+  - savarstaad.08
+  next:
+  - vigrid.02
+  objectives:
+  - type: discover
+    goal: Investigate the damaged mountain road.
+    event_key: vigrid.01.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 200
+    currency: 20
+  dialogue:
+    speaker: Mountain Warden
+    offer: The mountain road is closed. Not every grendel is our enemy; find out who commands the attacks.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: vigrid.02
+  name: Grendel with Care
+  icon:
+    item: minecraft:stone_bricks
+    description: stone bricks
+  description: Speak to a neutral grendel envoy about the hostile faction.
+  prerequisites:
+  - vigrid.01
+  next:
+  - vigrid.03
+  objectives:
+  - type: talk
+    goal: Speak to a neutral grendel envoy about the hostile faction.
+    event_key: vigrid.02.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 200
+    currency: 20
+  dialogue:
+    speaker: Mountain Warden
+    offer: I have a task for you. Speak to a neutral grendel envoy about the hostile faction.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: vigrid.03
+  name: Grendel’s List
+  icon:
+    item: minecraft:book
+    description: book
+  description: Recover the hostile faction’s supply ledger.
+  prerequisites:
+  - vigrid.02
+  next:
+  - vigrid.04
+  objectives:
+  - type: recover
+    goal: Recover the hostile faction’s supply ledger.
+    event_key: vigrid.03.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 200
+    currency: 20
+- id: vigrid.04
+  name: Metal Health
+  icon:
+    item: minecraft:anvil
+    description: anvil
+  description: Reinforce Runic Steel equipment using hardened regional materials.
+  prerequisites:
+  - vigrid.03
+  next:
+  - vigrid.05
+  objectives:
+  - type: craft
+    goal: Reinforce Runic Steel equipment using hardened regional materials.
+    event_key: vigrid.04.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 200
+    currency: 20
+- id: vigrid.05
+  name: Bustin’ Loose
+  icon:
+    item: minecraft:iron_bars
+    description: iron bars
+  description: Free captured travelers from the mountain outpost.
+  prerequisites:
+  - vigrid.04
+  next:
+  - vigrid.06
+  objectives:
+  - type: rescue
+    goal: Free captured travelers from the mountain outpost.
+    event_key: vigrid.05.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 200
+    currency: 20
+  dialogue:
+    speaker: Mountain Warden
+    offer: I have a task for you. Free captured travelers from the mountain outpost.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: vigrid.06
+  name: Face Your Fate
+  icon:
+    item: minecraft:iron_pickaxe
+    description: iron pickaxe
+  description: Find Stonefang Stronghold by following the mountain passes.
+  prerequisites:
+  - vigrid.05
+  next:
+  - vigrid.07
+  objectives:
+  - type: discover
+    goal: Find Stonefang Stronghold by following the mountain passes.
+    event_key: vigrid.06.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 200
+    currency: 20
+- id: vigrid.07
+  name: The Mountain Breaks
+  icon:
+    item: minecraft:netherite_axe
+    description: netherite axe
+  description: Defeat the Grendel Chieftain.
+  prerequisites:
+  - vigrid.06
+  next:
+  - vigrid.08
+  objectives:
+  - type: boss
+    goal: Defeat the Grendel Chieftain.
+    event_key: vigrid.07.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+    target: Grendel Chieftain
+  reward:
+    xp: 200
+    currency: 20
+    first_clear_seal: vigrid
+    boss_core: 1
+    boss_tokens: 3
+    repeatable_loot: true
+- id: vigrid.08
+  name: Holm Sweet Holm
+  icon:
+    item: minecraft:spruce_door
+    description: spruce door
+  description: Report the liberated road to Yrsa.
+  prerequisites:
+  - vigrid.07
+  next:
+  - mirkholm.01
+  objectives:
+  - type: turn_in
+    goal: Report the liberated road to Yrsa.
+    event_key: vigrid.08.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 200
+    currency: 20
+    unlock_region: mirkholm
+  dialogue:
+    speaker: Yrsa
+    offer: I have a task for you. Report the liberated road to Yrsa.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Your victory is recorded. The next road is open to you.

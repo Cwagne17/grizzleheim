@@ -1,0 +1,316 @@
+quests:
+- id: northguard.side01
+  name: Good Eats
+  icon:
+    item: minecraft:bread
+    description: bread
+  description: Deliver eight cooked meals to the quartermaster.
+  prerequisites:
+  - northguard.02
+  next: []
+  optional: true
+  objectives:
+  - type: deliver
+    goal: Deliver eight cooked meals to the quartermaster.
+    event_key: northguard.side01.complete
+  dialogue:
+    speaker: Yrsa
+    offer: Deliver eight cooked meals to the quartermaster.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: northguard.side02
+  name: Full Grizzle Jacket
+  icon:
+    item: minecraft:leather_chestplate
+    description: leather chestplate
+  description: Repair or upgrade a piece of equipment at the forge.
+  prerequisites:
+  - northguard.02
+  next: []
+  optional: true
+  objectives:
+  - type: craft
+    goal: Repair or upgrade a piece of equipment at the forge.
+    event_key: northguard.side02.complete
+  dialogue:
+    speaker: Yrsa
+    offer: Repair or upgrade a piece of equipment at the forge.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: savarstaad.side03
+  name: The Spider Queen
+  icon:
+    item: minecraft:spider_eye
+    description: spider eye
+  description: Defeat the named Spider Queen in a forest cave.
+  prerequisites:
+  - savarstaad.02
+  next: []
+  optional: true
+  objectives:
+  - type: combat
+    goal: Defeat the named Spider Queen in a forest cave.
+    event_key: savarstaad.side03.complete
+  dialogue:
+    speaker: Forest Scout
+    offer: Defeat the named Spider Queen in a forest cave.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: savarstaad.side04
+  name: Forest Harvest
+  icon:
+    item: minecraft:oak_log
+    description: oak log
+  description: Collect six heartwood pieces from hostile treants.
+  prerequisites:
+  - savarstaad.02
+  next: []
+  optional: true
+  objectives:
+  - type: recover
+    goal: Collect six heartwood pieces from hostile treants.
+    event_key: savarstaad.side04.complete
+  dialogue:
+    speaker: Forest Scout
+    offer: Collect six heartwood pieces from hostile treants.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: savarstaad.side05
+  name: Clean Them Out
+  icon:
+    item: minecraft:iron_axe
+    description: iron axe
+  description: Clear a repeatable boar camp.
+  prerequisites:
+  - savarstaad.02
+  next: []
+  optional: true
+  objectives:
+  - type: combat
+    goal: Clear a repeatable boar camp.
+    event_key: savarstaad.side05.complete
+  dialogue:
+    speaker: Forest Scout
+    offer: Clear a repeatable boar camp.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: vigrid.side06
+  name: A Lesson in Manners
+  icon:
+    item: minecraft:shield
+    description: shield
+  description: Defeat the optional Grendel Champion.
+  prerequisites:
+  - vigrid.02
+  next: []
+  optional: true
+  objectives:
+  - type: combat
+    goal: Defeat the optional Grendel Champion.
+    event_key: vigrid.side06.complete
+  dialogue:
+    speaker: Mountain Warden
+    offer: Defeat the optional Grendel Champion.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: vigrid.side07
+  name: Walking Wounded
+  icon:
+    item: minecraft:golden_apple
+    description: golden apple
+  description: Deliver medical supplies to the mountain warden.
+  prerequisites:
+  - vigrid.02
+  next: []
+  optional: true
+  objectives:
+  - type: deliver
+    goal: Deliver medical supplies to the mountain warden.
+    event_key: vigrid.side07.complete
+  dialogue:
+    speaker: Mountain Warden
+    offer: Deliver medical supplies to the mountain warden.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: mirkholm.side08
+  name: Watch Your Back
+  icon:
+    item: minecraft:bow
+    description: bow
+  description: Defeat the rogue hunter miniboss.
+  prerequisites:
+  - mirkholm.02
+  next: []
+  optional: true
+  objectives:
+  - type: combat
+    goal: Defeat the rogue hunter miniboss.
+    event_key: mirkholm.side08.complete
+  dialogue:
+    speaker: Wolf Warden
+    offer: Defeat the rogue hunter miniboss.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: mirkholm.side09
+  name: Hunter’s Trial
+  icon:
+    item: minecraft:arrow
+    description: arrow
+  description: Recover eight silk or hide crafting components.
+  prerequisites:
+  - mirkholm.02
+  next: []
+  optional: true
+  objectives:
+  - type: recover
+    goal: Recover eight silk or hide crafting components.
+    event_key: mirkholm.side09.complete
+  dialogue:
+    speaker: Wolf Warden
+    offer: Recover eight silk or hide crafting components.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: nidavellir.side10
+  name: Cauldron of Plenty
+  icon:
+    item: minecraft:cauldron
+    description: cauldron
+  description: Find the hidden mineral cache.
+  prerequisites:
+  - nidavellir.02
+  next: []
+  optional: true
+  objectives:
+  - type: recover
+    goal: Find the hidden mineral cache.
+    event_key: nidavellir.side10.complete
+  dialogue:
+    speaker: Rune Keeper
+    offer: Find the hidden mineral cache.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: nidavellir.side11
+  name: The Unusual Suspects
+  icon:
+    item: minecraft:moss_block
+    description: moss block
+  description: Defeat an optional ancient treant sentinel.
+  prerequisites:
+  - nidavellir.02
+  next: []
+  optional: true
+  objectives:
+  - type: combat
+    goal: Defeat an optional ancient treant sentinel.
+    event_key: nidavellir.side11.complete
+  dialogue:
+    speaker: Rune Keeper
+    offer: Defeat an optional ancient treant sentinel.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: ravenscar.side12
+  name: Cups and Hearts
+  icon:
+    item: minecraft:glass_bottle
+    description: glass bottle
+  description: Bring arcane essence to the friendly scholar.
+  prerequisites:
+  - ravenscar.02
+  next: []
+  optional: true
+  objectives:
+  - type: deliver
+    goal: Bring arcane essence to the friendly scholar.
+    event_key: ravenscar.side12.complete
+  dialogue:
+    speaker: Raven Elder
+    offer: Bring arcane essence to the friendly scholar.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: ravenscar.side13
+  name: Nine Is Enough
+  icon:
+    item: minecraft:blaze_powder
+    description: blaze powder
+  description: Defeat the optional ritualist miniboss.
+  prerequisites:
+  - ravenscar.02
+  next: []
+  optional: true
+  objectives:
+  - type: combat
+    goal: Defeat the optional ritualist miniboss.
+    event_key: ravenscar.side13.complete
+  dialogue:
+    speaker: Raven Elder
+    offer: Defeat the optional ritualist miniboss.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: wintertusk.side14
+  name: Times Are Tough
+  icon:
+    item: minecraft:snow_block
+    description: snow block
+  description: Bring frost crystals to the settlement forge.
+  prerequisites:
+  - wintertusk.02
+  next: []
+  optional: true
+  objectives:
+  - type: deliver
+    goal: Bring frost crystals to the settlement forge.
+    event_key: wintertusk.side14.complete
+  dialogue:
+    speaker: Frost Warden
+    offer: Bring frost crystals to the settlement forge.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20
+- id: wintertusk.side15
+  name: On Second Thought
+  icon:
+    item: minecraft:diamond_axe
+    description: diamond axe
+  description: Defeat the optional Frost Captain.
+  prerequisites:
+  - wintertusk.02
+  next: []
+  optional: true
+  objectives:
+  - type: combat
+    goal: Defeat the optional Frost Captain.
+    event_key: wintertusk.side15.complete
+  dialogue:
+    speaker: Frost Warden
+    offer: Defeat the optional Frost Captain.
+    completion: You have my thanks. Take this reward.
+  reward:
+    xp: 150
+    currency: 20

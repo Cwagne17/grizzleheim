@@ -1,0 +1,50 @@
+title: Chronicles of Grizzleheim
+schema_version: 1
+main_quest_count: 56
+side_quest_count: 15
+chapters:
+- id: northguard
+  name: Northguard
+  main_quests: 6
+  lair: Great Hall
+  boss: null
+- id: savarstaad
+  name: Savarstaad Pass
+  main_quests: 8
+  lair: Bloodtusk Encampment
+  boss: Boar Warlord
+- id: vigrid
+  name: Vigrid Roughland
+  main_quests: 8
+  lair: Stonefang Stronghold
+  boss: Grendel Chieftain
+- id: mirkholm
+  name: Mirkholm Keep
+  main_quests: 9
+  lair: Fanghold Citadel
+  boss: Rogue Wolf Commander
+- id: nidavellir
+  name: Nidavellir
+  main_quests: 8
+  lair: Forgotten Sanctuary
+  boss: Ancient Treant Guardian
+- id: ravenscar
+  name: Ravenscar
+  main_quests: 8
+  lair: Obsidian Spire
+  boss: Raven Archmage
+- id: wintertusk
+  name: Wintertusk
+  main_quests: 9
+  lair: Frozen Throne
+  boss: Legendary Frost Champion
+rules:
+- Replace existing narrative and quest graph; preserve tested infrastructure and migrate stable IDs where
+  practical.
+- Original Minecraft adaptations inspired by screenshot quest titles; not verified Wizard101 objectives
+  or dialogue.
+- FTB Quests is the journal; server gameplay events are authoritative.
+- No undead or additional species.
+- First-clear credit per eligible player; repeatable bosses; no random progression gates.
+- Optional quests never gate main progression.
+- Use original dialogue and assets; no copied game audio.

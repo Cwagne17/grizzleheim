@@ -37,7 +37,7 @@ public final class Showcase {
             p.teleportTo(p.server.getLevel(RealmPreview.KEY),.5,113,23.5,180,0);
             return 1;
         }));
-        if(RealmPreview.MODE.equals("review")) root.then(Commands.literal("check")
+        if(RealmPreview.MODE.equals("review") || RealmPreview.MODE.equals("audit")) root.then(Commands.literal("check")
                 .then(Commands.argument("step",StringArgumentType.word()).executes(ctx->
                         CampaignCheck.run(ctx.getSource().getPlayerOrException(),StringArgumentType.getString(ctx,"step")))));
         event.getDispatcher().register(root);

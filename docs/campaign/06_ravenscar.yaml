@@ -1,0 +1,192 @@
+chapter: ravenscar
+name: Ravenscar
+quest_giver: Raven Elder
+lair: Obsidian Spire
+boss: Raven Archmage
+quests:
+- id: ravenscar.01
+  name: Dark Wings
+  icon:
+    item: minecraft:feather
+    description: feather
+  description: Investigate magical disturbances near the mountain settlement.
+  prerequisites:
+  - nidavellir.08
+  next:
+  - ravenscar.02
+  objectives:
+  - type: discover
+    goal: Investigate magical disturbances near the mountain settlement.
+    event_key: ravenscar.01.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 350
+    currency: 35
+  dialogue:
+    speaker: Raven Elder
+    offer: The coven has bent our old magic toward a dangerous purpose. We must stop the ritual.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: ravenscar.02
+  name: A Wing and a Prayer
+  icon:
+    item: minecraft:book
+    description: book
+  description: Speak to the Raven Elder about the forbidden ritual.
+  prerequisites:
+  - ravenscar.01
+  next:
+  - ravenscar.03
+  objectives:
+  - type: talk
+    goal: Speak to the Raven Elder about the forbidden ritual.
+    event_key: ravenscar.02.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 350
+    currency: 35
+  dialogue:
+    speaker: Raven Elder
+    offer: I have a task for you. Speak to the Raven Elder about the forbidden ritual.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: ravenscar.03
+  name: Blackbird in a Cage
+  icon:
+    item: minecraft:iron_bars
+    description: iron bars
+  description: Free a captured raven scholar.
+  prerequisites:
+  - ravenscar.02
+  next:
+  - ravenscar.04
+  objectives:
+  - type: rescue
+    goal: Free a captured raven scholar.
+    event_key: ravenscar.03.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 350
+    currency: 35
+  dialogue:
+    speaker: Raven Elder
+    offer: I have a task for you. Free a captured raven scholar.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Well done. We can move forward now.
+- id: ravenscar.04
+  name: A Fistful of Feathers
+  icon:
+    item: minecraft:amethyst_shard
+    description: amethyst shard
+  description: Collect arcane essence from hostile ritualists.
+  prerequisites:
+  - ravenscar.03
+  next:
+  - ravenscar.05
+  objectives:
+  - type: recover
+    goal: Collect arcane essence from hostile ritualists.
+    event_key: ravenscar.04.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 350
+    currency: 35
+- id: ravenscar.05
+  name: Talons of the Coven
+  icon:
+    item: minecraft:blaze_rod
+    description: blaze rod
+  description: Defeat the coven’s ritual guards.
+  prerequisites:
+  - ravenscar.04
+  next:
+  - ravenscar.06
+  objectives:
+  - type: combat
+    goal: Defeat the coven’s ritual guards.
+    event_key: ravenscar.05.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 350
+    currency: 35
+- id: ravenscar.06
+  name: From Dusk ’Til Dawn
+  icon:
+    item: minecraft:crying_obsidian
+    description: crying obsidian
+  description: Disrupt three ritual anchors and locate the Obsidian Spire.
+  prerequisites:
+  - ravenscar.05
+  next:
+  - ravenscar.07
+  objectives:
+  - type: puzzle
+    goal: Disrupt three ritual anchors and locate the Obsidian Spire.
+    event_key: ravenscar.06.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 350
+    currency: 35
+- id: ravenscar.07
+  name: Fate Awaits
+  icon:
+    item: minecraft:ender_pearl
+    description: ender pearl
+  description: Defeat the Raven Archmage.
+  prerequisites:
+  - ravenscar.06
+  next:
+  - ravenscar.08
+  objectives:
+  - type: boss
+    goal: Defeat the Raven Archmage.
+    event_key: ravenscar.07.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+    target: Raven Archmage
+  reward:
+    xp: 350
+    currency: 35
+    first_clear_seal: ravenscar
+    boss_core: 1
+    boss_tokens: 3
+    repeatable_loot: true
+- id: ravenscar.08
+  name: The Northern Warning
+  icon:
+    item: minecraft:written_book
+    description: written book
+  description: Return to Yrsa with evidence of the Wintertusk threat.
+  prerequisites:
+  - ravenscar.07
+  next:
+  - wintertusk.01
+  objectives:
+  - type: turn_in
+    goal: Return to Yrsa with evidence of the Wintertusk threat.
+    event_key: ravenscar.08.complete
+    verification: Server verifies actual gameplay; no manual checkmark or staged event as production completion.
+  reward:
+    xp: 350
+    currency: 35
+    unlock_region: wintertusk
+  dialogue:
+    speaker: Yrsa
+    offer: I have a task for you. Return to Yrsa with evidence of the Wintertusk threat.
+    choices:
+    - text: I will help.
+      action: accept
+    - text: Not yet.
+      action: close
+    completion: Your victory is recorded. The next road is open to you.

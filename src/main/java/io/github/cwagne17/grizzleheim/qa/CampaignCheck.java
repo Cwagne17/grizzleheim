@@ -29,7 +29,7 @@ final class CampaignCheck {
                 default -> null;
             };
             if(at!=null) {
-                p.teleportTo(level,at.getX()+.5,at.getY(),at.getZ()+.5,180,action.equals("sky")?39:-7);
+                p.teleportTo(level,at.getX()+.5,at.getY(),at.getZ()+.5,action.equals("shrine")?90:180,action.equals("sky")?39:action.equals("shrine")?28:-7);
                 if(action.equals("sky")) p.getAbilities().flying=true;
                 p.onUpdateAbilities();
             } else if(action.equals("altar")) {
@@ -62,8 +62,8 @@ final class CampaignCheck {
             }
             case "lookout" -> p.teleportTo(level,158.5,113,-9,180,-12);
             case "road" -> p.teleportTo(level,209.5,113,10,-180,0);
-            case "chief","shop","raid" -> {
-                Kind k=step.equals("chief")?Kind.BEAR_CHIEFTAIN:step.equals("shop")?Kind.BEAR_MERCHANT:Kind.BOAR_BARBARIAN;
+            case "chief","shop","raid","portrait","merchant" -> {
+                Kind k=(step.equals("chief") || step.equals("portrait"))?Kind.BEAR_CHIEFTAIN:(step.equals("shop") || step.equals("merchant"))?Kind.BEAR_MERCHANT:Kind.BOAR_BARBARIAN;
                 var targets=level.getEntitiesOfClass(Folk.class,p.getBoundingBox().inflate(35),
                         f->f.kind==k && f.isAlive());
                 targets.sort(java.util.Comparator.comparingDouble(p::distanceToSqr));
@@ -74,6 +74,7 @@ final class CampaignCheck {
                     var npc=targets.get(0);
                     p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,npc.getEyePosition());
                     npc.interact(p,InteractionHand.MAIN_HAND);
+                    if(step.equals("portrait") || step.equals("merchant")) return 1;
                     if(p.containerMenu instanceof Council menu)
                         menu.clickMenuButton(p,p.getMainHandItem().is(Items.SPRUCE_LOG)?2:0);
                 }
@@ -90,6 +91,17 @@ final class CampaignCheck {
             Object data=team.getMethod("get",Player.class).invoke(null,p);
             Object file=team.getMethod("getFile").invoke(data);
             Class<?> quest=Class.forName(pkg+"Quest");
+            if(RealmPreview.MODE.equals("audit")) {
+                for(var c:io.github.cwagne17.grizzleheim.realm.Chapter.values()) {
+                    int count=0;
+                    for(int j=0;j<9;j++) {
+                        long id=0x5100000000000000L+(c.ordinal()*0x0100000000000000L)+j;
+                        Object q=file.getClass().getMethod("getQuest",long.class).invoke(file,id);
+                        if((boolean)team.getMethod("isCompleted",Class.forName(pkg+"QuestObject")).invoke(data,q)) count++;
+                    }
+                    com.mojang.logging.LogUtils.getLogger().info("Journal {} {}/9 reported={}",c,count,c.done(p,"report"));
+                }
+            }
             for(int i=1;i<=8;i++) {
                 Object q=file.getClass().getMethod("getQuest",long.class).invoke(file,0x4200000000000000L+i);
                 boolean complete=(boolean)team.getMethod("isCompleted",Class.forName(pkg+"QuestObject")).invoke(data,q);

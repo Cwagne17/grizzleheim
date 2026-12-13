@@ -19,6 +19,10 @@ for n in styles:
         shots[{'angle':'¾ view','strike':'Pose'}.get(angle,angle.title())]=f'review/{path.name}'
     if not any(k in n for k in ('civilian','elder','merchant')):
         shots['Action']=screenshot('cast-pose-'+n)
+    if family in ('wolf','raven','treant','grendel'):
+        before=next(Path('build/previous/screenshots').glob('rpg-*-cast-view-'+n+'.png'),None)
+        if before: shots['Phase 4']=str(before.relative_to('build'))
+        shots['Guard']=screenshot('cast-guard')
     families.setdefault(family,{})[n]=shots
 
 campaign={label:screenshot(action) for label,action in [
@@ -26,6 +30,14 @@ campaign={label:screenshot(action) for label,action in [
     ('Yrsa in the hall','cast-check-chief'),('Fen at market','cast-check-shop'),
     ('East road patrol','cast-check-road'),('Pier delivery','cast-check-timber'),
     ('Forest lookout','cast-check-lookout')]}
+routes={}
+for i,name in enumerate(['Bloodtusk Encampment','Stonefang Stronghold','Fanghold Citadel','Forgotten Sanctuary','Obsidian Spire','Frozen Throne']):
+    views={}
+    for action,title in [('sky','Overview'),('cross','Arrival'),('cart','Clue'),('village','Guide'),('camp','Camp'),('gate','Approach'),('shrine','Copper'),('hall','Arena'),('win','Victory')]:
+        if action=='shrine' and i!=3: continue
+        try: views[title]=screenshot(f'cast-check-{i}_{action}')
+        except FileNotFoundError: pass
+    if views: routes[name]=views
 page='''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Northguard • Field guide</title>
@@ -43,8 +55,8 @@ img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:rad
 button{font:13px system-ui;border:0;border-radius:4px;padding:7px 9px;margin:10px 4px 0 0;background:#102120;cursor:pointer}
 button[aria-pressed=true]{background:#e3ba76;color:#132220}code{display:block;margin-top:14px;color:#aac8bb}
 </style>
-<header><small>Grizzleheim &nbsp; / &nbsp; Phase 4</small><h1>Northguard field guide</h1>
-<p>Seven families · Seventeen new roles · One introductory campaign<br>
+<header><small>Grizzleheim &nbsp; / &nbsp; Phase 5 · Development review</small><h1>Northguard field guide</h1>
+<p>Chronicles of Grizzleheim · Seven chapters · Staged encounters<br>
 Select an angle to compare the editable rig with its live render. Open any image at full size.</p></header>
 <nav></nav><main></main>
 <script>
@@ -74,7 +86,10 @@ for(const [id,actors] of Object.entries(families)){
  for(const [key,shots] of Object.entries(actors))
   card(grid,key.split('_').map(s=>s[0].toUpperCase()+s.slice(1)).join(' '),shots,'/cast view '+key);
 }
+const atlas=section('atlas','The six roads');
+atlas.insertAdjacentHTML('beforebegin','<p>North is up · Each step is 4,096 blocks · Every road returns through Northguard</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#84683c;text-align:center;padding:2px;margin-bottom:24px">'+['5 Ravenscar','2 Vigrid Roughland','6 Wintertusk','1 Savarstaad Pass','✦ Northguard','Waystone','4 Nidavellir','3 Mirkholm Keep','Open void'].map(t=>'<div style="background:#163534;padding:18px 3px">'+t+'</div>').join('')+'</div>');
+for(const [name,shots] of Object.entries(ROUTES))card(atlas,name,shots);
 const grid=section('campaign','Campaign');
 for(const [name,path] of Object.entries(campaign))card(grid,name,{Minecraft:path});
 </script></html>'''
-Path('build/field-guide.html').write_text(page.replace('FAMILIES',json.dumps(families)).replace('CAMPAIGN',json.dumps(campaign)).replace('GUARD',screenshot('cast-guard')))
+Path('build/field-guide.html').write_text(page.replace('ROUTES',json.dumps(routes)).replace('FAMILIES',json.dumps(families)).replace('CAMPAIGN',json.dumps(campaign)).replace('GUARD',screenshot('cast-guard')))

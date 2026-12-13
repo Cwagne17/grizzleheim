@@ -1,0 +1,60 @@
+entry:
+  require_personal_ender_dragon_completion: true
+  configurable_modpack_override: true
+  waystone: existing waystone architecture
+  multiplayer: explicit per-player participation credit
+materials:
+- id: runic_ore
+  processed: Runic Steel
+  regions:
+  - savarstaad
+  - vigrid
+  mining: diamond or better
+  purpose: first post-End upgrade; reinforced variant in Vigrid
+- id: moonsteel_ore
+  processed: Moonsteel
+  regions:
+  - mirkholm
+  - nidavellir
+  mining: diamond or better
+  purpose: agile and runic equipment; ancient augmentation in Nidavellir
+- id: frostforged_ore
+  processed: Frostforged Metal
+  regions:
+  - wintertusk
+  mining: netherite or equivalent
+  purpose: final equipment; Ravenscar arcane components prepare recipes
+other_materials:
+- boar tusk
+- hardened hide
+- grendel fragment
+- heartwood
+- spider silk
+- venom sac
+- raven feather
+- arcane essence
+- frost crystal
+- boss core
+difficulty:
+  diamond: enchanted diamond remains viable with skill, but punishing from first region
+  netherite: noticeably easier than diamond but still challenging at entry
+  regional_gear: meaningful improvement; craft baseline before boss, signature upgrades after boss
+  balance: test actual survival with enchanted diamond, enchanted netherite and regional gear; tune damage,
+    armor, telegraphs and encounter duration; avoid health sponges and unavoidable damage
+  starting_targets:
+    savarstaad_ordinary_hp:
+    - 40
+    - 70
+    savarstaad_boss_hp:
+    - 300
+    - 500
+  targets_are_provisional: true
+rewards:
+  first_clear: persistent nonconsumable progression flag
+  repeatable: boss cores, tokens and rare equipment
+  token_exchange: deterministic alternative to random loot
+recipes:
+  baseline: regional metal plus creature materials; no same-region boss requirement
+  signature: baseline equipment plus boss core and regional components
+  compatibility: vanilla diamond and netherite remain usable; configurable modpack balance; preserve enchantments
+    where feasible
