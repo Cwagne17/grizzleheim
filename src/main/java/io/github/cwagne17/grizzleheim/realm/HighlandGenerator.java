@@ -99,6 +99,16 @@ public final class HighlandGenerator extends ChunkGenerator {
                     new NordicWorks(level,pos,site,hills).build();
             new NordicWorks(level,pos,Northguard.origin(0,0,112),hills).town();
         }
+        Chapter c=Chapter.at(pos.getMiddleBlockX(),pos.getMiddleBlockZ());
+        if(c!=null) {
+            var r=c.region;
+            int u=pos.getMiddleBlockX()-r.x(),v=pos.getMiddleBlockZ()-r.z();
+            if(Math.abs(u)<90 && v>=-190 && v<=140) {
+                new LairWorks(level,pos,c,hills).build(u,v);
+                if(Math.abs(u)<23 && Math.abs(v-112)<23)
+                    new NordicWorks(level,pos,Northguard.origin(r.x(),r.gateZ(),r.floor()),hills).gateway();
+            }
+        }
         for (var r:Regions.ACTIVE)
             if (Math.abs(pos.getMiddleBlockX()-r.gateX())<28 && Math.abs(pos.getMiddleBlockZ()-r.gateZ())<28)
                 new NordicWorks(level,pos,Northguard.origin(r.gateX(),r.gateZ(),r.floor()),hills).gateway();

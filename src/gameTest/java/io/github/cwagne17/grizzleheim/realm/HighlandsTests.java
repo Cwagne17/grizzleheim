@@ -88,8 +88,13 @@ public final class HighlandsTests {
     public static void regionalRoutes(GameTestHelper helper) {
         var level=helper.getLevel().getServer().getLevel(RealmPreview.KEY);
         var land=new Highlands(719);
-        for(var r:Regions.RESERVED)
-            helper.assertTrue(land.sample(r.x(),r.z()).top()==Highlands.VOID,"Active reservation "+r.id());
+        for(var c:Chapter.values()) {
+            var r=c.region;
+            helper.assertTrue(Regions.at(r.x(),r.z())==r,"Unregistered chapter");
+            for(var other:Chapter.values()) if(c!=other)
+                helper.assertTrue(Math.hypot(r.x()-other.region.x(),r.z()-other.region.z())>1400,"Overlapping regions");
+            helper.assertTrue(land.sample(r.x(),r.gateZ()).top()==r.floor(),"Arrival grade");
+        }
         for(int x=850;x<3700;x+=16)
             helper.assertTrue(land.sample(x,0).top()==Highlands.VOID,"Land in separation band");
         for(int x=-560;x<=560;x++) {
@@ -157,5 +162,24 @@ public final class HighlandsTests {
                     "Expected two tower and two entrance sentries, got "+sentries.size());
             helper.succeed();
         });
+    }
+
+    @GameTest(template="combat_arena",timeoutTicks=1500)
+    public static void regionalStructures(GameTestHelper h) {
+        var level=h.getLevel().getServer().getLevel(RealmPreview.KEY);
+        for(var c:Chapter.values()) {
+            var pad=c.pad();
+            h.assertTrue(level.getBlockState(pad).is(Blocks.LODESTONE),"Missing seal "+c);
+            h.assertTrue(Gateways.landing(level,c.region)!=null,"Unsafe arrival "+c);
+            for(int z=110;z>=-129;z--) {
+                int x=(int)Math.round(Highlands.bend(z));
+                if(z<=-88 && z>=-95 && c==Chapter.SAVARSTAAD_PASS) x=4;
+                var feet=c.pos(x,z);
+                h.assertTrue(level.getBlockState(feet.below()).blocksMotion(),"Missing floor "+c+" "+feet);
+                h.assertTrue(!level.getBlockState(feet).blocksMotion() && !level.getBlockState(feet.above()).blocksMotion(),
+                        "Blocked path "+c+" "+feet+" "+level.getBlockState(feet));
+            }
+        }
+        h.succeed();
     }
 }

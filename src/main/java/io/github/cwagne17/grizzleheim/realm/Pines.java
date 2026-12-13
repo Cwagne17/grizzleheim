@@ -31,11 +31,14 @@ final class Pines {
                 int z = j*GRID + 2 + (int)(5*hills.random(j,i+71));
                 if (sites.stream().anyMatch(site -> site.clears(x,z))) continue;
                 var ground = hills.sample(x,z);
-                if (ground.cap()!=Blocks.GRASS_BLOCK || Northguard.reserved(x,z) || Math.abs(ground.top()-ground.bottom())<14) continue;
+                Chapter area=Chapter.at(x,z);
+                if(area!=null && Highlands.clear(x-area.region.x(),z-area.region.z())) continue;
+                if (ground.cap()!=Blocks.GRASS_BLOCK && !(area==Chapter.WINTERTUSK && ground.cap()==Blocks.SNOW_BLOCK) || Northguard.reserved(x,z) || Math.abs(ground.top()-ground.bottom())<14) continue;
                 double density = Regions.at(x,z).forest() + .72*hills.noise(x+70,z,36);
                 if (Math.hypot((x-153)*.53,z-42)<30) density*=.035;
                 if (hills.random(x,z) > density) continue;
                 int height = 9 + (int)(27*hills.random(z,x+7));
+                if(ground.top()+height>=318) continue;
                 pine(x,ground.top(),z,height);
             }
         }

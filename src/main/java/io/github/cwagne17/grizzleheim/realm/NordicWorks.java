@@ -495,5 +495,17 @@ final class NordicWorks {
         }
         put(0,10,1,SEA_LANTERN);
         put(0,0,0,LODESTONE);
+        if(s.x()==Regions.HOME.gateX() && s.z()==Regions.HOME.gateZ()) {
+            for(Chapter c:Chapter.values()) {
+                int x=c.pad().getX()-s.x(),z=c.pad().getZ()-s.z();
+                for(int dx=-1;dx<=1;dx++) for(int dz=-1;dz<=1;dz++)
+                    put(x+dx,0,z+dz,c.trim);
+                put(x,0,z,LODESTONE);
+                for(int sign:new int[]{-1,1}) {
+                    post(x+sign*2,z,1,3,c.wall);
+                    put(x+sign*2,4,z,SOUL_LANTERN);
+                }
+            }
+        }
     }
 }
