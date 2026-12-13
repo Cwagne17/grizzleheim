@@ -95,7 +95,7 @@ public final class Folk extends PathfinderMob implements GeoEntity {
     }
 
     private boolean within(LivingEntity e) {
-        return e.isAlive() && canAttack(e) && hasLineOfSight(e) && distanceTo(e)<=kind.style.reach;
+        return e.isAlive() && canAttack(e) && hasLineOfSight(e) && distanceTo(e)<=(kind==Kind.WOLF_WARRIOR?3.4:kind.style.reach);
     }
     private final class Fight extends Goal {
         Fight() { setFlags(java.util.EnumSet.of(Flag.MOVE,Flag.LOOK)); }

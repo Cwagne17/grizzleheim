@@ -37,6 +37,11 @@ def png(palette):
             if tile in (2,3,4,10):
                 delta+=20 if y%16 in (0,14) else -22 if y%16 in (1,15) else (x%4-2)*3
             if tile==2 and (x+y)%8==0: delta+=9
+            if 'treant' in model:
+                if tile in (0,1,8):
+                    delta+=(-21 if (x+y//7)%6==0 else 12 if x%6==2 else 0)
+                if tile in (2,3):delta+=rng.choice([-26,-8,6,14])
+            if 'raven' in model and tile==2 and (y+abs(x%8-4))%9==0:delta+=22
             data.extend(min(255,max(0,v+delta)) for v in colors[tile%len(colors)])
     def chunk(tag,b):
         return struct.pack('>I',len(b))+tag+b+struct.pack('>I',zlib.crc32(tag+b))
@@ -84,12 +89,11 @@ def torso():
 def folk():
     torso()
     civilian='civilian' in model or 'merchant' in model or 'elder' in model
-    raven=model.startswith('raven')
     wolf=model.startswith('wolf')
     boar=model.startswith('boar')
     troll=model.startswith('grendel')
-    bear=not (raven or wolf or boar or troll)
-    w=10 if wolf or raven else 15 if boar or troll else 13
+    bear=not (wolf or boar or troll)
+    w=10 if wolf else 15 if boar or troll else 13
     box('body','doublet',0,19,0,w,13,7,0 if boar or troll else 2)
     box('body','mantle',0,24,0,16,5,8,2 if civilian else 4)
     box('body','belt',0,15,0,w+1,2,8,8)
@@ -107,21 +111,11 @@ def folk():
         for i in (-4,4): box('body','binding',i,20,6,1,13.5,5.4,8)
         box('body','bedroll',0,27,6,14,3,4,2)
         box('head','cap',0,35,0,11,2,9,2)
-    if raven:
-        box('body','robes',0,10,0,14,14,9,2)
-        box('body','gold braid',0,4,0,14.3,1,9.3,3)
-        box('body','stole',0,15,-4.7,2,21,.5,3)
-        box('head','cowl',0,32,0,12,11,9,2)
-        box('head','shadow',0,31,-4.7,9,8,1,0)
-        box('head','bill',0,30,-7,4,3,5,4)
-        box('head','hook',0,29,-10,3,3,2,6)
-        box('head','crest',0,36,-4.8,2,3,1,3)
-    else:
-        box('head','skull',0,30.5,-1 if troll else 0,11 if troll else 10,9,10 if troll else 8,0)
-        reach=9 if wolf else 7 if boar or troll else 5.4
-        box('head','muzzle',0,29,-(reach+3)/2,5 if wolf else 7,3.6,reach-1,1)
-        box('head','jaw',0,27,-5,8 if troll else 5,1.5,5,0)
-        if not troll: box('head','nose',0,29.6,-reach-1.1,5 if boar else 3.4,3 if boar else 1.5,1.4,1 if boar else 6)
+    box('head','skull',0,30.5,-1 if troll else 0,11 if troll else 10,9,10 if troll else 8,0)
+    reach=9 if wolf else 7 if boar or troll else 5.4
+    box('head','muzzle',0,29,-(reach+3)/2,5 if wolf else 7,3.6,reach-1,1)
+    box('head','jaw',0,27,-5,8 if troll else 5,1.5,5,0)
+    if not troll: box('head','nose',0,29.6,-reach-1.1,5 if boar else 3.4,3 if boar else 1.5,1.4,1 if boar else 6)
     if 'chieftain' in model or 'warrior' in model:
         box('head','circlet',0,34.4,0,11,2,8.7,3 if bear else 4)
         box('head','jewel',0,34,-4.6,2,3,1,3)
@@ -142,24 +136,20 @@ def folk():
         box(arm,'trim',sign*9.5,17,0,width+.8,.9,6.9,3)
         box(arm,'paw',sign*9.5,11 if troll else 12.4,0,width,8 if troll else 4,6.2,0)
         if not civilian:
-            box(arm,'pauldron',sign*10,24,0,width+1,4,8,4)
-            box(arm,'rim',sign*10,22.4,0,width+1.2,1,8.2,3)
-        if raven:
-            for i in range(4):
-                box(arm,'flight feather',sign*(11+i*.6),17+i,i*2,2,13,2.3,i%2)
-        else:
-            ear=sign*(6 if troll else 4.5)
-            box('head','ear',ear,33 if troll else 35,0,6 if troll else 3,3,3,0)
-            box('head','inner ear',ear,33 if troll else 35,-1.6,4 if troll else 1.7,1.9,.4,1)
-            if wolf or boar or troll: box('head','point',ear+sign*(3 if troll else .6),35 if troll else 37,0,2,3,2,0)
-            if boar:
-                box('head','nostril',sign*1.3,29.5,-8.9,1,1.6,.4,6)
-                box('head','tusk',sign*3.7,28,-7,2,1.6,3,7)
-                box('head','tusk curve',sign*4.6,29.5,-7,1.4,3.5,1.5,7)
-                box('head','tip',sign*4.9,31.8,-7,.8,1.4,1,7)
-            if wolf: box('head','ruff',sign*5,29,0,2.5,6,7,1)
-            if troll: box('head','fang',sign*2.6,28,-7.8,1,3,1,7)
-        z=-6.2 if troll else -5.3 if raven else -4.2
+            box(arm,'pauldron',sign*10,24,0,width+(2 if wolf else 1),4,8,4)
+            box(arm,'rim',sign*10,22.4,0,width+(2.2 if wolf else 1.2),1,8.2,3)
+        ear=sign*(6 if troll else 4.5)
+        box('head','ear',ear,33 if troll else 35,0,6 if troll else 3,3,3,0)
+        box('head','inner ear',ear,33 if troll else 35,-1.6,4 if troll else 1.7,1.9,.4,1)
+        if wolf or boar or troll: box('head','point',ear+sign*(3 if troll else .6),35 if troll else 37,0,2,3,2,0)
+        if boar:
+            box('head','nostril',sign*1.3,29.5,-8.9,1,1.6,.4,6)
+            box('head','tusk',sign*3.7,28,-7,2,1.6,3,7)
+            box('head','tusk curve',sign*4.6,29.5,-7,1.4,3.5,1.5,7)
+            box('head','tip',sign*4.9,31.8,-7,.8,1.4,1,7)
+        if wolf: box('head','ruff',sign*5,29,0,2.5,6,7,1)
+        if troll: box('head','fang',sign*2.6,28,-7.8,1,3,1,7)
+        z=-6.2 if troll else -4.2
         box('head','eye',sign*2.85,31.6,z,1.8,1.25,.5,5)
         box('head','glint',sign*2.55,31.9,z-.3,.5,.5,.25,7)
         box('head','brow',sign*3,32.7,z,3,.8,.8,1 if civilian else 6)
@@ -171,10 +161,6 @@ def folk():
         for i in range(3): box('body','fletching',-5+i,31+i,6,.7,5,1,7)
         for i in range(-3,4): box('weapon','bow',-9.5,12.4+i*3,-4+abs(i)*1.5,1,3.3,2,9)
         box('weapon','string',-9.5,12.4,1,.3,19,.3,7)
-    elif raven:
-        box('weapon','staff',-9.5,16,0,1.4,32,1.4,9)
-        box('weapon','socket',-9.5,32,0,4,2,4,3)
-        box('weapon','focus',-9.5,35,0,3,4,3,5)
     elif not civilian:
         box('weapon','haft',-9.5,12.4,-7,1.4,1.4,22,9)
         if troll:
@@ -192,31 +178,96 @@ def folk():
             box('left_arm','shield',11,14,-4,10,13,2,9)
             box('left_arm','boss',11,14,-5.5,4,4,2,3)
 
+def corvid():
+    torso()
+    elder=model=='raven_elder'
+    box('body','robe',0,17,0,11,17,7,2)
+    box('body','skirt',0,7,1,13,10,10,2)
+    box('body','braid',0,3,1,13.4,1,10.4,3)
+    box('body','gorget',0,25,-1,12,4,8,1)
+    box('body','hunched neck',0,28,-2,8,6,7,0)
+    box('head','crown',0,31,-4,9,8,9,0)
+    box('head','upper bill',0,30,-10,5,3,5,9 if elder else 4)
+    box('head','hook',0,29,-13,3.5,3,2,6)
+    box('head','point',0,27.5,-13.6,2.5,1.5,1.4,6)
+    box('head','mandible',0,28.3,-10,4,1,4,6)
+    box('head','crest',0,35,-2,6,1.8,9,1)
+    box('body','pendant',0,22,-5,2,3,1,5)
+    for sign,side in [(-1,'right'),(1,'left')]:
+        arm=side+'_arm'
+        box('head','iris',sign*3,32,-8.55,1.8,1.5,.6,5)
+        box('head','pupil',sign*2.7,32,-8.9,.65,1,.2,6)
+        box('head','brow',sign*3,33,-8.5,3,.7,1,7 if elder else 1)
+        box('head','plume',sign*4,34,0,2,2,9,1)
+        box('body','stole',sign*3,13,-4.5,1.5,19,1,3)
+        box('body','pin',sign*3,19,-5.2,1.8,2,.65,5)
+        box(side+'_leg','talon',sign*3,1,-1,3.5,2,7,9)
+        box(arm,'pinion',sign*8,21,0,5,11,5,0)
+        box(arm,'band',sign*8.8,16,0,4.7,2,5,3)
+        box(arm,'claw',sign*9.5,13,0,3.5,4,4,0)
+        for i in range(5):
+            box(arm,'primary',sign*(9+i*1.35),18+i*.55,2+i*1.6,2,14-i,3,i%2)
+            box(arm,'coverts',sign*(10+i*1.35),21+i*.55,1+i*1.6,2,7-i*.6,3,1 if i!=3 else 3)
+            box('body','tail fan',sign*(1+i),9+i,6+i*1.15,2,8,3,i%2)
+        for i in range(3):
+            box('body','hackle',sign*(2+i*1.4),24-i*.6,-5,1.6,4+i,1,7 if elder else 0)
+    if elder:
+        box('head','diadem',0,34,-4,9.3,1,9.5,3)
+        box('head','stone',0,34,-9,2,2,1,5)
+    else:
+        for i in (-3,0,3):
+            box('head','quill',i,36,0,1.5,6-abs(i),2,3)
+    box('weapon','staff',-9.5,16,0,1.4,32,1.4,9)
+    box('weapon','socket',-9.5,32,0,4,2,4,3)
+    box('weapon','focus',-9.5,35,0,3,4,3,5)
+    for i in (-1,1): box('weapon','fork',-9.5+i*2,34,0,1,5,1,3)
+
 def tree():
+    old=model.startswith('ancient')
     joint('body',(0,14,0),None)
-    box('body','bole',0,22,0,12,24,11,0)
-    for i in range(-2,3):
-        box('body','ridge',i*2.4,20+i,-5.5,1.7,18+i,1,1 if i%2 else 8)
-    box('body','brow',0,30,-6,13,2,2,8)
-    box('body','crown',-3,36,0,15,6,14,2)
+    box('body','heartwood',0,19,0,11,20,10,0)
+    box('body','crook',-1,30,1,10,10,9,0)
+    for i in range(-3,4):
+        box('body','furrow',i*1.9,19+i%3,-5,1.7,16+(i*i)%5,2,1 if i%2 else 8)
     for s,side in [(-1,'right'),(1,'left')]:
         leg,arm=side+'_leg',side+'_arm'
         joint(leg,(s*4,14,0))
-        joint(arm,(s*6,26,0))
-        box(leg,'root',s*4,8,0,6,14,7,0)
-        for i in range(3): box(leg,'toe',s*(3+i*2),1.5,1-i*2,2,3,10-i,1)
-        box(arm,'bough',s*9,24,0,8,6,6,1)
-        box(arm,'limb',s*13,17,-1,6,16,6,0)
-        for i in range(3): box(arm,'twig',s*(11+2*i),9-i,-3,1.6,9,2,1)
-        box('body','eye',s*3,28,-6.4,2.5,1.4,1,5)
+        joint(arm,(s*5,24,0))
+        box(leg,'buttress',s*4,10,0,6,10,7,0)
+        box(leg,'root',s*5,5,0,5,6,6,1)
+        for i in range(4):
+            box(leg,'spur',s*(3+2*i),2,2-i*2,2.4,4,6,0)
+            box(leg,'taper',s*(4+2*i),1,2-i*3,1.6,2,7,1)
+        for i in range(4):
+            box(arm,'fork',s*(7+2*i),25-i*i*.85+s,0,5,6,5,0 if i!=1 else 1)
+        box(arm,'wrist',s*14,13+s,-1,4,9,5,1)
         for i in range(3):
-            box('body','fork',s*(6+i*3),31+i*3+s*2,1,4,7,4,0)
-            box('body','needles',s*(8+i*3),37+i*3+s*2,0,10-i,5,11-i,2 if i<2 else 3)
-        for i in range(3): box('body','moss',s*(3+i*2),19-i*2,-6.5,2,6,2,2)
-        if model.startswith('ancient'):
-            box(arm,'lichen',s*11,26,0,10,6,9,3)
-            box('body','heartwood',s*1.3,21,-7,2,5,2,5)
-            box('body','pinnacle',s*6,45,1,8,9+s*3,9,2)
+            box(arm,'twig',s*(12+2*i),8+s+i,-3,1.6,8,2,0)
+            box(arm,'talon',s*(12+2*i),5+s+i,-5,1.5,2,4,1)
+        box('body','knot',s*3,25,-6,4,3,2,8)
+        box('body','sap',s*3,25,-7,2.4,1.1,.6,5)
+        box('body','brow',s*4,26.5,-7,4,1.5,1,1)
+        for i in range(4):
+            box('body','beard',s*(1+i*1.4),19+i,-6,1.6,12-i,2,2 if i%2 else 1)
+    # Bent leader, broken limb and high crown. Each tuft overlaps its branch.
+    for x,y,z,w,h in [(-5,33,1,6,9),(-9,36,2,5,6),(-12,39,2,4,8),
+                      (-2,38,1,4,10),(2,42,1,6,4),(5,44,2,3,7),
+                      (5,32,0,6,5),(9,34,-1,4,7),(12,36,-2,6,3),(15,38,-2,2,6)]:
+        box('body','crotch',x,y,z,w,h,4,0)
+    for x,y,z,w in [(-13,43,2,10),(-9,45,3,8),(6,48,1,10),(2,46,-2,8),(16,40,-2,8)]:
+        box('body','needles',x,y,z,w,4,w-1,2)
+        box('body','new growth',x-1,y+3,z,w-4,3,w-3,3)
+        if old:box('body','trailing moss',x+2,y-4,z-2,2,8,2,2)
+    if old:
+        for s in (-1,1):
+            box('body','bark plate',s*6,19,0,4,19,9,8)
+            box('body','ancient root',s*6,13,-3,5,8,8,0)
+        box('left_arm','lichen',10,27,0,9,4,8,2)
+        box('right_arm','snag',-14,25,0,2,11,2,1)
+        box('right_arm','sprouts',-15,31,0,8,4,7,3)
+        box('body','spire',-3,47,2,4,10,5,1)
+        box('body','high leaves',-4,53,2,10,6,8,2)
+        box('body','top',-6,57,2,6,3,5,3)
 
 def spider():
     joint('body',(0,8,0),None)
@@ -262,7 +313,7 @@ def animate():
     if 'head' in bones: idle['head']=sway([0,-6,0],[3,6,0],60)
     if 'tail' in bones: idle['tail']=sway([0,-14,0],[0,14,0],60)
     clip('idle',60,idle)
-    for action,t in [('walk',32 if ent else 18),('run',22 if ent else 12)]:
+    for action,t in [('walk',(42 if model=='ancient_treant' else 32) if ent else 18),('run',22 if ent else 12)]:
         motion={'body':sway([0,0,-3],[0,0,3],t)}
         if web:
             for i in range(8):
@@ -310,6 +361,7 @@ if __name__=='__main__':
         nodes,bones,animations={},{},{}
         if 'spider' in model: spider()
         elif 'treant' in model: tree()
+        elif 'raven' in model: corvid()
         else: folk()
         animate()
         write(src/(model+'.bbmodel'),project)

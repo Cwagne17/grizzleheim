@@ -5,6 +5,7 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The historic
 ## Unreleased
 
 ### Changed
+- Reworked raven plumage, robes and profiles, rebuilt treants around branching trunks and adjusted wolf and grendel scale and melee reach. Visual approval pending.
 - Consolidated development on main and documented the review and release workflow.
 
 ## Phase 4 · e1f3dba

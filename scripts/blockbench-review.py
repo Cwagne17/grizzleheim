@@ -54,7 +54,7 @@ for path in sorted(Path('art/blockbench/families').glob('*.bbmodel')):
         if angle=='strike':
             evaluate("""(()=>{Modes.options.animate.select();let a=Animation.all.at(-1);a.select();
                 Timeline.setTime(a.name.endsWith('attack')?a.length-0.55:0.2);Animator.preview();return a.name})()""")
-        image = tool('set_camera_angle',position=camera,target=[0,20,0],projection='perspective',fov=48,max_size=460)
+        image = tool('set_camera_angle',position=camera,target=[0,28 if 'treant' in path.stem else 20,0],projection='perspective',fov=56 if 'treant' in path.stem else 48,max_size=460)
         if 'data' not in image:
             image = tool('capture_screenshot',max_size=460)
         (output/f'{path.stem}-{angle}.png').write_bytes(base64.b64decode(image['data']))
