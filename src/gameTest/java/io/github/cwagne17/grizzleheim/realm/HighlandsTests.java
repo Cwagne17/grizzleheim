@@ -182,4 +182,29 @@ public final class HighlandsTests {
         }
         h.succeed();
     }
+
+    @GameTest(template="combat_arena")
+    public static void championPosts(GameTestHelper h) {
+        var level=h.getLevel();
+        var pop=new Population(new net.minecraft.nbt.CompoundTag());
+        for(var c:Chapter.values()) {
+            var pos=c.pos(0,-129);
+            pop.defer(pos,Long.MAX_VALUE);
+            h.assertTrue(!pop.ready(pos,10000),"duplicate reservation");
+            pop.defer(pos,1200);
+            var saved=new Population(pop.save(new net.minecraft.nbt.CompoundTag()));
+            h.assertTrue(!saved.ready(pos,1199) && saved.ready(pos,1200),"cooldown boundary");
+            var actor=io.github.cwagne17.grizzleheim.entity.ModEntities.FOLK.get(c.champion).get().create(level);
+            float height=actor.getBbHeight();
+            actor.role(c.ordinal()+1);
+            h.assertTrue(actor.getBbHeight()>height && actor.allegiance().hostile(),"champion scale or faction");
+            var tag=actor.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            actor.role(-2);
+            h.assertTrue(actor.allegiance().friendly(),"resident faction");
+            actor.load(tag);
+            h.assertTrue(actor.role()==c.ordinal()+1,"lost champion role");
+            h.assertTrue(Rewards.ALL.get(c).seal.isPresent() && Rewards.ALL.get(c).mark.isPresent(),"missing rewards");
+        }
+        h.succeed();
+    }
 }

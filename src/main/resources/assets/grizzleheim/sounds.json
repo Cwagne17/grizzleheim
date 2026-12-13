@@ -1,0 +1,82 @@
+{
+  "music.northguard": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:music.game"
+      }
+    ]
+  },
+  "music.savarstaad_pass": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:music.overworld.forest"
+      }
+    ]
+  },
+  "music.vigrid_roughland": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:music.nether.basalt_deltas"
+      }
+    ]
+  },
+  "music.mirkholm_keep": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:music.creative"
+      }
+    ]
+  },
+  "music.nidavellir": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:music.under_water"
+      }
+    ]
+  },
+  "music.ravenscar": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:music.end"
+      }
+    ]
+  },
+  "music.wintertusk": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:music.overworld.frozen_peaks"
+      }
+    ]
+  },
+  "music.lair": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:music.nether.soul_sand_valley"
+      }
+    ]
+  },
+  "music.boss": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:music.dragon"
+      }
+    ]
+  },
+  "music.combat": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:music.nether.crimson_forest"
+      }
+    ]
+  }
+}

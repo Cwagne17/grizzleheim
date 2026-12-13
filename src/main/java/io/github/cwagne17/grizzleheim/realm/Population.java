@@ -16,7 +16,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class Population extends SavedData {
     // A durable reservation survives entity unload. Only a recorded death releases a post.
     private final CompoundTag slots;
-    private Population(CompoundTag slots) { this.slots=slots; }
+    Population(CompoundTag slots) { this.slots=slots; }
     @Override public CompoundTag save(CompoundTag output) { return output.merge(slots); }
     static Population of(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(Population::new,()->new Population(new CompoundTag()),"grizzleheim_posts");

@@ -92,7 +92,27 @@ public final class Folk extends PathfinderMob implements GeoEntity {
                 .add(Attributes.KNOCKBACK_RESISTANCE,k.health>=44?.48:.1);
     }
 
+    private SoundEvent voice(int state) {
+        String family=kind.id().split("_")[0];
+        String sound=switch(family) {
+            case "wolf" -> "wolf";
+            case "raven" -> "parrot";
+            case "grendel" -> "ravager";
+            case "cave","forest" -> kind.style==BITE?"spider":"iron_golem";
+            case "ancient" -> "iron_golem";
+            case "boar" -> "hoglin";
+            default -> "polar_bear";
+        };
+        if(state==0 && sound.equals("iron_golem")) return SoundEvents.WOOD_FALL;
+        String clip=state==0?"ambient":state==1?"hurt":"death";
+        return net.minecraftforge.registries.ForgeRegistries.SOUND_EVENTS.getValue(
+                new net.minecraft.resources.ResourceLocation("minecraft","entity."+sound+"."+clip));
+    }
+    @Override protected SoundEvent getAmbientSound() { return getRandom().nextInt(4)==0?voice(0):null; }
+    @Override protected SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) { return voice(1); }
+    @Override protected SoundEvent getDeathSound() { return voice(2); }
     @Override public boolean canAttack(LivingEntity target) {
+        if(role()>0 && target instanceof ServerPlayer p && (encounter==null || !encounter.eligible(p))) return false;
         return kind!=null && kind.style!=PEACE && !isAlliedTo(target) && super.canAttack(target);
     }
 

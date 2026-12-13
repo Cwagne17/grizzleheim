@@ -23,7 +23,7 @@ public final class Champion {
         c=Chapter.values()[role-1];
         bar=new ServerBossEvent(Component.literal(c.boss),BossEvent.BossBarColor.YELLOW,BossEvent.BossBarOverlay.NOTCHED_10);
     }
-    private boolean eligible(ServerPlayer p) {
+    public boolean eligible(ServerPlayer p) {
         return Campaign.area(p)==c && p.isAlive() && !p.isSpectator() && c.unlocked(p) && c.done(p,"lair")
                 && p.distanceToSqr(c.pos(0,-129).getCenter())<28*28;
     }
