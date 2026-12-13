@@ -39,7 +39,7 @@ final class Northguard {
             npc.setCustomName(Component.literal(r.name));
             npc.setPersistenceRequired();
             npc.addTag(r.kind.faction.hostile()?"east_raid":"northguard");
-            npc.restrictTo(npc.blockPosition(),r.kind.faction.hostile()?12:5);
+            npc.restrictTo(npc.blockPosition(),r.kind.faction.hostile()?12:r.kind==BEAR_CIVILIAN?5:2);
             region.addFreshEntity(npc);
         }
         for(var p:POSTS) {

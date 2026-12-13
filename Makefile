@@ -61,6 +61,7 @@ realm-client: require-eula
 rpg-pack:
 	python3 scripts/pack.py
 	mkdir -p run/rpg/config/ftbquests
+	test -e run/rpg/options.txt || printf "onboardAccessibility:false\nrenderDistance:8\nsimulationDistance:6\nguiScale:2\n" > run/rpg/options.txt
 	cp -R pack/quests run/rpg/config/ftbquests/
 
 rpg-client: require-eula rpg-pack
@@ -72,4 +73,4 @@ rpg-server: require-eula rpg-pack
 	mkdir -p build/rpg-server/mods
 	cp build/integration/mods/*.jar build/rpg-server/mods/
 	python3 scripts/pack.py server
-	GRIZZLEHEIM_GAME_PORT=25566 docker compose -p grizzleheim-rpg -f compose.yaml -f pack/compose.yaml up -d --wait --wait-timeout $(SERVER_WAIT_SECONDS)
+	GRIZZLEHEIM_GAME_PORT=25566 docker compose -p grizzleheim-rpg -f compose.yaml -f pack/compose.yaml up -d --force-recreate --wait --wait-timeout $(SERVER_WAIT_SECONDS)

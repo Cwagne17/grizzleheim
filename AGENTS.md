@@ -13,3 +13,6 @@
 - Keep combat thresholds, impact ticks, cooldowns, and damage in `BearAttack`. Use `make qa` for server and Docker verification and `make qa-client` for in-game visual and combat review. Keep the generated QA save under `run/`.
 - Keep terrain sampling deterministic across chunk boundaries. Use a fresh preview save suffix for terrain changes. Verify arrival with GameTests and inspect ground and aerial views with `make realm-client REALM_MODE=capture`. See docs/highlands.md.
 - Keep Northguard unique. Scope new destinations to disjoint Regions envelopes and guard placement to the owning chunk during initial generation. See docs/highlands.md for travel and capture checks.
+
+- Keep new species in the Kind catalog and family generator. Preserve BearAttack for the original guard. Check editor and runtime rotations and review rigs in fresh Blockbench tabs. See docs/species.md.
+- Keep FTB dependencies optional and checksum-pinned. Use stable quest IDs and server-awarded criteria. Keep automated campaign checks in separate review saves.

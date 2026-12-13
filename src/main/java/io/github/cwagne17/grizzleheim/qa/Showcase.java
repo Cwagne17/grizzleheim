@@ -47,6 +47,10 @@ public final class Showcase {
         ServerLevel level=player.server.overworld();
         player.setGameMode(GameType.CREATIVE);
         boolean fight=action.equals("fight");
+        boolean setup=action.equals("setup");
+        if(kind==null && !level.getBlockState(new BlockPos(170,64,0)).is(POLISHED_ANDESITE)) {
+            for(Kind exhibit:Kind.values()) visit(player,exhibit,"setup");
+        }
         int center=fight?256:kind==null?0:10*(1+kind.ordinal());
         int radius=fight?12:5;
         var base=new BlockPos(center,64,0);
@@ -72,12 +76,14 @@ public final class Showcase {
         if(mob==null) return 0;
         mob.moveTo(center+.5,65,.5,0,0);
         mob.setNoAi(!fight);
+        if(!fight) mob.setSilent(true);
         mob.setInvulnerable(!fight);
         mob.setPersistenceRequired();
         mob.setCustomName(mob.getType().getDescription());
         mob.setCustomNameVisible(true);
         mob.addTag(tag);
         if(fight || previous.isEmpty()) level.addFreshEntity(mob);
+        if(setup) return 1;
         double distance=fight?9:kind==Kind.ANCIENT_TREANT?4.9:3.65;
         player.teleportTo(level,center+.5,65,.5+distance,180,
                 kind!=null && kind.style==Kind.Style.BITE?19:kind==Kind.ANCIENT_TREANT?-7:5);

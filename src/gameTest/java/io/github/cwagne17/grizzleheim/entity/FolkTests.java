@@ -17,11 +17,12 @@ public final class FolkTests {
         for(Kind k:Kind.values()) {
             Folk f=h.spawn(ModEntities.FOLK.get(k).get(),new BlockPos(6,2,6));
             f.setPersistenceRequired();
+            f.restrictTo(f.blockPosition(),5);
             f.addTag("northguard");
             CompoundTag tag=new CompoundTag();
             f.save(tag);
             Folk copy=(Folk)EntityType.loadEntityRecursive(tag,h.getLevel(),e->e);
-            h.assertTrue(copy.kind==k && copy.isPersistenceRequired() && copy.getTags().contains("northguard")
+            h.assertTrue(copy.kind==k && copy.isPersistenceRequired() && copy.getRestrictCenter().equals(f.blockPosition()) && copy.getTags().contains("northguard")
                     && copy.getMaxHealth()==k.health && copy.getAttributeValue(Attributes.ATTACK_DAMAGE)==k.damage,k.id());
             f.discard();
         }

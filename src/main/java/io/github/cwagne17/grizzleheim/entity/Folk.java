@@ -41,7 +41,12 @@ public final class Folk extends PathfinderMob implements GeoEntity {
             goalSelector.addGoal(1,new Fight());
         } else goalSelector.addGoal(1,new PanicGoal(this,1.3));
         goalSelector.addGoal(3,new MoveTowardsRestrictionGoal(this,1));
-        goalSelector.addGoal(5,new WaterAvoidingRandomStrollGoal(this,.75));
+        goalSelector.addGoal(5,new WaterAvoidingRandomStrollGoal(this,.75) {
+            @Override public boolean canUse() {
+                if(hasRestriction() && getRestrictRadius()<=2) return false;
+                return super.canUse();
+            }
+        });
         goalSelector.addGoal(6,new LookAtPlayerGoal(this,Player.class,7));
         goalSelector.addGoal(7,new RandomLookAroundGoal(this));
     }
@@ -50,6 +55,22 @@ public final class Folk extends PathfinderMob implements GeoEntity {
         return createMobAttributes().add(Attributes.MAX_HEALTH,k.health).add(Attributes.ATTACK_DAMAGE,k.damage)
                 .add(Attributes.MOVEMENT_SPEED,k.speed).add(Attributes.FOLLOW_RANGE,24)
                 .add(Attributes.KNOCKBACK_RESISTANCE,k.health>=44?.48:.1);
+    }
+
+    @Override public boolean canAttack(LivingEntity target) {
+        return kind!=null && kind.style!=PEACE && !isAlliedTo(target) && super.canAttack(target);
+    }
+
+    @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if(hasRestriction()) {
+            tag.putLong("HomePost",getRestrictCenter().asLong());
+            tag.putInt("PostRadius",(int)getRestrictRadius());
+        }
+    }
+    @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if(tag.contains("HomePost")) restrictTo(net.minecraft.core.BlockPos.of(tag.getLong("HomePost")),tag.getInt("PostRadius"));
     }
 
     @Override public boolean isAlliedTo(Entity e) {

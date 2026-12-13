@@ -13,7 +13,13 @@ final class ReviewTour {
             for(Kind k:Kind.values()) STEPS.add("cast view "+k.id());
             STEPS.addAll(List.of("cast town","cast check before","cast check hall","cast check chief",
                     "cast check square","cast check stalls","cast check shop","cast check road","cast check raid",
-                    "cast check hall","cast check chief","cast check after","ftbquests open_book","cast guard"));
+                    "cast check hall","cast check chief","cast check stalls","cast check timber","cast check lookout",
+                    "cast check after","ftbquests open_book","cast guard"));
+            for(Kind k:Kind.values()) if(k.style!=Kind.Style.PEACE) {
+                STEPS.add("cast view "+k.id());
+                STEPS.add("cast pose "+k.id());
+            }
+            STEPS.add("cast guard");
         }
     }
     private static int tick,index;
@@ -29,8 +35,12 @@ final class ReviewTour {
             client.options.pauseOnLostFocus=false;
         }
         int duration=index==0?90:cmd.startsWith("cast view")?29:book?95:58;
+        if(cmd.startsWith("cast pose")) {
+            var k=Kind.valueOf(cmd.substring(10).toUpperCase(Locale.ROOT));
+            duration=k.style.impact+4;
+        }
         if(tick==(index==0?20:1)) {
-            client.options.hideGui=cmd.startsWith("cast view") || cmd.equals("cast guard");
+            client.options.hideGui=cmd.startsWith("cast view") || cmd.startsWith("cast pose") || cmd.equals("cast guard");
             client.player.connection.sendCommand(cmd);
         }
         if(tick==duration-4 && RealmPreview.MODE.equals("review")) {

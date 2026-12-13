@@ -35,3 +35,7 @@ See the [development architecture](docs/development.md), [Blockbench workflow](d
 ## Experimental realm
 
 Launch `make realm-client` for the separate [highlands exploration save and viewpoint commands](docs/highlands.md).
+
+## RPG development
+
+Use `make rpg-client` for the optional [character showcase and Northguard campaign](docs/species.md). The standalone profile remains independent of FTB Quests.

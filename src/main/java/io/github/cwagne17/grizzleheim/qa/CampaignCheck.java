@@ -16,6 +16,11 @@ final class CampaignCheck {
             case "hall" -> p.teleportTo(level,.5,113,-52,180,0);
             case "square" -> p.teleportTo(level,9.5,113,-4,120,0);
             case "stalls" -> p.teleportTo(level,-22.5,113,-2,180,0);
+            case "timber" -> {
+                p.setItemInHand(InteractionHand.MAIN_HAND,new net.minecraft.world.item.ItemStack(Items.SPRUCE_LOG,4));
+                run(p,"shop");
+            }
+            case "lookout" -> p.teleportTo(level,158.5,113,-9,180,-12);
             case "road" -> p.teleportTo(level,209.5,113,10,-180,0);
             case "chief","shop","raid" -> {
                 Kind k=step.equals("chief")?Kind.BEAR_CHIEFTAIN:step.equals("shop")?Kind.BEAR_MERCHANT:Kind.BOAR_BARBARIAN;
@@ -43,7 +48,7 @@ final class CampaignCheck {
             Object data=team.getMethod("get",Player.class).invoke(null,p);
             Object file=team.getMethod("getFile").invoke(data);
             Class<?> quest=Class.forName(pkg+"Quest");
-            for(int i=1;i<=6;i++) {
+            for(int i=1;i<=8;i++) {
                 Object q=file.getClass().getMethod("getQuest",long.class).invoke(file,0x4200000000000000L+i);
                 boolean complete=(boolean)team.getMethod("isCompleted",Class.forName(pkg+"QuestObject")).invoke(data,q);
                 Object ready=team.getMethod("canStartTasks",quest).invoke(data,q);

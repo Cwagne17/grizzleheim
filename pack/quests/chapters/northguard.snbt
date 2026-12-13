@@ -5,6 +5,8 @@
   "filename": "northguard",
   "title": "Northguard • The East Watch",
   "icon": "minecraft:campfire",
+  "subtitle": ["Northguard • Follow the road from the hall to the high pines."],
+  "default_quest_size": 1.6d,
   "quests": [
     {
       "id": "4200000000000001",
@@ -39,7 +41,7 @@
         "Find Yrsa at the back of the Great Hall and speak to her with an empty hand."
       ],
       "icon": "minecraft:golden_helmet",
-      "x": 1.0d,
+      "x": 2.25d,
       "y": 0.0d,
       "tasks": [
         {
@@ -68,7 +70,7 @@
         "Walk beside the braziers in the circular plaza south of the hall."
       ],
       "icon": "minecraft:campfire",
-      "x": 2.0d,
+      "x": 4.5d,
       "y": 0.0d,
       "tasks": [
         {
@@ -97,7 +99,7 @@
         "Speak to Fen at the red awning west of the plaza. Keep your hand empty."
       ],
       "icon": "minecraft:barrel",
-      "x": 3.0d,
+      "x": 6.75d,
       "y": 0.0d,
       "tasks": [
         {
@@ -126,7 +128,7 @@
         "Follow the east road beyond the tower. Defeat two East road raiders near X 210."
       ],
       "icon": "minecraft:iron_axe",
-      "x": 4.0d,
+      "x": 9.0d,
       "y": 0.0d,
       "tasks": [
         {
@@ -155,7 +157,7 @@
         "Return to Yrsa in the hall for news of Savarstaad Pass."
       ],
       "icon": "minecraft:compass",
-      "x": 5.0d,
+      "x": 11.25d,
       "y": 0.0d,
       "tasks": [
         {
@@ -184,8 +186,8 @@
         "Optional • Hand four spruce logs to a provisioner at the market."
       ],
       "icon": "minecraft:spruce_log",
-      "x": 1.0d,
-      "y": 1.3d,
+      "x": 2.25d,
+      "y": 2.6d,
       "tasks": [
         {
           "id": "4300000000000007",
@@ -215,8 +217,8 @@
         "Optional • Visit the watchtower along the east trail."
       ],
       "icon": "minecraft:spyglass",
-      "x": 3.0d,
-      "y": 1.3d,
+      "x": 0.0d,
+      "y": -2.6d,
       "tasks": [
         {
           "id": "4300000000000008",
