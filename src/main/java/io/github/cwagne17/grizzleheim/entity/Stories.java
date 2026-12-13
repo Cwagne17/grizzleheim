@@ -42,6 +42,7 @@ public final class Stories {
     }
 
     public static void talk(ServerPlayer p,Folk npc) {
+        if(io.github.cwagne17.grizzleheim.realm.Campaign.talk(p,npc)) return;
         String key="welcome";
         if(here(p) && npc.getTags().contains("northguard")) {
 

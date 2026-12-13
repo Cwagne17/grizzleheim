@@ -1,6 +1,7 @@
 package io.github.cwagne17.grizzleheim.entity;
 
 import java.util.*;
+import io.github.cwagne17.grizzleheim.realm.*;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,7 +37,8 @@ public final class Council extends AbstractContainerMenu {
 
     public static void open(ServerPlayer p,Folk f) {
         var options=new ArrayList<String>();
-        boolean merchant=f.kind==Kind.BEAR_MERCHANT;
+        var area=Campaign.area(p);
+        boolean merchant=f.kind==Kind.BEAR_MERCHANT || f.kind==Kind.WOLF_CIVILIAN;
         String key="town";
         if(f.kind==Kind.BEAR_CHIEFTAIN) {
             key=Stories.done(p,"return")?"pass":Stories.done(p,"raid")?"report":Stories.done(p,"market")?"warning":"audience";
@@ -47,7 +49,24 @@ public final class Council extends AbstractContainerMenu {
             options.add("Buy three loaves · 1 emerald");
             if(!Stories.done(p,"timber")) options.add("Deliver four spruce logs");
         } else options.add("Ask for directions");
-        Component text=Component.translatable("dialogue.grizzleheim."+key);
+        Component speech=Component.translatable("dialogue.grizzleheim."+key);
+        if(f.getTags().contains("guide") && area!=null) {
+            speech=Component.literal(area.done(p,"clue")?area.clue:"Examine the map table at the abandoned cart south of our settlement.");
+            options.set(0,"Ask about "+area.lair);
+        }
+        if(f.kind==Kind.BEAR_CHIEFTAIN && Stories.done(p,"return")) {
+            var c=Campaign.pending(p);
+            speech=Component.literal(c==null?"The spring flows again. You have opened all six roads.":
+                    c.done(p,"victory")?"The watch saw the fires go out at "+c.lair+". Tell the hall what happened.":
+                            "Take the "+Campaign.direction(c)+" seal around the plaza arch to "+c.title()+". Inspect the cart north of the landing.");
+            options.set(0,c!=null && c.done(p,"victory")?"Report the victory":"Discuss the next crossing");
+        }
+        Rewards offer=merchant?Rewards.offer(p):null;
+        if(offer!=null) {
+            options.add(offer.label()+" • Relic (4 marks)");
+            options.add(offer.label()+" • Armor (4 marks)");
+        }
+        Component text=speech;
         NetworkHooks.openScreen(p,new SimpleMenuProvider((id,inv,player)->new Council(id,f.getId(),text,options),
                 f.getDisplayName()),buf->{
             buf.writeVarInt(f.getId());
@@ -71,7 +90,11 @@ public final class Council extends AbstractContainerMenu {
                 || index<0 || index>=choices.size()) return false;
         Folk f=(Folk)p.level().getEntity(actor);
         p.closeContainer();
-        if(index==0) Stories.talk(p,f);
+        if(choices.get(index).endsWith("(4 marks)")) {
+            Rewards offer=Rewards.offer(p);
+            if(offer!=null && choices.get(index).startsWith(offer.label()))
+                offer.trade(p,choices.get(index).contains("Armor"));
+        } else if(index==0) Stories.talk(p,f);
         else if(index==1 && pay(p,Items.EMERALD,1)) {
             p.getInventory().placeItemBackInInventory(new ItemStack(Items.BREAD,3));
             p.sendSystemMessage(Component.translatable("dialogue.grizzleheim.trade"));

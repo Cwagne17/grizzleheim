@@ -3,9 +3,11 @@
   "group": "",
   "order_index": 0,
   "filename": "northguard",
-  "title": "Northguard • The East Watch",
+  "title": "Welcome to Northguard • The East Watch",
   "icon": "minecraft:campfire",
-  "subtitle": ["Northguard • Follow the road from the hall to the high pines."],
+  "subtitle": [
+    "Chronicles of Grizzleheim  •  I"
+  ],
   "default_quest_size": 1.6d,
   "quests": [
     {
@@ -71,7 +73,7 @@
       ],
       "icon": "minecraft:campfire",
       "x": 4.5d,
-      "y": 0.0d,
+      "y": -0.75d,
       "tasks": [
         {
           "id": "4300000000000003",
@@ -96,7 +98,7 @@
       "id": "4200000000000004",
       "title": "The Missing Cart",
       "description": [
-        "Speak to Fen at the red awning west of the plaza. Keep your hand empty."
+        "Ask Fen beneath the red awning west of the plaza about the cart."
       ],
       "icon": "minecraft:barrel",
       "x": 6.75d,
@@ -125,11 +127,11 @@
       "id": "4200000000000005",
       "title": "Break the Blockade",
       "description": [
-        "Follow the east road beyond the tower. Defeat two East road raiders near X 210."
+        "Take the east road beyond the watchtower. Defeat two of the raiders who ambushed the wagons."
       ],
       "icon": "minecraft:iron_axe",
       "x": 9.0d,
-      "y": 0.0d,
+      "y": 0.75d,
       "tasks": [
         {
           "id": "4300000000000005",
@@ -183,7 +185,7 @@
       "id": "4200000000000007",
       "title": "A Sound Landing",
       "description": [
-        "Optional • Hand four spruce logs to a provisioner at the market."
+        "Deliver four spruce logs to a market provisioner for pier repairs."
       ],
       "icon": "minecraft:spruce_log",
       "x": 2.25d,

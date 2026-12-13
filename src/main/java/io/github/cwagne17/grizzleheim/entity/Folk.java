@@ -23,6 +23,20 @@ import static io.github.cwagne17.grizzleheim.entity.Kind.Style.*;
 
 public final class Folk extends PathfinderMob implements GeoEntity {
     public final Kind kind;
+    public io.github.cwagne17.grizzleheim.realm.Champion encounter;
+
+    @Override public void tick() {
+        super.tick();
+        if(role()>0 && level() instanceof ServerLevel world && isAlive()) {
+            if(encounter==null) encounter=new io.github.cwagne17.grizzleheim.realm.Champion(role());
+            encounter.tick(this,world);
+        }
+    }
+    @Override public void onRemovedFromWorld() {
+        if(encounter!=null) encounter.clear();
+        super.onRemovedFromWorld();
+    }
+
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> ROLE =
             net.minecraft.network.syncher.SynchedEntityData.defineId(Folk.class,
                     net.minecraft.network.syncher.EntityDataSerializers.INT);
@@ -31,7 +45,7 @@ public final class Folk extends PathfinderMob implements GeoEntity {
         entityData.define(ROLE,0);
     }
     public int role() { return entityData.get(ROLE); }
-    public void role(int value) { entityData.set(ROLE,value); refreshDimensions(); }
+    public void role(int value) { entityData.set(ROLE,Math.max(-2,Math.min(6,value))); refreshDimensions(); }
     public Kind.Faction allegiance() {
         return role()==-2 ? Kind.Faction.TOWN : role()!=0 ? Kind.Faction.RAIDER : kind.faction;
     }

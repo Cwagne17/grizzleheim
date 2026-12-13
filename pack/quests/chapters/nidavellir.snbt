@@ -1,0 +1,279 @@
+{
+  "id": "5410000000000000",
+  "title": "Nidavellir • The Oath Beneath",
+  "subtitle": [
+    "Chronicles of Grizzleheim"
+  ],
+  "icon": "minecraft:moss_block",
+  "order_index": 4,
+  "group": "",
+  "filename": "nidavellir",
+  "default_quest_size": 1.45d,
+  "quests": [
+    {
+      "id": "5400000000000000",
+      "dependencies": [
+        "5300000000000006"
+      ],
+      "x": 0.0d,
+      "y": 0.0d,
+      "title": "The Oath Beneath",
+      "description": [
+        "Travel from the colored seal in Northguard. The cipher names a spring buried under the old mountain. Its roots are drinking dust."
+      ],
+      "icon": "minecraft:moss_block",
+      "tasks": [
+        {
+          "id": "6400000000000000",
+          "type": "advancement",
+          "title": "The Oath Beneath",
+          "advancement": "grizzleheim:northguard/nidavellir/arrive"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7400000000000000",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5400000000000001",
+      "dependencies": [
+        "5400000000000000"
+      ],
+      "x": 2.0d,
+      "y": 0.0d,
+      "title": "What Was Left Behind",
+      "description": [
+        "Study the abandoned cart beside the tent north of the arch. Look for a map table."
+      ],
+      "icon": "minecraft:cartography_table",
+      "tasks": [
+        {
+          "id": "6400000000000001",
+          "type": "advancement",
+          "title": "What Was Left Behind",
+          "advancement": "grizzleheim:northguard/nidavellir/clue"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7400000000000001",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5400000000000002",
+      "dependencies": [
+        "5400000000000001"
+      ],
+      "x": 4.0d,
+      "y": -1.0d,
+      "title": "A Word with Torv",
+      "description": [
+        "Follow the trail into the settlement and speak to Torv on the main lane."
+      ],
+      "icon": "minecraft:lantern",
+      "tasks": [
+        {
+          "id": "6400000000000002",
+          "type": "advancement",
+          "title": "A Word with Torv",
+          "advancement": "grizzleheim:northguard/nidavellir/guide"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7400000000000002",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5400000000000003",
+      "dependencies": [
+        "5400000000000002"
+      ],
+      "x": 6.0d,
+      "y": 0.0d,
+      "title": "A Broken Line",
+      "description": [
+        "Clear the web. Inside the carved gate, touch the copper altar in the western chamber to release the oath."
+      ],
+      "icon": "minecraft:shield",
+      "tasks": [
+        {
+          "id": "6400000000000003",
+          "type": "advancement",
+          "title": "A Broken Line",
+          "advancement": "grizzleheim:northguard/nidavellir/guard"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7400000000000003",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5400000000000004",
+      "dependencies": [
+        "5400000000000003"
+      ],
+      "x": 8.0d,
+      "y": 0.0d,
+      "title": "Forgotten Sanctuary",
+      "description": [
+        "Beyond the crossing, find the monumental gate and enter Forgotten Sanctuary."
+      ],
+      "icon": "minecraft:iron_door",
+      "tasks": [
+        {
+          "id": "6400000000000004",
+          "type": "advancement",
+          "title": "Forgotten Sanctuary",
+          "advancement": "grizzleheim:northguard/nidavellir/lair"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7400000000000004",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5400000000000005",
+      "dependencies": [
+        "5400000000000004"
+      ],
+      "x": 10.0d,
+      "y": -1.0d,
+      "title": "Orun the Rootbound",
+      "description": [
+        "Confront Orun the Rootbound in the inner court. Strike the champion yourself and stay within the hall to earn a seal."
+      ],
+      "icon": "grizzleheim:nidavellir_seal",
+      "tasks": [
+        {
+          "id": "6400000000000005",
+          "type": "advancement",
+          "title": "Orun the Rootbound",
+          "advancement": "grizzleheim:northguard/nidavellir/victory"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7400000000000005",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "5400000000000006",
+      "dependencies": [
+        "5400000000000005"
+      ],
+      "x": 12.0d,
+      "y": 0.0d,
+      "title": "Word for the Hall",
+      "description": [
+        "Return through the arrival arch. Present your victory to Yrsa in the Great Hall."
+      ],
+      "icon": "minecraft:campfire",
+      "tasks": [
+        {
+          "id": "6400000000000006",
+          "type": "advancement",
+          "title": "Word for the Hall",
+          "advancement": "grizzleheim:northguard/nidavellir/report"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7400000000000006",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "5400000000000007",
+      "dependencies": [
+        "5400000000000002"
+      ],
+      "x": 5.0d,
+      "y": 2.5d,
+      "title": "The Western Hoard",
+      "description": [
+        "An old circle west of the two tents hides a golden marker. Find it for the quartermaster."
+      ],
+      "icon": "minecraft:gold_ingot",
+      "tasks": [
+        {
+          "id": "6400000000000007",
+          "type": "advancement",
+          "title": "The Western Hoard",
+          "advancement": "grizzleheim:northguard/nidavellir/cache"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7400000000000007",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ],
+      "optional": true,
+      "shape": "square"
+    },
+    {
+      "id": "5400000000000008",
+      "dependencies": [
+        "5400000000000003"
+      ],
+      "x": 8.0d,
+      "y": 2.5d,
+      "title": "Off the Road",
+      "description": [
+        "Drive off a flanking creature west of the sentry camp."
+      ],
+      "icon": "minecraft:spyglass",
+      "tasks": [
+        {
+          "id": "6400000000000008",
+          "type": "advancement",
+          "title": "Off the Road",
+          "advancement": "grizzleheim:northguard/nidavellir/wild"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7400000000000008",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ],
+      "optional": true,
+      "shape": "square"
+    }
+  ]
+}

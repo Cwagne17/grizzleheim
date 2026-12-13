@@ -19,6 +19,12 @@ final class ReviewTour {
                 STEPS.add("cast view "+k.id());
                 STEPS.add("cast pose "+k.id());
             }
+            for(int i=0;i<6;i++) {
+                for(String action:List.of("cross","sky","cart","village","talk","camp","fight","cache","gate",
+                        "shrine","altar","hall","win","back","home","report"))
+                    if(i==3 || !action.equals("shrine") && !action.equals("altar"))
+                        STEPS.add(action.equals("home")?"cast check hall":"cast check "+i+"_"+action);
+            }
             STEPS.add("cast guard");
         }
     }
@@ -35,6 +41,7 @@ final class ReviewTour {
             client.options.pauseOnLostFocus=false;
         }
         int duration=index==0?90:cmd.startsWith("cast view")?29:book?95:58;
+        if(cmd.matches("cast check [0-5]_.*")) duration=cmd.endsWith("cross")?75:36;
         if(cmd.startsWith("cast pose")) {
             var k=Kind.valueOf(cmd.substring(10).toUpperCase(Locale.ROOT));
             duration=k.style.impact+4;

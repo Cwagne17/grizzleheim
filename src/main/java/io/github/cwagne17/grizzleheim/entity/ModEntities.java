@@ -43,6 +43,7 @@ public final class ModEntities {
 
     public static void register(IEventBus bus) {
         Council.register(bus);
+        io.github.cwagne17.grizzleheim.realm.Rewards.register(bus);
         ENTITIES.register(bus);
         ITEMS.register(bus);
         bus.addListener(ModEntities::attributes);

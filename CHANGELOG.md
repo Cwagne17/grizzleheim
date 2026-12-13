@@ -5,6 +5,7 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The historic
 ## Unreleased
 
 ### Added
+- Chronicles of Grizzleheim campaign with six guides, 54 regional journal nodes, encounter bars, telegraphed attacks, individual seals, repeatable marks and merchant exchanges.
 - Six separated landmasses with cliff routes, Northguard travel seals, graded crossings and individually planned lairs.
 - Resident dialogue with server-checked choices, inventory payments and portraits. Replenishing road posts track cooldowns across saves. Folk support synchronized faction overrides and hand-slot attachments.
 

@@ -34,12 +34,24 @@ for name in styles:
         assert str(impact(name)/20) in clips['animation.folk.attack']['bones']['body']['rotation']
     assert lang['entity.grizzleheim.'+name]
     json.loads((data/'loot_tables/entities'/(name+'.json')).read_text())
-chapter=json.loads(re.sub(r'(\d)d([,\n])',r'\1\2',Path('pack/quests/chapters/northguard.snbt').read_text()))
+def read_chapter(path):
+    return json.loads(re.sub(r'(\d)d([,\n])',r'\1\2',path.read_text()))
+
 seen=set()
-for q in chapter['quests']:
-    assert q['id'] not in seen and set(q.get('dependencies',[]))<=seen
-    seen.add(q['id'])
-    for task in q['tasks']:
-        key=task['advancement'].split(':')[1]
-        assert 'witness' in json.loads((data/'advancements'/(key+'.json')).read_text())['criteria']
+chapters=sorted(map(read_chapter,Path('pack/quests/chapters').glob('*.snbt')),key=lambda c:c.get('order_index',0))
+assert len(chapters)==7
+for chapter in chapters:
+    if chapter.get('order_index',0):
+        region=chapter['filename']
+        json.loads((data/'loot_tables/champions'/(region+'.json')).read_text())
+        for suffix in ('mark','seal','trophy'):
+            name=region+'_'+suffix
+            assert lang['item.grizzleheim.'+name]
+            json.loads((assets/'models/item'/(name+'.json')).read_text())
+    for q in chapter['quests']:
+        assert q['id'] not in seen and set(q.get('dependencies',[]))<=seen
+        seen.add(q['id'])
+        for task in q['tasks']:
+            key=task['advancement'].split(':')[1]
+            assert 'witness' in json.loads((data/'advancements'/(key+'.json')).read_text())['criteria']
 print(f'Checked {len(styles)} projects and {len(seen)} campaign nodes')

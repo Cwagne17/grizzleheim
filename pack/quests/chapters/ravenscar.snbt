@@ -1,0 +1,279 @@
+{
+  "id": "5510000000000000",
+  "title": "Ravenscar • A Borrowed Sky",
+  "subtitle": [
+    "Chronicles of Grizzleheim"
+  ],
+  "icon": "minecraft:amethyst_shard",
+  "order_index": 5,
+  "group": "",
+  "filename": "ravenscar",
+  "default_quest_size": 1.45d,
+  "quests": [
+    {
+      "id": "5500000000000000",
+      "dependencies": [
+        "5400000000000006"
+      ],
+      "x": 0.0d,
+      "y": 0.0d,
+      "title": "A Borrowed Sky",
+      "description": [
+        "Travel from the colored seal in Northguard. The spring did not run dry. Someone drew it skyward to feed an eclipse."
+      ],
+      "icon": "minecraft:amethyst_shard",
+      "tasks": [
+        {
+          "id": "6500000000000000",
+          "type": "advancement",
+          "title": "A Borrowed Sky",
+          "advancement": "grizzleheim:northguard/ravenscar/arrive"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7500000000000000",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5500000000000001",
+      "dependencies": [
+        "5500000000000000"
+      ],
+      "x": 2.0d,
+      "y": 0.0d,
+      "title": "What Was Left Behind",
+      "description": [
+        "Study the abandoned cart beside the tent north of the arch. Look for a map table."
+      ],
+      "icon": "minecraft:cartography_table",
+      "tasks": [
+        {
+          "id": "6500000000000001",
+          "type": "advancement",
+          "title": "What Was Left Behind",
+          "advancement": "grizzleheim:northguard/ravenscar/clue"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7500000000000001",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5500000000000002",
+      "dependencies": [
+        "5500000000000001"
+      ],
+      "x": 4.0d,
+      "y": -1.0d,
+      "title": "A Word with Edda",
+      "description": [
+        "Follow the trail into the settlement and speak to Edda on the main lane."
+      ],
+      "icon": "minecraft:lantern",
+      "tasks": [
+        {
+          "id": "6500000000000002",
+          "type": "advancement",
+          "title": "A Word with Edda",
+          "advancement": "grizzleheim:northguard/ravenscar/guide"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7500000000000002",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5500000000000003",
+      "dependencies": [
+        "5500000000000002"
+      ],
+      "x": 6.0d,
+      "y": 0.0d,
+      "title": "A Broken Line",
+      "description": [
+        "Break the channelers’ line and follow the suspended crystals to the observatory."
+      ],
+      "icon": "minecraft:shield",
+      "tasks": [
+        {
+          "id": "6500000000000003",
+          "type": "advancement",
+          "title": "A Broken Line",
+          "advancement": "grizzleheim:northguard/ravenscar/guard"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7500000000000003",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5500000000000004",
+      "dependencies": [
+        "5500000000000003"
+      ],
+      "x": 8.0d,
+      "y": 0.0d,
+      "title": "Obsidian Spire",
+      "description": [
+        "Beyond the crossing, find the monumental gate and enter Obsidian Spire."
+      ],
+      "icon": "minecraft:iron_door",
+      "tasks": [
+        {
+          "id": "6500000000000004",
+          "type": "advancement",
+          "title": "Obsidian Spire",
+          "advancement": "grizzleheim:northguard/ravenscar/lair"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7500000000000004",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5500000000000005",
+      "dependencies": [
+        "5500000000000004"
+      ],
+      "x": 10.0d,
+      "y": -1.0d,
+      "title": "Vaela of the Eclipse",
+      "description": [
+        "Confront Vaela of the Eclipse in the inner court. Strike the champion yourself and stay within the hall to earn a seal."
+      ],
+      "icon": "grizzleheim:ravenscar_seal",
+      "tasks": [
+        {
+          "id": "6500000000000005",
+          "type": "advancement",
+          "title": "Vaela of the Eclipse",
+          "advancement": "grizzleheim:northguard/ravenscar/victory"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7500000000000005",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "5500000000000006",
+      "dependencies": [
+        "5500000000000005"
+      ],
+      "x": 12.0d,
+      "y": 0.0d,
+      "title": "Word for the Hall",
+      "description": [
+        "Return through the arrival arch. Present your victory to Yrsa in the Great Hall."
+      ],
+      "icon": "minecraft:campfire",
+      "tasks": [
+        {
+          "id": "6500000000000006",
+          "type": "advancement",
+          "title": "Word for the Hall",
+          "advancement": "grizzleheim:northguard/ravenscar/report"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7500000000000006",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "5500000000000007",
+      "dependencies": [
+        "5500000000000002"
+      ],
+      "x": 5.0d,
+      "y": 2.5d,
+      "title": "The Western Hoard",
+      "description": [
+        "An old circle west of the two tents hides a golden marker. Find it for the quartermaster."
+      ],
+      "icon": "minecraft:gold_ingot",
+      "tasks": [
+        {
+          "id": "6500000000000007",
+          "type": "advancement",
+          "title": "The Western Hoard",
+          "advancement": "grizzleheim:northguard/ravenscar/cache"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7500000000000007",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ],
+      "optional": true,
+      "shape": "square"
+    },
+    {
+      "id": "5500000000000008",
+      "dependencies": [
+        "5500000000000003"
+      ],
+      "x": 8.0d,
+      "y": 2.5d,
+      "title": "Off the Road",
+      "description": [
+        "Drive off a flanking creature west of the sentry camp."
+      ],
+      "icon": "minecraft:spyglass",
+      "tasks": [
+        {
+          "id": "6500000000000008",
+          "type": "advancement",
+          "title": "Off the Road",
+          "advancement": "grizzleheim:northguard/ravenscar/wild"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7500000000000008",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ],
+      "optional": true,
+      "shape": "square"
+    }
+  ]
+}

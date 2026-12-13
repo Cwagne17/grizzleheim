@@ -1,0 +1,279 @@
+{
+  "id": "5210000000000000",
+  "title": "Vigrid Roughland • The Closed Road",
+  "subtitle": [
+    "Chronicles of Grizzleheim"
+  ],
+  "icon": "minecraft:stone_bricks",
+  "order_index": 2,
+  "group": "",
+  "filename": "vigrid_roughland",
+  "default_quest_size": 1.45d,
+  "quests": [
+    {
+      "id": "5200000000000000",
+      "dependencies": [
+        "5100000000000006"
+      ],
+      "x": 0.0d,
+      "y": 0.0d,
+      "title": "The Closed Road",
+      "description": [
+        "Travel from the colored seal in Northguard. Whole families fled the quarry when the bridge was seized. Someone moved the boundary stones."
+      ],
+      "icon": "minecraft:stone_bricks",
+      "tasks": [
+        {
+          "id": "6200000000000000",
+          "type": "advancement",
+          "title": "The Closed Road",
+          "advancement": "grizzleheim:northguard/vigrid_roughland/arrive"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7200000000000000",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5200000000000001",
+      "dependencies": [
+        "5200000000000000"
+      ],
+      "x": 2.0d,
+      "y": 0.0d,
+      "title": "What Was Left Behind",
+      "description": [
+        "Study the abandoned cart beside the tent north of the arch. Look for a map table."
+      ],
+      "icon": "minecraft:cartography_table",
+      "tasks": [
+        {
+          "id": "6200000000000001",
+          "type": "advancement",
+          "title": "What Was Left Behind",
+          "advancement": "grizzleheim:northguard/vigrid_roughland/clue"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7200000000000001",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5200000000000002",
+      "dependencies": [
+        "5200000000000001"
+      ],
+      "x": 4.0d,
+      "y": -1.0d,
+      "title": "A Word with Hedin",
+      "description": [
+        "Follow the trail into the settlement and speak to Hedin on the main lane."
+      ],
+      "icon": "minecraft:lantern",
+      "tasks": [
+        {
+          "id": "6200000000000002",
+          "type": "advancement",
+          "title": "A Word with Hedin",
+          "advancement": "grizzleheim:northguard/vigrid_roughland/guide"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7200000000000002",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5200000000000003",
+      "dependencies": [
+        "5200000000000002"
+      ],
+      "x": 6.0d,
+      "y": 0.0d,
+      "title": "A Broken Line",
+      "description": [
+        "A mason marked the stolen bridge plans. Take them back from a Grendel sentry and follow the cut stone."
+      ],
+      "icon": "minecraft:shield",
+      "tasks": [
+        {
+          "id": "6200000000000003",
+          "type": "advancement",
+          "title": "A Broken Line",
+          "advancement": "grizzleheim:northguard/vigrid_roughland/guard"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7200000000000003",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5200000000000004",
+      "dependencies": [
+        "5200000000000003"
+      ],
+      "x": 8.0d,
+      "y": 0.0d,
+      "title": "Stonefang Stronghold",
+      "description": [
+        "Beyond the crossing, find the monumental gate and enter Stonefang Stronghold."
+      ],
+      "icon": "minecraft:iron_door",
+      "tasks": [
+        {
+          "id": "6200000000000004",
+          "type": "advancement",
+          "title": "Stonefang Stronghold",
+          "advancement": "grizzleheim:northguard/vigrid_roughland/lair"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7200000000000004",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "5200000000000005",
+      "dependencies": [
+        "5200000000000004"
+      ],
+      "x": 10.0d,
+      "y": -1.0d,
+      "title": "Korr Stonejaw",
+      "description": [
+        "Confront Korr Stonejaw in the inner court. Strike the champion yourself and stay within the hall to earn a seal."
+      ],
+      "icon": "grizzleheim:vigrid_roughland_seal",
+      "tasks": [
+        {
+          "id": "6200000000000005",
+          "type": "advancement",
+          "title": "Korr Stonejaw",
+          "advancement": "grizzleheim:northguard/vigrid_roughland/victory"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7200000000000005",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "5200000000000006",
+      "dependencies": [
+        "5200000000000005"
+      ],
+      "x": 12.0d,
+      "y": 0.0d,
+      "title": "Word for the Hall",
+      "description": [
+        "Return through the arrival arch. Present your victory to Yrsa in the Great Hall."
+      ],
+      "icon": "minecraft:campfire",
+      "tasks": [
+        {
+          "id": "6200000000000006",
+          "type": "advancement",
+          "title": "Word for the Hall",
+          "advancement": "grizzleheim:northguard/vigrid_roughland/report"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7200000000000006",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "5200000000000007",
+      "dependencies": [
+        "5200000000000002"
+      ],
+      "x": 5.0d,
+      "y": 2.5d,
+      "title": "The Western Hoard",
+      "description": [
+        "An old circle west of the two tents hides a golden marker. Find it for the quartermaster."
+      ],
+      "icon": "minecraft:gold_ingot",
+      "tasks": [
+        {
+          "id": "6200000000000007",
+          "type": "advancement",
+          "title": "The Western Hoard",
+          "advancement": "grizzleheim:northguard/vigrid_roughland/cache"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7200000000000007",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ],
+      "optional": true,
+      "shape": "square"
+    },
+    {
+      "id": "5200000000000008",
+      "dependencies": [
+        "5200000000000003"
+      ],
+      "x": 8.0d,
+      "y": 2.5d,
+      "title": "Off the Road",
+      "description": [
+        "Drive off a flanking creature west of the sentry camp."
+      ],
+      "icon": "minecraft:spyglass",
+      "tasks": [
+        {
+          "id": "6200000000000008",
+          "type": "advancement",
+          "title": "Off the Road",
+          "advancement": "grizzleheim:northguard/vigrid_roughland/wild"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "7200000000000008",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ],
+      "optional": true,
+      "shape": "square"
+    }
+  ]
+}

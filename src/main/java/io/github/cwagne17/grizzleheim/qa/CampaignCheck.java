@@ -12,6 +12,46 @@ import java.util.Collection;
 final class CampaignCheck {
     static int run(ServerPlayer p,String step) {
         var level=p.server.getLevel(RealmPreview.KEY);
+        if(step.matches("[0-5]_[a-z]+")) {
+            var c=io.github.cwagne17.grizzleheim.realm.Chapter.values()[step.charAt(0)-'0'];
+            String action=step.substring(2);
+            var at=switch(action) {
+                case "cross" -> c.pad().above();
+                case "sky" -> c.pos(22,48).above(64);
+                case "cart" -> c.pos(2,83);
+                case "village" -> c.pos(-3,52);
+                case "camp" -> c.pos(5,10);
+                case "cache" -> c.pos(-62,8);
+                case "gate" -> c.pos(0,-70);
+                case "shrine" -> c.pos(-21,-85);
+                case "hall" -> c.pos(0,-117);
+                case "back" -> c.pos(0,112);
+                default -> null;
+            };
+            if(at!=null) {
+                p.teleportTo(level,at.getX()+.5,at.getY(),at.getZ()+.5,180,action.equals("sky")?39:-7);
+                if(action.equals("sky")) p.getAbilities().flying=true;
+                p.onUpdateAbilities();
+            } else if(action.equals("altar")) {
+                var b=c.pos(-23,-85);
+                p.gameMode.useItemOn(p,level,p.getMainHandItem(),InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(b.getCenter(),net.minecraft.core.Direction.EAST,b,false));
+            } else if(action.equals("report")) {
+                run(p,"chief");
+                com.mojang.logging.LogUtils.getLogger().info("Regional review {} reported={}",c,c.done(p,"report"));
+            } else {
+                for(var f:level.getEntitiesOfClass(Folk.class,p.getBoundingBox().inflate(46),Folk::isAlive)) {
+                    if(action.equals("talk") && f.getTags().contains("guide")) {
+                        f.interact(p,InteractionHand.MAIN_HAND);
+                        if(p.containerMenu instanceof Council menu) menu.clickMenuButton(p,0);
+                    }
+                    if(action.equals("win") && f.role()>0 || action.equals("fight") &&
+                            (f.getTags().contains("guard") || f.getTags().contains("wild")))
+                        f.hurt(p.damageSources().playerAttack(p),150);
+                }
+            }
+            return 1;
+        }
         switch(step) {
             case "hall" -> p.teleportTo(level,.5,113,-52,180,0);
             case "square" -> p.teleportTo(level,9.5,113,-4,120,0);
