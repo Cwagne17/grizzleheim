@@ -1,6 +1,9 @@
 package io.github.cwagne17.grizzleheim.realm;
 
 import java.util.List;
+import io.github.cwagne17.grizzleheim.entity.*;
+import static io.github.cwagne17.grizzleheim.entity.Kind.*;
+import net.minecraft.network.chat.Component;
 import static io.github.cwagne17.grizzleheim.realm.Landmarks.Kind.*;
 import io.github.cwagne17.grizzleheim.realm.Landmarks.Site;
 
@@ -11,8 +14,34 @@ final class Northguard {
     static final int[][] POSTS={{-4,54},{4,54},{-6,-22},{6,-22},{31,-11},{35,-4},
             {-13,56,12},{13,56,12},{-39,24},{0,40},{56,-14}};
 
+    private record Resident(Kind kind,String name,int x,int z) {}
+    private static final List<Resident> RESIDENTS=List.of(
+            new Resident(BEAR_CHIEFTAIN,"Yrsa • Chieftain",0,-56),
+            new Resident(BEAR_MERCHANT,"Fen • Provisioner",-23,-6),
+            new Resident(BEAR_MERCHANT,"Odd • Timber factor",-49,-6),
+            new Resident(BEAR_CIVILIAN,"Tova • Weaver",-14,2),
+            new Resident(BEAR_CIVILIAN,"Birke • Baker",-39,31),
+            new Resident(BEAR_CIVILIAN,"Arne • Ferryman",-14,56),
+            new Resident(BEAR_CIVILIAN,"Halla • Smith",-32,-18),
+            new Resident(POLAR_WARRIOR,"Isrun • Northern envoy",46,-20),
+            new Resident(BOAR_BARBARIAN,"East road raider",196,1),
+            new Resident(BOAR_BARBARIAN,"East road raider",210,5),
+            new Resident(BOAR_BARBARIAN,"East road raider",223,8),
+            new Resident(BOAR_BARBARIAN,"East road raider",233,9));
+
     static void populate(net.minecraft.server.level.WorldGenRegion region) {
         var chunk=region.getCenter();
+        for(var r:RESIDENTS) {
+            if ((r.x>>4)!=chunk.x || (r.z>>4)!=chunk.z) continue;
+            Folk npc=ModEntities.FOLK.get(r.kind).get().create(region.getLevel());
+            if(npc==null) continue;
+            npc.moveTo(r.x+.5,113,r.z+.5,0,0);
+            npc.setCustomName(Component.literal(r.name));
+            npc.setPersistenceRequired();
+            npc.addTag(r.kind.faction.hostile()?"east_raid":"northguard");
+            npc.restrictTo(npc.blockPosition(),r.kind.faction.hostile()?12:5);
+            region.addFreshEntity(npc);
+        }
         for(var p:POSTS) {
             if ((p[0]>>4)!=chunk.x || (p[1]>>4)!=chunk.z) continue;
             var guard=io.github.cwagne17.grizzleheim.entity.ModEntities.BEAR_GUARD.get().create(region.getLevel());

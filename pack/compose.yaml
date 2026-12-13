@@ -1,0 +1,5 @@
+services:
+  minecraft:
+    volumes:
+      - ./build/rpg-server/mods:/mods:ro
+      - ./pack/quests:/config/ftbquests/quests:ro

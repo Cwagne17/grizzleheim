@@ -1,0 +1,4 @@
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687 https://maven.architectury.dev/dev/architectury/architectury-forge/9.2.14/architectury-forge-9.2.14.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7 https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-forge/2001.2.13/ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68 https://maven.ftb.dev/releases/dev/ftb/mods/ftb-quests-forge/2001.4.22/ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07 https://maven.ftb.dev/releases/dev/ftb/mods/ftb-teams-forge/2001.3.2/ftb-teams-forge-2001.3.2.jar

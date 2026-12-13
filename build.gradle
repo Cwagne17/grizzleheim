@@ -39,7 +39,7 @@ minecraft {
                     layout.buildDirectory.file('createSrgToMcp/output.srg').get().asFile.absolutePath
         }
         client {
-            workingDirectory project.file('run/client')
+            workingDirectory project.file(project.hasProperty('rpg') ? 'run/rpg' : 'run/client')
             property 'grizzleheim.qa', providers.gradleProperty('grizzleheimQa').orElse('false').get()
             property "grizzleheim.realm", providers.gradleProperty("realm").orElse("off").get()
             property "grizzleheim.previewSeed", providers.gradleProperty("previewSeed").orElse("42").get()
@@ -63,6 +63,7 @@ minecraft {
 }
 
 repositories {
+    maven { url = uri('build/rpg-repo') }
     maven {
         name = 'GeckoLib'
         url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
@@ -77,6 +78,12 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation fg.deobf(geckoLib)
     integrationMods geckoLib
+    if (project.hasProperty('rpg')) {
+        file('pack/lock.txt').eachLine { line ->
+            def parts = line.split('/')
+            runtimeOnly fg.deobf("local.rpg:${parts[-3]}:${parts[-2]}")
+        }
+    }
 }
 
 tasks.named('processResources', ProcessResources) {

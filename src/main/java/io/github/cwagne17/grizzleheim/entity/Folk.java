@@ -1,0 +1,140 @@
+package io.github.cwagne17.grizzleheim.entity;
+
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.*;
+import net.minecraft.sounds.*;
+import net.minecraft.world.*;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.*;
+import net.minecraft.world.entity.ai.navigation.*;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.*;
+import software.bernie.geckolib.util.GeckoLibUtil;
+import static io.github.cwagne17.grizzleheim.entity.Kind.Style.*;
+
+public final class Folk extends PathfinderMob implements GeoEntity {
+    public final Kind kind;
+    private final AnimatableInstanceCache cache=GeckoLibUtil.createInstanceCache(this);
+    private LivingEntity victim;
+    private int start,next;
+    private static final RawAnimation IDLE=loop("idle"), WALK=loop("walk"), RUN=loop("run");
+
+    public Folk(EntityType<? extends Folk> type,Level level,Kind kind) {
+        super(type,level);
+        this.kind=kind;
+        if(kind.style==BITE) navigation=new WallClimberNavigation(this,level);
+        goalSelector.addGoal(0,new FloatGoal(this));
+        if(kind.style!=PEACE) {
+            targetSelector.addGoal(1,new HurtByTargetGoal(this));
+            if(kind.faction.hostile()) targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,Player.class,true));
+            if(kind.faction.friendly()) targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(
+                    this,LivingEntity.class,10,true,false,e->e instanceof Enemy || e instanceof Folk f && f.kind.faction.hostile()));
+            goalSelector.addGoal(1,new Fight());
+        } else goalSelector.addGoal(1,new PanicGoal(this,1.3));
+        goalSelector.addGoal(3,new MoveTowardsRestrictionGoal(this,1));
+        goalSelector.addGoal(5,new WaterAvoidingRandomStrollGoal(this,.75));
+        goalSelector.addGoal(6,new LookAtPlayerGoal(this,Player.class,7));
+        goalSelector.addGoal(7,new RandomLookAroundGoal(this));
+    }
+
+    public static AttributeSupplier.Builder attributes(Kind k) {
+        return createMobAttributes().add(Attributes.MAX_HEALTH,k.health).add(Attributes.ATTACK_DAMAGE,k.damage)
+                .add(Attributes.MOVEMENT_SPEED,k.speed).add(Attributes.FOLLOW_RANGE,24)
+                .add(Attributes.KNOCKBACK_RESISTANCE,k.health>=44?.48:.1);
+    }
+
+    @Override public boolean isAlliedTo(Entity e) {
+        return super.isAlliedTo(e) || kind!=null && (e instanceof Folk f && kind.faction.allied(f.kind.faction)
+                || kind.faction.friendly() && (e instanceof BearGuard || e instanceof Player));
+    }
+    @Override public boolean onClimbable() {
+        return kind!=null && kind.style==BITE && horizontalCollision || super.onClimbable();
+    }
+    @Override protected InteractionResult mobInteract(Player player,InteractionHand hand) {
+        if(!kind.faction.friendly()) return super.mobInteract(player,hand);
+        if(player instanceof ServerPlayer p) Stories.talk(p,this);
+        return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+    private static RawAnimation loop(String action) { return RawAnimation.begin().thenLoop("animation.folk."+action); }
+    @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
+    @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        var controller=new AnimationController<Folk>(this,"life",0,
+                state->state.setAndContinue(state.isMoving() ? isAggressive()?RUN:WALK : IDLE));
+        controller.triggerableAnim("attack",RawAnimation.begin().thenPlay("animation.folk.attack"));
+        controllers.add(controller);
+    }
+
+    private boolean within(LivingEntity e) {
+        return e.isAlive() && canAttack(e) && hasLineOfSight(e) && distanceTo(e)<=kind.style.reach;
+    }
+    private final class Fight extends Goal {
+        Fight() { setFlags(java.util.EnumSet.of(Flag.MOVE,Flag.LOOK)); }
+        @Override public boolean canUse() { return victim!=null || getTarget()!=null && canAttack(getTarget()); }
+        @Override public boolean requiresUpdateEveryTick() { return true; }
+        @Override public void stop() { victim=null; setAggressive(false); navigation.stop(); }
+        @Override public void tick() {
+            LivingEntity target=victim!=null?victim:getTarget();
+            if(target==null) return;
+            setAggressive(true);
+            if(victim==null || tickCount-start<kind.style.impact-3) {
+                getLookControl().setLookAt(target,45,45);
+                lookAt(target,45,45);
+            }
+            if(victim!=null) {
+                int elapsed=tickCount-start;
+                if(elapsed==kind.style.impact && within(target)) impact(target);
+                if(elapsed>=kind.style.impact+9) victim=null;
+            } else if(!within(target)) {
+                if(tickCount%5==0) navigation.moveTo(target,kind.style==RUSH?1.32:1.1);
+            } else {
+                navigation.stop();
+                if(tickCount<next) return;
+                victim=target;
+                start=tickCount;
+                next=start+kind.style.cooldown;
+                triggerAnim("life","attack");
+                playSound(kind.style==SPELL?SoundEvents.EVOKER_PREPARE_ATTACK:SoundEvents.PLAYER_ATTACK_SWEEP,.7f,.7f);
+            }
+        }
+    }
+    private void impact(LivingEntity target) {
+        Vec3 aim=target.getBoundingBox().getCenter().subtract(getEyePosition());
+        if(kind.style==SPELL || kind.style==BOW) {
+            if(kind.style==SPELL) {
+                var orb=new Wisp(ModEntities.WISP.get(),level());
+                orb.setOwner(this);
+                orb.setPos(getEyePosition());
+                orb.shoot(aim.x,aim.y,aim.z,.85f,0);
+                level().addFreshEntity(orb);
+                playSound(SoundEvents.AMETHYST_BLOCK_CHIME,1,1);
+            } else {
+                var arrow=new Arrow(level(),this);
+                arrow.setBaseDamage(kind.damage/1.6);
+                arrow.shoot(aim.x,aim.y+aim.horizontalDistance()*.12,aim.z,1.6f,1);
+                level().addFreshEntity(arrow);
+                playSound(SoundEvents.ARROW_SHOOT,1,.9f);
+            }
+            return;
+        }
+        if(aim.horizontalDistance()>1 && getLookAngle().multiply(1,0,1).normalize()
+                .dot(aim.multiply(1,0,1).normalize())<.35) return;
+        if(!doHurtTarget(target)) return;
+        if(kind.style==BITE) target.addEffect(new MobEffectInstance(MobEffects.POISON,60));
+        if(kind.style==SLAM) target.knockback(.9,-aim.x,-aim.z);
+        if(kind.style==ROOT) {
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,kind==Kind.ANCIENT_TREANT?100:50,3));
+            ((ServerLevel)level()).sendParticles(ParticleTypes.COMPOSTER,target.getX(),target.getY()+.3,
+                    target.getZ(),35,.6,.35,.6,.02);
+        }
+        playSound(SoundEvents.PLAYER_ATTACK_STRONG,1,.7f);
+    }
+}

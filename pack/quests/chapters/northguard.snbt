@@ -1,0 +1,243 @@
+{
+  "id": "4100000000000000",
+  "group": "",
+  "order_index": 0,
+  "filename": "northguard",
+  "title": "Northguard • The East Watch",
+  "icon": "minecraft:campfire",
+  "quests": [
+    {
+      "id": "4200000000000001",
+      "title": "Under the Pines",
+      "description": [
+        "Enter Northguard through the twin watchtowers."
+      ],
+      "icon": "minecraft:spruce_sapling",
+      "x": 0.0d,
+      "y": 0.0d,
+      "tasks": [
+        {
+          "id": "4300000000000001",
+          "type": "advancement",
+          "title": "Under the Pines",
+          "advancement": "grizzleheim:northguard/arrival"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4400000000000001",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "4200000000000002",
+      "title": "A Seat by the Fire",
+      "description": [
+        "Find Yrsa at the back of the Great Hall and speak to her with an empty hand."
+      ],
+      "icon": "minecraft:golden_helmet",
+      "x": 1.0d,
+      "y": 0.0d,
+      "tasks": [
+        {
+          "id": "4300000000000002",
+          "type": "advancement",
+          "title": "A Seat by the Fire",
+          "advancement": "grizzleheim:northguard/audience"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4400000000000002",
+          "type": "item",
+          "item": "minecraft:cooked_salmon",
+          "count": 2
+        }
+      ],
+      "dependencies": [
+        "4200000000000001"
+      ]
+    },
+    {
+      "id": "4200000000000003",
+      "title": "The Fire Circle",
+      "description": [
+        "Walk beside the braziers in the circular plaza south of the hall."
+      ],
+      "icon": "minecraft:campfire",
+      "x": 2.0d,
+      "y": 0.0d,
+      "tasks": [
+        {
+          "id": "4300000000000003",
+          "type": "advancement",
+          "title": "The Fire Circle",
+          "advancement": "grizzleheim:northguard/square"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4400000000000003",
+          "type": "item",
+          "item": "minecraft:torch",
+          "count": 8
+        }
+      ],
+      "dependencies": [
+        "4200000000000002"
+      ]
+    },
+    {
+      "id": "4200000000000004",
+      "title": "The Missing Cart",
+      "description": [
+        "Speak to Fen at the red awning west of the plaza. Keep your hand empty."
+      ],
+      "icon": "minecraft:barrel",
+      "x": 3.0d,
+      "y": 0.0d,
+      "tasks": [
+        {
+          "id": "4300000000000004",
+          "type": "advancement",
+          "title": "The Missing Cart",
+          "advancement": "grizzleheim:northguard/market"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4400000000000004",
+          "type": "item",
+          "item": "minecraft:stone_sword",
+          "count": 1
+        }
+      ],
+      "dependencies": [
+        "4200000000000003"
+      ]
+    },
+    {
+      "id": "4200000000000005",
+      "title": "Break the Blockade",
+      "description": [
+        "Follow the east road beyond the tower. Defeat two East road raiders near X 210."
+      ],
+      "icon": "minecraft:iron_axe",
+      "x": 4.0d,
+      "y": 0.0d,
+      "tasks": [
+        {
+          "id": "4300000000000005",
+          "type": "advancement",
+          "title": "Break the Blockade",
+          "advancement": "grizzleheim:northguard/raid"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4400000000000005",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ],
+      "dependencies": [
+        "4200000000000004"
+      ]
+    },
+    {
+      "id": "4200000000000006",
+      "title": "A Road Reopened",
+      "description": [
+        "Return to Yrsa in the hall for news of Savarstaad Pass."
+      ],
+      "icon": "minecraft:compass",
+      "x": 5.0d,
+      "y": 0.0d,
+      "tasks": [
+        {
+          "id": "4300000000000006",
+          "type": "advancement",
+          "title": "A Road Reopened",
+          "advancement": "grizzleheim:northguard/return"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4400000000000006",
+          "type": "item",
+          "item": "minecraft:iron_ingot",
+          "count": 5
+        }
+      ],
+      "dependencies": [
+        "4200000000000005"
+      ]
+    },
+    {
+      "id": "4200000000000007",
+      "title": "A Sound Landing",
+      "description": [
+        "Optional • Hand four spruce logs to a provisioner at the market."
+      ],
+      "icon": "minecraft:spruce_log",
+      "x": 1.0d,
+      "y": 1.3d,
+      "tasks": [
+        {
+          "id": "4300000000000007",
+          "type": "advancement",
+          "title": "A Sound Landing",
+          "advancement": "grizzleheim:northguard/timber"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4400000000000007",
+          "type": "item",
+          "item": "minecraft:emerald",
+          "count": 1
+        }
+      ],
+      "dependencies": [
+        "4200000000000001"
+      ],
+      "optional": true,
+      "shape": "square"
+    },
+    {
+      "id": "4200000000000008",
+      "title": "Above the Boughs",
+      "description": [
+        "Optional • Visit the watchtower along the east trail."
+      ],
+      "icon": "minecraft:spyglass",
+      "x": 3.0d,
+      "y": 1.3d,
+      "tasks": [
+        {
+          "id": "4300000000000008",
+          "type": "advancement",
+          "title": "Above the Boughs",
+          "advancement": "grizzleheim:northguard/lookout"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "4400000000000008",
+          "type": "item",
+          "item": "minecraft:golden_carrot",
+          "count": 2
+        }
+      ],
+      "dependencies": [
+        "4200000000000001"
+      ],
+      "optional": true,
+      "shape": "square"
+    }
+  ]
+}

@@ -37,6 +37,7 @@ public final class QaClient {
     private static net.minecraft.client.CloudStatus clouds;
 
     private static void preview(Minecraft client) {
+        if(RealmPreview.studio()) { ReviewTour.advance(client); return; }
         if (!touring || client.player == null || client.screen != null) return;
         if (++ticks == 20) client.player.connection.sendCommand("highlands " + (STRUCTURES ? TOUR[0] : "northguard"));
         if (!STRUCTURES && !CROSSING && !RealmPreview.MODE.equals("capture")) {

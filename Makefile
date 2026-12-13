@@ -19,6 +19,7 @@ validate:
 
 assets:
 	python3 scripts/validate-character.py
+	python3 -B scripts/check-species.py
 
 server: require-eula
 	$(GRADLE) build stageIntegrationMods
@@ -55,3 +56,20 @@ require-eula:
 .PHONY: realm-client
 realm-client: require-eula
 	$(GRADLE) runClient -Prealm=$(or $(REALM_MODE),explore) -PpreviewSeed=$(or $(SEED),42)
+
+.PHONY: rpg-client rpg-server rpg-pack
+rpg-pack:
+	python3 scripts/pack.py
+	mkdir -p run/rpg/config/ftbquests
+	cp -R pack/quests run/rpg/config/ftbquests/
+
+rpg-client: require-eula rpg-pack
+	$(GRADLE) runClient -Prpg -Prealm=$(or $(REALM_MODE),showcase) -PpreviewSeed=$(or $(SEED),42)
+
+rpg-server: require-eula rpg-pack
+	$(GRADLE) build stageIntegrationMods
+	./scripts/init-rcon-secret.sh
+	mkdir -p build/rpg-server/mods
+	cp build/integration/mods/*.jar build/rpg-server/mods/
+	python3 scripts/pack.py server
+	GRIZZLEHEIM_GAME_PORT=25566 docker compose -p grizzleheim-rpg -f compose.yaml -f pack/compose.yaml up -d --wait --wait-timeout $(SERVER_WAIT_SECONDS)
