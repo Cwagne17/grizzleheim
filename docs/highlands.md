@@ -1,46 +1,39 @@
-# Experimental highlands
+# Grizzleheim and Northguard
 
-Run `make realm-client` with the same Java 17 and local EULA setup as the QA client. This opens a separate creative save under `run/client/saves/`. Double-tap Space to fly. The Bear Guard stations remain in `make qa-client`.
+Use Java 17, the local EULA setup described in README and `make realm-client`. This opens a creative save in `run/client/saves/` named after the generation revision and seed. The default seed is 42. Use `make realm-client SEED=87` for another save. Double-tap Space to fly. Close the current preview before launching another. `make qa-client` still owns the separate combat world.
 
-Use `/highlands trail` for the central path, `/highlands ridge` for the mountains, `/highlands falls` for the east spillway and `/highlands islands` for an aerial view. The last three enable flight. Commands require operator permission, the preview launcher and the named integrated save. The dimension itself is registered by the mod.
+The registered dimension remains `grizzleheim:highlands`. Old chunks are never migrated. New chunks in older worlds will have severe seams or void where repeating islands used to be. Keep old previews on their original revision. Increment RealmPreview.SAVE for changes to generation.
 
-Run `make realm-client REALM_MODE=capture` for a four-stop tour ending back at the trail. Keep the game focused for about a minute. Frames go to `run/client/screenshots/highlands-*.png`. Check for missing chunks or menus before judging the view.
+## Exploring
 
-## Generation
+The integrated preview registers operator commands only for its own named save. Use `/highlands northguard` to enter or return. Append any of these names to `/highlands`.
 
-The dimension JSON selects an overworld sky and build height, a fixed biome and a registered Forge chunk generator codec. Change `landscape_seed` in `data/grizzleheim/dimension/highlands.json` to vary landforms independently of the save seed. Adjust the sky, water, grass and fog palette in `worldgen/biome/pine_heights.json`.
-
-A custom generator lets the path, mountain ridge, stream, cliff lip and floating underside share one coordinate function. Vanilla noise presets would require coordinating those landmarks across density functions, surface rules and feature placement. This prototype uses one vertical interval per column, so there are no caves or arches.
-
-- `Highlands.sample` defines island spacing, local relief, the river channel and smaller outlying rocks. Each region reuses the main valley layout with different noise. The center is reserved for arrival.
-- `HighlandGenerator` fills terrain and implements matching base queries before vegetation. Waterfalls are prefilled falling water. No vanilla structures, carvers or biome decorations are needed for the preview.
-- `Pines` derives anchors from a world-space grid. Each chunk reconstructs nearby crowns and clips writes to its own bounds. Tune spacing, density and trunk height here. Keep the neighboring search margin at least as large as the widest crown.
-- `RealmPreview` owns the development views. Increment its save suffix when changing generation to keep old chunks intact and avoid seams. Keep preview saves and captures out of Git.
-
-Run `make validate test` for compilation, asset checks, the dimension arrival test and Bear Guard regressions. Visual review still requires the client.
-
-## Nordic landmarks
-
-The exploration client defaults to seed 42. Choose another signed integer with `make realm-client SEED=87` or `make realm-client SEED=-505`. A new seed gets its own save. Close the active preview before launching again. The landscape seed still controls terrain, so comparison runs show how site selection changes against the same hills.
-
-| Command | Result |
+| Views | Subject |
 | --- | --- |
-| `/highlands find cabin` | Print the nearest planned center and floor elevation |
-| `/highlands visit tower` | Stand on the southern approach |
-| `/highlands air bridge` | Fly above the site |
-| `/highlands inside hall` | Inspect the interior |
-| `/highlands visit ruin` | Face the monument |
+| northguard, aerial, trail | Gate, town overview and main street |
+| great_hall, interior, plaza | Royal lodge, feasting benches and fire monument |
+| market, homes, guards, waterfront | West stalls and homes, east training yard and southern piers |
+| gateway, regions | Active arch and aerial test island |
+| meadow, river, falls, pines, trails, ridge, islands | Outskirts, channel, east spillway, canopy, east road, mountains and rim |
 
-Each action accepts `cabin`, `tower`, `bridge`, `ruin` and `hall`. The inside view for the tower is its observation deck. The bridge and ruin have open centers. Search uses horizontal distance, checks up to four surrounding region rings and does not load every candidate chunk. Commands only locate or teleport. They never build, repair or erase a site.
+Use `/highlands visit cabin`, `find tower`, `air bridge` or `inside hall`. Each verb accepts cabin, tower, bridge, ruin or hall. These target wilderness plans, including the longhouse west of town. They don't restore modified blocks.
 
-Run `make realm-client REALM_MODE=structures` to visit all five types and capture ground, aerial and three interior views. Look under `run/client/screenshots/highlands-{visit,air,inside}-*.png`. Each tour reuses its filenames. Check door clearance, ladder access, roof seams, shoreline connections, foundations and surrounding canopy. The camera returns to a cabin. Use a new seed to explore a fresh save without deleting old previews. All saves remain under ignored `run/`.
+Run `make realm-client REALM_MODE=capture` for the town and landscape tour or `REALM_MODE=structures` for wilderness checks. Keep the window focused until it starts. Inspect ignored `run/client/screenshots/highlands-*.png` for missing chunks and obstructed views. Capture filenames are reused.
 
-### Placement rules
+## Regional model
 
-`Landmarks` plans in the same 640-block regions as the terrain. A bounded cache stores immutable plans keyed by world seed and region center. The generator samples candidates before growing pines, reserves clearings and builds through the Forge chunk generator's biome decoration stage. `NordicWorks` contains local-coordinate templates and clips every write to the current chunk. Each chunk reconstructs the same site independently, including cross-chunk roofs and bridge approaches. This custom placement approach supports variable spans and direct terrain queries. It uses the Highlands commands instead of vanilla structure registry entries or `/locate structure`.
+The Forge generator codec keeps one landscape seed (719) and a common fixed pine_heights biome. A global column sampler keeps base height, fill, foundations and vegetation in agreement. Regions lists stable IDs with bounded envelopes in block coordinates. Northguard at (0,0) has a nominal 610-block radius. Waystone at (4096,0) is a travel test only. Five reservations have no terrain, travel, or chunk tickets. Outside active envelopes sampling exits immediately. Distant chunks generate on demand.
 
-Each region attempts a river crossing, a lookout, two lodge sizes and a shrine. A great hall is attempted in one region out of four and in the starting region. All attempts can be rejected. The planner checks dry footprints, height variation, arrival space, a 52-block center separation and a reserve around spawn. Bridges check both banks and cross the river away from its eastern waterfall. Adjust candidate counts, scores and size limits in `Landmarks`. Keep footprint margins in sync with eaves and stairs.
+To add a region, assign a unique ID and disjoint envelope with room for satellites, choose elevation and forest density, and add terrain and landmark rules scoped to that ID. Extend ACTIVE and test both routes before exposing a gateway. The current single exit per region can become a list of named arches when adding branches. The biome JSON controls water, foliage, sky and fog for both islands. A regional BiomeSource and separate biome spawn tables are future work. There are no custom shaders.
 
-Only newly generated chunks receive landmarks. Existing chunks are never retrofitted. A planned site spanning an old chunk boundary can be incomplete. Prefer a fresh save for each generation revision. The GameTests compare independent plans across seeds and inspect real generated blocks, including walkable bridge decks.
+The server checks players standing on the lodestone under an active arch. Walk to (56,-30) in town, then step back onto the matching island lodestone to return. Gateways.unlocked is the progression hook. Destination chunks are requested synchronously and three stone pads checked for headroom and players. Blocked pads cancel travel. An offset landing and vanilla player portal cooldown prevent loops.
 
-GameTest runs use new seed-42 worlds under `build/gametest/<run-id>/`. This prevents stale test chunks from bypassing generation. The ordinary Gradle clean task reclaims those transient runs. The earlier `run/gametest` directory and the QA and terrain client saves are left alone.
+## Terrain and construction
+
+Highlands blends low meadow relief into a northern ridge and irregular rim. Each column has one solid interval, so true caves and stacked overhangs are unsupported. A continuous channel runs between the two lips at water Y 110. Signed distance from a variable-width curve sets graded depth, shoreline material and bank height. Falling water columns occur only at the ends. Pines reconstructs crowns from neighboring grid cells and clips writes to the current chunk. The fat trunk stops below the central leader. Keep crown radius within the search margin.
+
+Northguard defines a single town plan. The southern bridge leads through twin towers to the central plaza. The hall is north, with shops and homes west and training and travel east. Landmarks caches bounded hinterland plans by save seed. The plan uses predetermined graded corridors with a small seed offset on selected sites. Northguard.road measures distance to the road network before terrain fill. Trees respect its clearance. This design avoids pathfinding per chunk. It does not route arbitrary sites or switchback up steep peaks.
+
+To add buildings, reserve a Site with half-width and half-depth, south-facing entrance and floor Y. Allow extra room for gables, steps, gardens and trees. Implement details in NordicWorks using local coordinates and clipped put calls. Check both the approach and all columns in the footprint. Increase chunk selection margins for longer projections. Keep posts clear of doors. Guard markers use the generator's one-time SPAWN stage on their owning chunk. Guards persist, can wander or die, and do not replenish on reload.
+
+Run `make qa` for asset validation, build, GameTests and packaged Docker smoke. The gateway test uses a simulated player with a local movement override. Test simultaneous clients and modified pads separately.

@@ -23,7 +23,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class QaClient {
     private static boolean opened;
 
-    private static final String[] VIEWS = {"trail", "ridge", "falls", "islands"};
+    private static final String[] VIEWS = RealmPreview.VIEWS;
     private static final boolean STRUCTURES = RealmPreview.MODE.equals("structures");
     private static final String[] TOUR = STRUCTURES ? new String[]{
             "visit cabin","air cabin","inside cabin","visit tower","air tower","inside tower",
@@ -34,7 +34,7 @@ public final class QaClient {
 
     private static void preview(Minecraft client) {
         if (!touring || client.player == null || client.screen != null) return;
-        if (++ticks == 20) client.player.connection.sendCommand("highlands " + (STRUCTURES ? TOUR[0] : "trail"));
+        if (++ticks == 20) client.player.connection.sendCommand("highlands " + (STRUCTURES ? TOUR[0] : "northguard"));
         if (!STRUCTURES && !RealmPreview.MODE.equals("capture")) {
             if (ticks >= 20) touring = false;
             return;
@@ -43,7 +43,7 @@ public final class QaClient {
             pauseOnBlur = client.options.pauseOnLostFocus;
             client.options.pauseOnLostFocus = false;
         }
-        int duration=STRUCTURES ? 114 : 240;
+        int duration=STRUCTURES ? 114 : 96;
         int index = (ticks-1)/duration;
         if (ticks % duration == duration-8) {
             Screenshot.grab(client.gameDirectory, "highlands-" + TOUR[index].replace(' ','-') + ".png",
@@ -52,7 +52,7 @@ public final class QaClient {
         if (ticks % duration == 0) {
             touring = index+1 < TOUR.length;
             if (!touring) client.options.pauseOnLostFocus = pauseOnBlur;
-            client.player.connection.sendCommand("highlands " + (touring ? TOUR[index+1] : (STRUCTURES ? "visit cabin" : "trail")));
+            client.player.connection.sendCommand("highlands " + (touring ? TOUR[index+1] : (STRUCTURES ? "visit cabin" : "northguard")));
         }
     }
 

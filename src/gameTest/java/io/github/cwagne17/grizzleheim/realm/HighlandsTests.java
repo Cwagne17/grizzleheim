@@ -83,4 +83,48 @@ public final class HighlandsTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template="combat_arena",timeoutTicks=600)
+    public static void regionalRoutes(GameTestHelper helper) {
+        var level=helper.getLevel().getServer().getLevel(RealmPreview.KEY);
+        var land=new Highlands(719);
+        for(var r:Regions.RESERVED)
+            helper.assertTrue(land.sample(r.x(),r.z()).top()==Highlands.VOID,"Active reservation "+r.id());
+        for(int x=850;x<3700;x+=16)
+            helper.assertTrue(land.sample(x,0).top()==Highlands.VOID,"Land in separation band");
+        for(int x=-560;x<=560;x++) {
+            int z=(int)Math.round(Highlands.river(x));
+            var c=land.sample(x,z);
+            helper.assertTrue(c.water()==110 && c.top()<110,"Dry channel "+x);
+            for(int i=-22;i<=22;i++)
+                helper.assertTrue(Math.abs(land.sample(x,z+i).top()-land.sample(x,z+i+1).top())<=2,
+                        "River ledge "+x+" "+(z+i));
+        }
+        for(int x=-310;x<=250;x++)
+            helper.assertTrue(land.sample(x,(int)Math.round(Highlands.track(x))).trail(),"Broken trail "+x);
+        for(var site:Northguard.BUILDINGS)
+            for(int i=-site.w();i<=site.w();i++) for(int j=-site.d();j<=site.d();j++) {
+                var col=land.sample(site.x()+i,site.z()+j);
+                helper.assertTrue(col.top()==site.y() && col.water()==Highlands.VOID,"Bad footing "+site);
+            }
+        helper.assertTrue(Northguard.BUILDINGS.stream().filter(s->s.w()==13).count()==1,"Hall count");
+        var player=new net.minecraftforge.common.util.FakePlayer(level,
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"Traveler")) {
+            @Override public void teleportTo(net.minecraft.server.level.ServerLevel target,double x,double y,
+                                             double z,float yaw,float pitch) {
+                moveTo(x,y,z,yaw,pitch);
+            }
+        };
+        for(var r:Regions.ACTIVE) {
+            var gate=new BlockPos(r.gateX(),r.floor(),r.gateZ());
+            level.getChunkAt(gate);
+            player.moveTo(gate.getX()+.5,gate.getY()+1,gate.getZ()+.5,0,0);
+            helper.assertTrue(Gateways.travel(player),"Gateway refused "+r.id());
+            var target=Regions.at(player.getBlockX(),player.getBlockZ());
+            helper.assertTrue(target.id().equals(r.route()) && player.blockPosition().equals(Gateways.landing(level,target))
+                    && player.isOnPortalCooldown(),"Incorrect landing");
+            player.setPortalCooldown(0);
+        }
+        helper.succeed();
+    }
 }

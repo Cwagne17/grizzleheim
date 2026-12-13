@@ -5,12 +5,31 @@ import static io.github.cwagne17.grizzleheim.realm.Landmarks.Kind.*;
 import io.github.cwagne17.grizzleheim.realm.Landmarks.Site;
 
 final class Northguard {
+    static Site origin(int x,int z,int y) { return new Site(CABIN,x,y,z,0,0); }
+
+    // SPAWN runs once on the owning protochunk. The guards are saved with ordinary entities.
+    static final int[][] POSTS={{-4,54},{4,54},{-6,-22},{6,-22},{31,-11},{35,-4},
+            {-13,56,12},{13,56,12},{-39,24},{0,40},{56,-14}};
+
+    static void populate(net.minecraft.server.level.WorldGenRegion region) {
+        var chunk=region.getCenter();
+        for(var p:POSTS) {
+            if ((p[0]>>4)!=chunk.x || (p[1]>>4)!=chunk.z) continue;
+            var guard=io.github.cwagne17.grizzleheim.entity.ModEntities.BEAR_GUARD.get().create(region.getLevel());
+            if (guard==null) continue;
+            guard.moveTo(p[0]+.5,113+(p.length==3?p[2]:0),p[1]+.5,0,0);
+            guard.setPersistenceRequired();
+            guard.restrictTo(guard.blockPosition(),9);
+            region.addFreshEntity(guard);
+        }
+    }
+
     static final List<Site> BUILDINGS=List.of(
         new Site(HALL,0,112,-46,13,19),
         new Site(TOWER,-13,112,54,4,4), new Site(TOWER,13,112,54,4,4),
         new Site(TOWER,-71,112,-39,4,4), new Site(TOWER,77,112,31,4,4),
         new Site(HALL,31,112,-26,8,12),
-        new Site(CABIN,-32,112,-23,6,9), new Site(CABIN,-53,112,-26,5,10),
+        new Site(CABIN,-32,112,-31,6,9), new Site(CABIN,-53,112,-33,5,10),
         new Site(CABIN,-68,112,-14,4,6),
         new Site(CABIN,-30,112,19,5,7), new Site(CABIN,-49,112,16,6,9),
         new Site(CABIN,-69,112,19,4,6), new Site(CABIN,-48,112,43,5,7),

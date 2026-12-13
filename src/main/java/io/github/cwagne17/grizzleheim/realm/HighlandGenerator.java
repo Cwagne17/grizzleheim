@@ -92,13 +92,25 @@ public final class HighlandGenerator extends ChunkGenerator {
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
         super.applyBiomeDecoration(level,chunk,structures);
         var pos = chunk.getPos();
+        if (Math.abs(pos.getMiddleBlockX())<112 && Math.abs(pos.getMiddleBlockZ())<116) {
+            for (var site:Northguard.BUILDINGS)
+                if (Math.abs(pos.getMiddleBlockX()-site.x())<=site.w()+16
+                        && Math.abs(pos.getMiddleBlockZ()-site.z())<=site.d()+16)
+                    new NordicWorks(level,pos,site,hills).build();
+            new NordicWorks(level,pos,Northguard.origin(0,0,112),hills).town();
+        }
+        for (var r:Regions.ACTIVE)
+            if (Math.abs(pos.getMiddleBlockX()-r.gateX())<28 && Math.abs(pos.getMiddleBlockZ()-r.gateZ())<28)
+                new NordicWorks(level,pos,Northguard.origin(r.gateX(),r.gateZ(),r.floor()),hills).gateway();
         for (var site : landmarks.near(level.getSeed(),pos.getMinBlockX(),pos.getMinBlockZ())) {
             if (Math.abs(pos.getMiddleBlockX()-site.x()) <= site.w()+16
                     && Math.abs(pos.getMiddleBlockZ()-site.z()) <= site.d()+16)
                 new NordicWorks(level,pos,site,hills).build();
         }
     }
-    @Override public void spawnOriginalMobs(WorldGenRegion region) {}
+    @Override public void spawnOriginalMobs(WorldGenRegion region) {
+        Northguard.populate(region);
+    }
     @Override public void addDebugScreenInfo(List<String> lines, RandomState state, BlockPos pos) {
         lines.add("Highlands " + hills.sample(pos.getX(),pos.getZ()));
     }

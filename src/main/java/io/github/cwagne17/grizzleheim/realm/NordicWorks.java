@@ -86,7 +86,7 @@ final class NordicWorks {
     }
 
     private void lodge(boolean hall) {
-        int h=hall ? 7 : 4;
+        int h=hall ? (w==13?10:7) : (w>5?5:4);
         for (int side : new int[]{-1,1}) {
             for (int z=-d;z<=d;z++) {
                 int bay=Math.floorMod(z+d,4);
@@ -133,6 +133,23 @@ final class NordicWorks {
                 .setValue(HORIZONTAL_FACING,NORTH).setValue(DOUBLE_BLOCK_HALF,y==1 ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER));
         roof(h);
         if (hall) feastingHall(h);
+        if (w==13) royal(h);
+        if (s.x()==-32 && s.z()==-31) {
+            for (int x=-4;x<=-2;x++) {
+                face(x,1,3,BLAST_FURNACE,SOUTH);
+                post(x,3,2,4,POLISHED_BLACKSTONE_BRICKS);
+            }
+            post(-3,3,5,14,BRICKS);
+            put(-3,15,3,CAMPFIRE);
+            put(-3,1,5,ANVIL);
+            put(3,1,5,SMITHING_TABLE);
+        } else if (!hall) {
+            put(2,1,2,CRAFTING_TABLE);
+            for (int a=3;a<w;a++) {
+                put(a,0,d+1,MOSS_BLOCK);
+                put(a,1,d+1,a%2==0?POPPY:AZURE_BLUET);
+            }
+        }
         int table=hall ? 3 : 1;
         for (int z=-table;z<=table;z++) {
             put(0,1,z,DARK_OAK_PLANKS);
@@ -160,7 +177,7 @@ final class NordicWorks {
     private void feastingHall(int h) {
         for (int z : new int[]{-5,3}) {
             // Tie the paired aisle posts together. Suspend a ring of lights from each tie.
-            for (int x=-6;x<=6;x++) beam(x,h+1,z,true);
+            for (int x=3-w;x<=w-3;x++) beam(x,h+1,z,true);
             post(0,z,h-1,h,CHAIN);
             for (int offset=-2;offset<=2;offset++) {
                 beam(offset,h-2,z,true);
@@ -173,7 +190,7 @@ final class NordicWorks {
         }
         for (int side : new int[]{-1,1}) {
             for (int z=-9;z<d;z+=4) {
-                face(side*5,h-2,z,GREEN_WALL_BANNER,side>0 ? WEST : EAST);
+                face(side*(w-4),h-2,z,GREEN_WALL_BANNER,side>0 ? WEST : EAST);
             }
             for (int z=-d+3;z<d-1;z++) {
                 put(side*4,1,z,z%4==0 ? YELLOW_CARPET : GREEN_CARPET);
@@ -194,7 +211,7 @@ final class NordicWorks {
             for (int side : new int[]{-1,1}) for (int i=1;i<=w+1;i++) {
                 int y=h+w-i+1;
                 put(i*side,y-1,z,trim ? DARK_OAK_PLANKS : SPRUCE_PLANKS);
-                face(i*side,y,z,trim ? DARK_OAK_STAIRS : SPRUCE_STAIRS,side>0 ? WEST : EAST);
+                face(i*side,y,z,trim ? DARK_OAK_STAIRS : w==13 ? WAXED_WEATHERED_CUT_COPPER_STAIRS : w==6 ? DEEPSLATE_TILE_STAIRS : SPRUCE_STAIRS,side>0 ? WEST : EAST);
             }
             beam(0,h+w,z,false);
             beam(0,h+w+1,z,false);
@@ -305,5 +322,139 @@ final class NordicWorks {
             put(side*3,5,5,STONE_BRICK_SLAB);
         }
         put(0,1,-1,LODESTONE);
+    }
+    private void royal(int h) {
+        for (int i=-3;i<=3;i++) {
+            post(i,d,1,6-Math.abs(i),AIR);
+            beam(i,7-Math.abs(i),d+1,true);
+            for (int z=-16;z<=-13;z++) put(i,1,z,POLISHED_ANDESITE);
+        }
+        for (int side:new int[]{-1,1}) {
+            for (int z=-d;z<=d;z++) {
+                for (int a=11;a<=16;a++)
+                    face(side*a,21-a,z,DEEPSLATE_TILE_STAIRS,side>0?WEST:EAST);
+                if ((z+d)%4==0) {
+                    post(side*15,z,1,5,SPRUCE_LOG);
+                    put(side*15,1,z,CHISELED_STONE_BRICKS);
+                }
+            }
+            for (int z=-12;z<15;z++) {
+                put(side*7,1,z,DARK_OAK_PLANKS);
+                if (z%4==0) put(side*7,2,z,LANTERN);
+                else face(side*8,1,z,SPRUCE_STAIRS,side>0?EAST:WEST);
+            }
+            post(side*4,d+2,1,11,DARK_OAK_LOG);
+            put(side*4,2,d+2,CHISELED_STONE_BRICKS);
+            face(side*4,9,d+3,RED_WALL_BANNER,SOUTH);
+            for (int a=0;a<=6;a++) {
+                int y=15-a;
+                for(int z=d+1;z<=d+4;z++) {
+                    beam(side*a,y,z,false);
+                    face(side*a,y+1,z,WAXED_WEATHERED_CUT_COPPER_STAIRS,side>0?WEST:EAST);
+                }
+                if (a<=4) post(side*a,d+2,9,y-1,STRIPPED_SPRUCE_LOG);
+            }
+            post(side*2,-15,2,5,DARK_OAK_LOG);
+            put(side*2,6,-15,LANTERN);
+            face(side,2,-15,DARK_OAK_STAIRS,NORTH);
+        }
+        post(0,d+3,10,13,GOLD_BLOCK);
+        for(int x=-2;x<=2;x++) put(x,12,d+3,GOLD_BLOCK);
+        post(0,-16,2,6,RED_WOOL);
+    }
+
+    private void lamp(int x,int z) {
+        put(x,1,z,CHISELED_STONE_BRICKS);
+        post(x,z,2,4,SPRUCE_FENCE);
+        put(x,5,z,LANTERN);
+    }
+
+    private void stall(int x,int z,Block cloth,Block goods) {
+        for(int a=-3;a<=3;a++) for(int b=-2;b<=2;b++) {
+            base(x+a,z+b,0,SPRUCE_PLANKS);
+            if(Math.abs(a)==3 && Math.abs(b)==2) post(x+a,z+b,1,4,STRIPPED_DARK_OAK_LOG);
+            put(x+a,5-Math.abs(b)/2,z+b,a%2==0?cloth:WHITE_WOOL);
+            if(b==1 && Math.abs(a)<3) put(x+a,1,z+b,a==0?goods:BARREL);
+        }
+        put(x-2,2,z+1,LANTERN);
+        put(x+2,2,z+1,goods);
+    }
+
+    void town() {
+        stall(-23,-6,RED_WOOL,CAKE);
+        stall(-39,-6,CYAN_WOOL,MELON);
+        stall(-49,-6,YELLOW_WOOL,PUMPKIN);
+        stall(-60,-6,GREEN_WOOL,HAY_BLOCK);
+        for(int side:new int[]{-1,1}) {
+            int x=side*6;
+            post(x,54,1,11,DARK_OAK_LOG);
+            post(x,54,1,3,STONE_BRICKS);
+            face(x,9,55,RED_WALL_BANNER,SOUTH);
+            for(int a=0;a<=9;a++) {
+                for(int z=53;z<=55;z++) {
+                    beam(side*a,10,z,true);
+                    beam(side*a,11,z,true);
+                    face(side*a,12+(a>7?a-7:0),z,DARK_OAK_STAIRS,z==53?SOUTH:NORTH);
+                }
+                if(a>=3) post(side*a,54,12-a,9,SPRUCE_LOG);
+            }
+            for(int a=7;a<=9;a++) post(side*a,54,1,6,SPRUCE_LOG);
+            for(int a=18;a<=35;a++) if(a<23 || a>30) post(side*a,57,1,a%4==0?6:4,SPRUCE_LOG);
+            for(int z:new int[]{-18,7,22,37,49,66}) lamp(side*7,z);
+            for(int z=-13;z<=-5;z++) face(side*12,1,z,SPRUCE_STAIRS,side>0?EAST:WEST);
+            for(int a=2;a<=4;a++) {
+                post(side*a,-7,1,2,CHISELED_STONE_BRICKS);
+                put(side*a,3,-7,CAMPFIRE);
+            }
+        }
+        for(int x=-16;x<=16;x++) for(int z=-16;z<=16;z++) {
+            int r=x*x+z*z;
+            if(r<=256) put(x,0,z-7,r<25 || r>=196 || Math.abs(x)==Math.abs(z)
+                    ? POLISHED_DEEPSLATE : r%7==0?STONE_BRICKS:POLISHED_ANDESITE);
+        }
+        post(0,-7,1,6,CHISELED_STONE_BRICKS);
+        put(0,7,-7,GOLD_BLOCK);
+        put(0,8,-7,SOUL_CAMPFIRE);
+        for(int x=23;x<=41;x+=6) {
+            post(x,-9,1,2,SPRUCE_LOG);
+            put(x,3,-9,TARGET);
+            put(x,1,-10,HAY_BLOCK);
+        }
+        for(int x:new int[]{-66,-45,-22,23,48,70}) lamp(x,35);
+        for(int x:new int[]{-12,-26}) {
+            for(int z=60;z<=84;z++) for(int a=-2;a<=2;a++) {
+                put(x+a,0,z,SPRUCE_PLANKS);
+                post(x+a,z,1,2,AIR);
+                if(Math.abs(a)==2 && z%6==0) {
+                    post(x+a,z,-8,1,DARK_OAK_LOG);
+                    put(x+a,2,z,LANTERN);
+                }
+            }
+            put(x,1,81,BARREL);
+            put(x+1,1,81,BARREL);
+        }
+    }
+
+    void gateway() {
+        for(int x=-12;x<=12;x++) for(int z=-12;z<=12;z++) {
+            int r=x*x+z*z;
+            if(r<=144) base(x,z,0,r>=121 || r<16?POLISHED_BLACKSTONE_BRICKS:
+                    r>=81 && r<100?WAXED_OXIDIZED_CUT_COPPER:STONE_BRICKS);
+        }
+        for(int side:new int[]{-1,1}) {
+            for(int z=-1;z<=1;z++) {
+                post(side*4,z,1,8,POLISHED_DEEPSLATE);
+                for(int i=0;i<=4;i++) post(side*i,z,10-i,12-i,DEEPSLATE_BRICKS);
+            }
+            for(int y=1;y<=8;y++) put(side*4,y,1,y%3==0?SEA_LANTERN:CHISELED_DEEPSLATE);
+            for(int a=0;a<4;a++) put(side*a,10-a,1,PRISMARINE_BRICKS);
+            for(int z:new int[]{-6,6}) {
+                post(side*7,z,1,4,CHISELED_STONE_BRICKS);
+                put(side*7,5,z,SOUL_CAMPFIRE);
+            }
+            put(side*3,1,0,SOUL_LANTERN);
+        }
+        put(0,10,1,SEA_LANTERN);
+        put(0,0,0,LODESTONE);
     }
 }

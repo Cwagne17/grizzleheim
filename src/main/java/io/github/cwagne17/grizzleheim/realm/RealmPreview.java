@@ -18,7 +18,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class RealmPreview {
     public static final String MODE = System.getProperty("grizzleheim.realm", "off");
     public static final long SEED = Long.parseLong(System.getProperty("grizzleheim.previewSeed","42"));
-    public static final String SAVE = "highlands_sites_02_" + SEED;
+    public static final String SAVE = "northguard_01_" + SEED;
     public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION,
             new ResourceLocation(Grizzleheim.MOD_ID, "highlands"));
 
@@ -30,7 +30,7 @@ public final class RealmPreview {
         var command = Commands.literal("highlands").requires(source -> source.hasPermission(2)
                 && !source.getServer().isDedicatedServer()
                 && SAVE.equals(source.getServer().getWorldPath(LevelResource.ROOT).normalize().getFileName().toString()));
-        for (String view : new String[]{"trail", "ridge", "falls", "islands"}) {
+        for (String view : VIEWS) {
             command.then(Commands.literal(view).executes(ctx -> visit(ctx.getSource().getPlayerOrException(),view)));
         }
         for (String action : new String[]{"find","visit","air","inside"}) {
@@ -82,20 +82,39 @@ public final class RealmPreview {
         return 1;
     }
 
+    public static final String[] VIEWS={"northguard","aerial","great_hall","interior","plaza","market",
+            "homes","guards","waterfront","gateway","regions","meadow","river","falls","pines","trails",
+            "ridge","islands","trail"};
+
     private static int visit(ServerPlayer player, String view) {
-        var level = player.server.getLevel(KEY);
-        if (level == null) return 0;
-        level.getChunk(0, 0);
-        int x=0, z=0, y=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,0,0);
-        float yaw=-85, pitch=0;
-        switch (view) {
-            case "ridge" -> { x=12; z=85; y=179; yaw=175; pitch=20; }
-            case "falls" -> { x=281; z=51; y=124; yaw=108; pitch=20; }
-            case "islands" -> { x=277; z=-125; y=179; yaw=46; pitch=25; }
-        }
+        var level=player.server.getLevel(KEY);
+        if(level==null) return 0;
+        // x, feet, z, yaw, pitch
+        int[] c=switch(view) {
+            case "aerial" -> new int[]{74,207,112,149,38};
+            case "great_hall" -> new int[]{-9,113,-2,-160,-22};
+            case "interior" -> new int[]{-4,113,-30,-167,0};
+            case "plaza" -> new int[]{14,113,5,130,-9};
+            case "market" -> new int[]{-16,113,1,65,-6};
+            case "homes" -> new int[]{-38,113,32,145,-10};
+            case "guards" -> new int[]{21,113,0,-148,-14};
+            case "waterfront" -> new int[]{-34,120,91,-149,16};
+            case "gateway" -> new int[]{56,113,-17,180,-15};
+            case "regions" -> new int[]{4135,176,65,149,27};
+            case "meadow" -> new int[]{102,119,44,-112,7};
+            case "river" -> new int[]{-91,118,83,-112,12};
+            case "falls" -> new int[]{647,126,103,108,22};
+            case "pines" -> new int[]{137,159,-39,134,31};
+            case "trails" -> new int[]{123,113,-7,-89,-6};
+            case "ridge" -> new int[]{14,192,-109,180,9};
+            case "islands" -> new int[]{693,187,-105,43,27};
+            case "trail" -> new int[]{0,113,26,180,-9};
+            default -> new int[]{0,113,72,180,-12};
+        };
+        level.getChunk(c[0]>>4,c[2]>>4);
         player.setGameMode(GameType.CREATIVE);
-        player.teleportTo(level,x+.5,y,z+.5,yaw,pitch);
-        player.getAbilities().flying = !view.equals("trail");
+        player.teleportTo(level,c[0]+.5,c[1],c[2]+.5,c[3],c[4]);
+        player.getAbilities().flying=c[1]!=113;
         player.onUpdateAbilities();
         return 1;
     }
