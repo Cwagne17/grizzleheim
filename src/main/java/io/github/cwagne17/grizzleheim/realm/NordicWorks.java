@@ -358,8 +358,35 @@ final class NordicWorks {
             put(side*2,6,-15,LANTERN);
             face(side,2,-15,DARK_OAK_STAIRS,NORTH);
         }
-        post(0,d+3,10,13,GOLD_BLOCK);
-        for(int x=-2;x<=2;x++) put(x,12,d+3,GOLD_BLOCK);
+        // Inlaid lozenge over the entry and paired amber lights between frame timbers.
+        for(int x=-2;x<=2;x++) {
+            put(x,12-Math.abs(x),d+3,GOLD_BLOCK);
+            put(x,12+Math.abs(x),d+3,GOLD_BLOCK);
+        }
+        put(0,12,d+3,SHROOMLIGHT);
+        for(int side:new int[]{-1,1}) {
+            for(int a=5;a<=12;a++) {
+                int x=side*a;
+                post(x,d,1,2,STONE_BRICKS);
+                if(a%3==0) {
+                    post(x,d,1,22-a,STRIPPED_SPRUCE_LOG);
+                    post(x,d+1,1,10,DARK_OAK_LOG);
+                    put(x,1,d+1,CHISELED_STONE_BRICKS);
+                    put(x,3,d+2,LANTERN);
+                    put(x,2,d+2,STONE_BRICKS);
+                    post(x,d+2,1,1,STONE_BRICKS);
+                    face(x,8,d+2,RED_WALL_BANNER,SOUTH);
+                } else {
+                    beam(x,6,d,true);
+                    post(x,d,7,9,ORANGE_STAINED_GLASS);
+                }
+            }
+            for(int z=-15;z<=15;z+=5) {
+                put(side*9,1,z,CHISELED_STONE_BRICKS);
+                post(side*9,z,2,3,SPRUCE_FENCE);
+                put(side*9,4,z,LANTERN);
+            }
+        }
         post(0,-16,2,6,RED_WOOL);
     }
 
@@ -421,6 +448,18 @@ final class NordicWorks {
             put(x,1,-10,HAY_BLOCK);
         }
         for(int x:new int[]{-66,-45,-22,23,48,70}) lamp(x,35);
+        for(int x:new int[]{-26,-43,-57}) {
+            put(x,1,-2,BARREL);
+            put(x,2,-2,LANTERN);
+            put(x-1,1,-2,HAY_BLOCK);
+        }
+        for(int x:new int[]{-19,20}) for(int z:new int[]{10,26}) {
+            for(int a=-2;a<=2;a++) {
+                put(x+a,0,z,MOSS_BLOCK);
+                put(x+a,1,z,a%2==0?ALLIUM:WHITE_TULIP);
+            }
+            lamp(x,z+1);
+        }
         for(int x:new int[]{-12,-26}) {
             for(int z=60;z<=84;z++) for(int a=-2;a<=2;a++) {
                 put(x+a,0,z,SPRUCE_PLANKS);

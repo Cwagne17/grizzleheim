@@ -127,4 +127,35 @@ public final class HighlandsTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template="combat_arena", timeoutTicks=400)
+    public static void forestAndSentinels(GameTestHelper helper) {
+        var level=helper.getLevel().getServer().getLevel(RealmPreview.KEY);
+        var land=new Highlands(719);
+        int logs=0;
+        for(int x=112;x<144;x++) for(int z=-64;z<-32;z++) {
+            int ground=land.sample(x,z).top();
+            for(int y=ground+1;y<=ground+36;y++) {
+                var pos=new BlockPos(x,y,z);
+                if(level.getBlockState(pos).is(Blocks.SPRUCE_LOG)) {
+                    logs++;
+                    var above=level.getBlockState(pos.above());
+                    helper.assertTrue(above.is(Blocks.SPRUCE_LOG) || above.is(Blocks.SPRUCE_LEAVES),
+                            "Bare trunk tip at "+pos);
+                }
+            }
+        }
+        helper.assertTrue(logs>20,"Expected forest sample");
+        for(int i=-1;i<=0;i++) level.setChunkForced(i,3,true);
+        helper.runAfterDelay(30,()->{
+            for(int repeat=0;repeat<3;repeat++)
+                for(int i=-1;i<=0;i++) level.getChunk(i,3);
+            var sentries=level.getEntitiesOfClass(io.github.cwagne17.grizzleheim.entity.BearGuard.class,
+                    new net.minecraft.world.phys.AABB(-16,112,48,16,130,64));
+            for(int i=-1;i<=0;i++) level.setChunkForced(i,3,false);
+            helper.assertTrue(sentries.size()==4 && sentries.stream().allMatch(g->g.isPersistenceRequired()),
+                    "Expected two tower and two entrance sentries, got "+sentries.size());
+            helper.succeed();
+        });
+    }
 }

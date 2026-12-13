@@ -18,7 +18,9 @@ The integrated preview registers operator commands only for its own named save. 
 
 Use `/highlands visit cabin`, `find tower`, `air bridge` or `inside hall`. Each verb accepts cabin, tower, bridge, ruin or hall. These target wilderness plans, including the longhouse west of town. They don't restore modified blocks.
 
-Run `make realm-client REALM_MODE=capture` for the town and landscape tour or `REALM_MODE=structures` for wilderness checks. Keep the window focused until it starts. Inspect ignored `run/client/screenshots/highlands-*.png` for missing chunks and obstructed views. Capture filenames are reused.
+Run `make realm-client REALM_MODE=capture` for the town and landscape tour or `REALM_MODE=structures` for wilderness checks. Keep the window focused until it starts. Inspect ignored `run/client/screenshots/highlands-*.png` for missing chunks and obstructed views. Capture filenames are reused. The tour temporarily hides clouds and the HUD, then restores both settings.
+
+Use `make realm-client REALM_MODE=crossing` for the shorter live gateway check. This mode enables a local `/highlands step` command that places the player on the current trigger. The normal tick handler must perform both trips. Check the client log for outbound (4096,141,5) and return (56,113,-25) arrivals. The tour ends at the main gate.
 
 ## Regional model
 

@@ -16,6 +16,11 @@ public final class Gateways {
         if(event.phase!=TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)
                 || player.level().dimension()!=RealmPreview.KEY || player.isPassenger()
                 || player.isSpectator() || !player.isAlive() || player.isOnPortalCooldown()) return;
+        var r=Regions.at(player.getBlockX(),player.getBlockZ());
+        if(r==null || Math.abs(player.getBlockX()-r.gateX())>32 || Math.abs(player.getBlockZ()-r.gateZ())>32) return;
+        if(player.tickCount%4==0)
+            player.serverLevel().sendParticles(player,net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL,
+                    false,r.gateX()+.5,r.floor()+2,r.gateZ()+.5,10,1,1.4,.12,.04);
         travel(player);
     }
 

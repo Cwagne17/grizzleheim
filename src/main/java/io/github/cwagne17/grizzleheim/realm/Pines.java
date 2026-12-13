@@ -33,6 +33,7 @@ final class Pines {
                 var ground = hills.sample(x,z);
                 if (ground.cap()!=Blocks.GRASS_BLOCK || Northguard.reserved(x,z) || Math.abs(ground.top()-ground.bottom())<14) continue;
                 double density = Regions.at(x,z).forest() + .72*hills.noise(x+70,z,36);
+                if (Math.hypot((x-153)*.53,z-42)<30) density*=.035;
                 if (hills.random(x,z) > density) continue;
                 int height = 9 + (int)(27*hills.random(z,x+7));
                 pine(x,ground.top(),z,height);

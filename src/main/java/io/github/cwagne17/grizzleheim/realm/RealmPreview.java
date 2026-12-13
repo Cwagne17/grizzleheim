@@ -18,7 +18,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class RealmPreview {
     public static final String MODE = System.getProperty("grizzleheim.realm", "off");
     public static final long SEED = Long.parseLong(System.getProperty("grizzleheim.previewSeed","42"));
-    public static final String SAVE = "northguard_01_" + SEED;
+    public static final String SAVE = "northguard_03_" + SEED;
     public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION,
             new ResourceLocation(Grizzleheim.MOD_ID, "highlands"));
 
@@ -33,6 +33,14 @@ public final class RealmPreview {
         for (String view : VIEWS) {
             command.then(Commands.literal(view).executes(ctx -> visit(ctx.getSource().getPlayerOrException(),view)));
         }
+        if (MODE.equals("crossing")) command.then(Commands.literal("step").executes(ctx -> {
+            var player=ctx.getSource().getPlayerOrException();
+            var r=Regions.at(player.getBlockX(),player.getBlockZ());
+            if (player.level().dimension()!=KEY || r==null) return 0;
+            // Only move to the local trigger. The ordinary server tick must perform the crossing.
+            player.teleportTo(player.serverLevel(),r.gateX()+.5,r.floor()+1,r.gateZ()+.5,180,0);
+            return 1;
+        }));
         for (String action : new String[]{"find","visit","air","inside"}) {
             var branch = Commands.literal(action);
             for (var kind : Landmarks.Kind.values()) {
@@ -91,23 +99,23 @@ public final class RealmPreview {
         if(level==null) return 0;
         // x, feet, z, yaw, pitch
         int[] c=switch(view) {
-            case "aerial" -> new int[]{74,207,112,149,38};
+            case "aerial" -> new int[]{44,192,78,151,42};
             case "great_hall" -> new int[]{-9,113,-2,-160,-22};
             case "interior" -> new int[]{-4,113,-30,-167,0};
             case "plaza" -> new int[]{14,113,5,130,-9};
-            case "market" -> new int[]{-16,113,1,65,-6};
+            case "market" -> new int[]{-19,113,2,119,-5};
             case "homes" -> new int[]{-38,113,32,145,-10};
             case "guards" -> new int[]{21,113,0,-148,-14};
-            case "waterfront" -> new int[]{-34,120,91,-149,16};
+            case "waterfront" -> new int[]{-30,119,90,-144,17};
             case "gateway" -> new int[]{56,113,-17,180,-15};
-            case "regions" -> new int[]{4135,176,65,149,27};
-            case "meadow" -> new int[]{102,119,44,-112,7};
+            case "regions" -> new int[]{4108,168,29,158,37};
+            case "meadow" -> new int[]{134,116,45,-93,4};
             case "river" -> new int[]{-91,118,83,-112,12};
             case "falls" -> new int[]{647,126,103,108,22};
             case "pines" -> new int[]{137,159,-39,134,31};
             case "trails" -> new int[]{123,113,-7,-89,-6};
             case "ridge" -> new int[]{14,192,-109,180,9};
-            case "islands" -> new int[]{693,187,-105,43,27};
+            case "islands" -> new int[]{734,146,-47,67,14};
             case "trail" -> new int[]{0,113,26,180,-9};
             default -> new int[]{0,113,72,180,-12};
         };

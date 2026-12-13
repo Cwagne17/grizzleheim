@@ -46,7 +46,7 @@ final class Northguard {
             road=Math.min(road,Math.hypot(x,z+7)-17);
             road=Math.min(road,Math.hypot(x-56,z+30)-14);
             road=Math.min(road,Math.max(Math.abs(x-56)-2,Math.max(-30-z,z)));
-            road=Math.min(road,Math.max(Math.abs(x)-76,Math.min(Math.abs(z-32),Math.abs(z-60))-2));
+            road=Math.min(road,Math.max(Math.abs(x)-76,Math.min(Math.abs(z-32)-2,Math.max(-49-x,Math.abs(z-60)-2))));
             road=Math.min(road,Math.max(Math.abs(Math.abs(x)-39)-2,Math.max(-1-z,z-60)));
             for (Site s:BUILDINGS) {
                 int start=s.z()+s.d();
@@ -62,7 +62,7 @@ final class Northguard {
     }
 
     static boolean reserved(int x,int z) {
-        return (Math.abs(x)<86 && z>=-73 && z<78) || road(x,z)<5 ||
-                Math.hypot(x-Regions.TEST.x(),z)<23;
+        return (x>=-40 && x<=10 && z>=72 && z<=100) || (Math.abs(x)<86 && z>=-73 && z<78) || road(x,z)<5 ||
+                Math.hypot(x-Regions.TEST.x(),z)<34;
     }
 }

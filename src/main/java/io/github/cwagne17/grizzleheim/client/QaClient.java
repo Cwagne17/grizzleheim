@@ -25,33 +25,50 @@ public final class QaClient {
 
     private static final String[] VIEWS = RealmPreview.VIEWS;
     private static final boolean STRUCTURES = RealmPreview.MODE.equals("structures");
-    private static final String[] TOUR = STRUCTURES ? new String[]{
+    private static final boolean CROSSING = RealmPreview.MODE.equals("crossing");
+    private static final String[] TOUR = CROSSING ? new String[]{
+            "northguard","waterfront","aerial","gateway","step","step","regions","northguard"} : STRUCTURES ? new String[]{
             "visit cabin","air cabin","inside cabin","visit tower","air tower","inside tower",
             "visit bridge","air bridge","visit ruin","air ruin","visit hall","air hall","inside hall"} : VIEWS;
     private static int ticks;
     private static boolean touring;
     private static boolean pauseOnBlur;
+    private static boolean hudHidden;
+    private static net.minecraft.client.CloudStatus clouds;
 
     private static void preview(Minecraft client) {
         if (!touring || client.player == null || client.screen != null) return;
         if (++ticks == 20) client.player.connection.sendCommand("highlands " + (STRUCTURES ? TOUR[0] : "northguard"));
-        if (!STRUCTURES && !RealmPreview.MODE.equals("capture")) {
+        if (!STRUCTURES && !CROSSING && !RealmPreview.MODE.equals("capture")) {
             if (ticks >= 20) touring = false;
             return;
         }
         if (ticks == 1) {
+            hudHidden=client.options.hideGui;
+            clouds=client.options.cloudStatus().get();
+            client.options.hideGui=true;
+            client.options.cloudStatus().set(net.minecraft.client.CloudStatus.OFF);
             pauseOnBlur = client.options.pauseOnLostFocus;
             client.options.pauseOnLostFocus = false;
         }
-        int duration=STRUCTURES ? 114 : 96;
+        int duration=CROSSING ? 160 : STRUCTURES ? 114 : 116;
         int index = (ticks-1)/duration;
         if (ticks % duration == duration-8) {
-            Screenshot.grab(client.gameDirectory, "highlands-" + TOUR[index].replace(' ','-') + ".png",
+            String name=TOUR[index].replace(' ','-');
+            if (name.equals("step")) {
+                name=index==4?"outbound":"return";
+                com.mojang.logging.LogUtils.getLogger().info("Gateway {} arrival {}",name,client.player.blockPosition());
+            }
+            Screenshot.grab(client.gameDirectory, "highlands-" + name + ".png",
                     client.getMainRenderTarget(), message -> {});
         }
         if (ticks % duration == 0) {
             touring = index+1 < TOUR.length;
-            if (!touring) client.options.pauseOnLostFocus = pauseOnBlur;
+            if (!touring) {
+                client.options.pauseOnLostFocus = pauseOnBlur;
+                client.options.hideGui=hudHidden;
+                client.options.cloudStatus().set(clouds);
+            }
             client.player.connection.sendCommand("highlands " + (touring ? TOUR[index+1] : (STRUCTURES ? "visit cabin" : "northguard")));
         }
     }
