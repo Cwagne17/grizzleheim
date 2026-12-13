@@ -7,7 +7,6 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Pure world-space samples. The same column can be queried from any chunk. */
 record Highlands(long seed) {
-    static final int SPACING = 640;
     static final int RIVER = 110;
     static final int VOID = -65;
     private static final BlockState FALL = Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 8);
@@ -49,42 +48,57 @@ record Highlands(long seed) {
 
     private static final Column AIR = new Column(VOID, VOID, VOID, Blocks.AIR, false);
 
+    static double river(int x) {
+        return 87 + 14*Math.sin(x*.024) + 6*Math.sin(x*.051);
+    }
+
+    static double track(int x) {
+        return smooth((Math.abs(x)-80)/50.0)*10*Math.sin(x*.032);
+    }
+
+    static double south(int z) {
+        return smooth((z-115)/55.0)*14*Math.sin(z*.024);
+    }
+
     Column sample(int x, int z) {
-        int u = Math.floorMod(x + SPACING/2, SPACING) - SPACING/2;
-        int v = Math.floorMod(z + SPACING/2, SPACING) - SPACING/2;
-        int base = RIVER + (int)(50*(random(x-u,z-v) - random(0,0)));
-        double bend = noise(x,z,57), crag = noise(x,z,13), detail = noise(x,z,5);
-        double shape = 32*bend + 12*crag + 4*detail;
-        double rim = 225 - Math.hypot(u, v*1.18) + shape;
-        double stream = Math.abs(v - 27 - 12*Math.sin(u*.034) - 5*noise(x,0,32));
-        double width = 4 + 2*noise(x,77,24) + 10*smooth(1-Math.abs(u+30)/35.0);
-        boolean river = u > -55 && stream < width;
-        if (rim < 0) {
-            // Spill into the void only immediately beyond the eastern lip.
-            if (river && u > 150 && rim > -4.5) return new Column(VOID, VOID, base, Blocks.AIR, false);
-            return satellite(x,z,shape);
+        Regions region=Regions.at(x,z);
+        if (region==null) return AIR;
+        boolean home=region==Regions.HOME;
+        int u=x-region.x(), v=z-region.z(), base=region.elevation();
+        double bend=noise(x,z,57), crag=noise(x,z,13), detail=noise(x,z,5);
+        double shape=38*bend+12*crag+4*detail;
+        double distance=Math.hypot(u,v*1.14);
+        double stream=home ? Math.abs(z-river(x)) : 999;
+        double width=7+2*noise(x,77,46)+12*smooth(1-Math.abs(x+64)/48.0);
+        double bank=stream-width;
+        double rim=region.radius()-distance+shape*smooth((bank-3)/35);
+        if (rim<0) {
+            if (bank<0 && rim>-4) return new Column(VOID,VOID,base,Blocks.AIR,false);
+            return distance<region.radius()+165 && distance>region.radius()+60 ? satellite(x,z,shape) : AIR;
         }
-        double valley = smooth((stream-width)/32) + smooth((-u-55)/40.0);
-        double trail = Math.abs(v + 7*Math.sin(u*.043) + 3*noise(x,31,19));
-        double meadow = smooth(Math.hypot(u,v)/37) * smooth((trail-3)/15);
-        double ridge = Math.max(0, 1 - Math.hypot((u-30)/173.0, (v+98)/68.0));
-        double mountain = Math.max(0, ridge*98 + 29*noise(x,z,40) + 11*crag + 4*detail);
-        double relief = 8 + 13*bend + mountain + 4*noise(x,z,21);
-        int top = base + 2 + (int)(meadow * Math.min(1,valley) * Math.max(-5,relief));
-        int bottom = base - 24 - (int)(Math.sqrt(rim)*4 + 18*noise(x+63,z,26) + 6*crag);
-        // Broken rock benches around the rim, keeping the outlet and trail level.
-        if (rim < 24 && stream > width+4 && trail > 5) {
-            double shelf = smooth(1-rim/24) * smooth((trail-5)/6) * smooth((stream-width-4)/8);
-            top -= (int)(shelf * (16 + 7*crag + 5*detail));
-            bottom = Math.min(bottom, top-9);
+        int bottom=base-26-(int)(Math.sqrt(rim)*3.2+19*noise(x+63,z,26)+7*crag);
+        double road=home ? Northguard.road(x,z) : 999;
+        double meadow=smooth((distance-(home?119:20))/(home?91:35));
+        double spine=Math.abs(v+228+46*Math.sin(u*.014));
+        double ridge=smooth(1-spine/114)*smooth((510-Math.abs(u))/190.0);
+        double peaks=ridge*(91+50*noise(x,z,83)+21*crag+7*detail)
+                +smooth((distance-345)/161)*Math.max(0,38+66*noise(x,z,102)+17*crag);
+        double relief=9+12*bend+4*noise(x,z,23)+peaks;
+        double grade=smooth((road-24)/51);
+        int top=base+2+(int)(meadow*grade*smooth((bank-4)/42)*relief);
+        if (bank<0) {
+            int depth=1+(int)(Math.min(5,width*.45)*smooth(-bank/width));
+            return new Column(bottom,base-depth,base,crag>.3?Blocks.STONE:Blocks.GRAVEL,false);
         }
-        if (river) return new Column(bottom,base-3,base,Blocks.GRAVEL,false);
-        boolean path = trail < 1.65 + detail*.8;
-        Block cap = path ? (random(x,z)<.25 ? Blocks.COARSE_DIRT : Blocks.DIRT_PATH)
-                : top > base+65+crag*6 ? Blocks.SNOW_BLOCK
-                : top > base+41+crag*8 || rim < 9+crag*5 ? Blocks.STONE
-                : stream < width+1.5 && u > -55 ? Blocks.GRAVEL : Blocks.GRASS_BLOCK;
-        return new Column(bottom,top,VOID,cap,path);
+        if (bank<5) top=base+(int)Math.min(2,bank*.6);
+        if (rim<24) top-=(int)(smooth(1-rim/24)*smooth((bank-5)/10)*(16+7*crag+5*detail));
+        boolean path=road<detail*.45 && bank>=3;
+        Block cap=path ? (distance<87 ? (detail>.32?Blocks.ANDESITE:Blocks.COBBLESTONE)
+                : random(x,z)<.29 ? Blocks.COARSE_DIRT : Blocks.DIRT_PATH)
+                : top>base+70+crag*6 ? Blocks.SNOW_BLOCK
+                : top>base+46+crag*8 || rim<8+crag*4 ? Blocks.STONE
+                : bank<2.5 ? (bend>.1?Blocks.SAND:detail>.2?Blocks.DIRT:Blocks.GRAVEL) : Blocks.GRASS_BLOCK;
+        return new Column(Math.min(bottom,top-10),top,VOID,cap,path);
     }
 
     private Column satellite(int x, int z, double shape) {

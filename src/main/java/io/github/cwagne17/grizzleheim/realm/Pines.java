@@ -31,10 +31,10 @@ final class Pines {
                 int z = j*GRID + 2 + (int)(5*hills.random(j,i+71));
                 if (sites.stream().anyMatch(site -> site.clears(x,z))) continue;
                 var ground = hills.sample(x,z);
-                if (ground.cap()!=Blocks.GRASS_BLOCK || Math.hypot(x,z)<10) continue;
-                double density = .77 + .54*hills.noise(x+70,z,36);
+                if (ground.cap()!=Blocks.GRASS_BLOCK || Northguard.reserved(x,z) || Math.abs(ground.top()-ground.bottom())<14) continue;
+                double density = Regions.at(x,z).forest() + .72*hills.noise(x+70,z,36);
                 if (hills.random(x,z) > density) continue;
-                int height = 14 + (int)(22*hills.random(z,x+7));
+                int height = 9 + (int)(27*hills.random(z,x+7));
                 pine(x,ground.top(),z,height);
             }
         }
@@ -44,15 +44,15 @@ final class Pines {
         boolean giant = height >= 25;
         for (int dx=0; dx <= (giant ? 1 : 0); dx++) {
             for (int dz=0; dz <= (giant ? 1 : 0); dz++) {
-                for (int k=-4; k<height-1; k++) put(x+dx,y+k,z+dz,Blocks.SPRUCE_LOG.defaultBlockState());
+                for (int k=-4; k<height-(dx+dz==0 ? 3 : 9); k++) put(x+dx,y+k,z+dz,Blocks.SPRUCE_LOG.defaultBlockState());
             }
         }
         for (int k=0; k<height*.78; k++) {
-            double radius = .5 + k*.19 - (k%4==0 ? 1.1 : 0);
+            double radius = .5 + k*(.17+.055*hills.random(x,z+3)) - (k%4==0 ? 1.1 : 0);
             int extent = (int)Math.ceil(radius);
             for (int a=-extent; a<=extent; a++) for (int b=-extent; b<=extent; b++) {
                 double edge = Math.hypot(a,b) + .25*Math.min(Math.abs(a),Math.abs(b));
-                if (edge==0 || edge <= radius + hills.random(x+a+k,z+b)-.4)
+                if (edge==0 || (giant && a>=0 && a<=1 && b>=0 && b<=1 && k>=5) || edge <= radius + hills.random(x+a+k,z+b)-.4)
                     put(x+a,y+height-k,z+b,NEEDLES);
             }
         }
@@ -69,6 +69,6 @@ final class Pines {
         double roll = hills.random(z+13,x);
         Block plant = roll < .12 ? Blocks.FERN : roll < .23 ? Blocks.GRASS
                 : roll < .24 ? Blocks.LILY_OF_THE_VALLEY : roll < .25 ? Blocks.SWEET_BERRY_BUSH : null;
-        if (plant!=null && Math.hypot(x,z)>4) put(x,y,z,plant.defaultBlockState());
+        if (plant!=null && !Northguard.paved(x,z)) put(x,y,z,plant.defaultBlockState());
     }
 }
